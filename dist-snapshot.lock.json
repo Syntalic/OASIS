@@ -1,9 +1,9 @@
 {
-  "release_tag": "oasis-index-20260720-cae5efe",
+  "release_tag": "oasis-index-20261010-6fefc36",
   "asset": "index.json.gz",
   "schemas_asset": "schemas.json.gz",
   "schemas_sha256": "acc933cf120ef6eba3e1e19766b47ce8ec00d89a4a186c827f55102c72c4bf6d",
-  "sha256": "cb0ce0859cd37fa96f46a40112558b3b441af28958aaf725f5c391e1f0c5220e",
-  "built_from_commit": "cae5efe49013b5bb06032fa8a00b41955c43fc3d",
-  "pinned_at": "20260720"
+  "sha256": "6a1f01d0283028aa9d4ab9411ce967a22f2adef1586221dd41e531db13909607",
+  "built_from_commit": "6fefc36f5daaebf199bd57d76f83302242a52f89",
+  "pinned_at": "20261010"
 }
