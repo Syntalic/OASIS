@@ -67,7 +67,7 @@ The working model discussed, and not implemented: a task is the job, a tool is o
 2. ~~Map the same vendor across the four catalogs.~~ Done 2026-12-10: [step2/vendors.jsonl](step2/vendors.jsonl), described under "Vendor match" below.
 3. ~~Add a price to each listing and normalize it to dollars.~~ Done 2026-12-10: [step3/prices.jsonl](step3/prices.jsonl), described under "Prices" below.
 4. ~~Join listings that are the same vendor and the same upstream call.~~ Done 2026-12-10: [step4/calls.jsonl](step4/calls.jsonl), described under "Same call" below.
-5. Join different vendors that do the same job, using Treg capability labels as a clue, not as proof.
+5. ~~Join different vendors that do the same job, using Treg capability labels as a clue, not as proof.~~ Done 2026-12-10 for labelled calls: [step5/jobs.jsonl](step5/jobs.jsonl), described under "Same job" below. About 1,800 calls of labelled vendors still have no job.
 6. Compare response shapes only where both sides have a real schema or example. One sample, or a shell of empty objects, is not `schema_match: same`.
 7. Score a listing on price and on how much of the response it actually documents. Keep every listing. A score may name a default. It may not delete the others.
 
@@ -182,6 +182,33 @@ What the wide spreads are, checked on the largest:
 - Alexandria's dollar prices assume $0.001 a credit (plan range $0.000599–$0.005, see Prices), so whether Alexandria is cheapest can flip with the plan.
 
 [step4/alexandria_text.json](step4/alexandria_text.json) keeps the Alexandria description text the path-mention rule reads, so a rerun does not need the `/tmp` cache.
+
+## Same job (step 5)
+
+[step5/build_jobs.py](step5/build_jobs.py) puts calls from different vendors that do the same job together. A job is one Treg capability label, such as `people.email.find` or `instagram.user.profile`. The label comes from the `capability` field of Treg's rollup, not from the endpoint id: 2,950 of Treg's 4,294 rows have one, including most `x` ids (`justoneapi.x.1688-get-item-detail-v1` is `1688.item.detail`). A label names the platform when the data belongs to one, so a scrape of Instagram never joins a scrape of TikTok, and AnyAPI's resold calls join the platform's job, not the reseller's. The rollup fields used are saved in [step5/treg_capabilities.json](step5/treg_capabilities.json).
+
+1,408 jobs; 319 have two or more vendors and hold 1,614 calls. 2,773 of the 11,189 calls have a job. [step5/jobs.jsonl](step5/jobs.jsonl) has one line per job with its members (calls), their evidence, input fields and per-call prices, and `per_call_prices`, every vendor and catalog cheapest first. [step5/listing_jobs.jsonl](step5/listing_jobs.jsonl) has the jobs of every step 0 row.
+
+How a listing gets a job, with the number of listing-job links:
+
+- `treg_label` (2,950): a Treg listing's own label.
+- `same_call` (1,360): any listing on a step 4 call whose Treg listing has a label. When that call carries several labels (Valyu's one `POST /search` holds 12), an Alexandria or Monid listing takes the label its name matches; `same_call_presets` (95) marks the listings where no name matched, which take all of them. Orthogonal sells the raw call, so it takes all of them.
+- `alexandria_key` (81): an Alexandria key that, on calls shared with Treg, goes with one label at least 80% of the time and at least twice (`people/email-find` → `people.email.find`, 23 of 25). 122 keys qualify.
+- `key_words` (75): an Alexandria key with the same words as a label on the same platform (`walmart-com#products/search` → `walmart.search.products`).
+
+Rules on the Alexandria links: a provider whose slug is a host (`amazon-com`, `mediaexpert-pl`) or a Treg platform (`tripadvisor`) is a site, and its own data joins only labels for that site. Without this, 30 shop listings joined `companies.products`, which is the products a company sells. A label on a domain platform (stocks, crypto, jobs, a brand) also needs that platform's word in the capability's key or description, so Fireround's startup `companies/profile` does not become `stocks.company.profile`. All 163 inferred links were read by hand. Five were wrong and are fixed by these rules or refused in `ALEX_REJECT` (`branding#extract` is brand identity, not page extraction). Amazon's regional stores (Brazil, Germany, India and others) all join `amazon.search.products`: different vendors in step 2, one job here.
+
+The label is a clue, so each member is checked against the job's core input fields, those sent by at least a third of its vendors (names mapped together: `companydomain` and `website` are `domain`, `awemeid` and `videoid` are `id`; nested payloads read one level down). Of the 1,747 members of multi-vendor jobs, 1,261 share a core field, 240 send other inputs, 31 take only an id from the vendor's own earlier call, 53 publish no inputs, and 162 are in jobs with no shared field. The 240 were read for the biggest jobs: they are the same job asked differently (structured filters instead of a query, bulk lists, reverse lookups), not wrong labels, so nobody is dropped. `inputs` keeps the result per member for scoring.
+
+Prices: 275 jobs have per-call prices from two or more vendors, leaving out Treg's routed listings (which pick a provider per call, so the price is the low end) and the 9 `vendor_bound` jobs (polling a task, such as `web.crawl.status`, works only at the vendor that started it). The median spread between the dearest and cheapest vendor is 6×; 111 jobs differ by more than 10×. The cheapest listing is on Treg in 257 jobs, Alexandria in 17 and Orthogonal in 1, but jobs are built from Treg's labels, so Treg lists most members of every job; that count does not show Treg is cheaper. In 58 jobs the cheapest is $0: free calls, free tiers, or the start of an async job whose result is billed separately (Enrow, Forager). These are per-vendor prices for calls that return different data and different amounts of it, so they are not like for like until step 6 compares outputs.
+
+Not done, and why:
+
+- About 1,800 calls of vendors that have labelled calls elsewhere still have no job: 717 Orthogonal-only (AnyAPI, Fiber, Surf, LiteScrape), 955 Treg rows Treg never labelled (TikHub, DataForSEO, Replicate), 99 Monid-only. Most of the 5,250 Alexandria-only calls without a job are sites' own data, with no other seller.
+- Labelling them by text was tried and rejected. [step5/collect_text.py](step5/collect_text.py) saved one description per listing ([step5/listing_text.json](step5/listing_text.json): Treg name and summary, Orthogonal summary, Monid summary and description, Alexandria description); [step5/embed.mjs](step5/embed.mjs) embedded them with local all-MiniLM-L6-v2, the keyless model OASIS falls back to; [step5/match_text.py](step5/match_text.py) gave each listing the label of its nearest labelled neighbours and checked the result on 883 listings whose label is known from a shared call. The best precision was 0.80, at 3.7% recall ([step5/text_eval.json](step5/text_eval.json)). Most misses are sibling labels (`companies.search` against `companies.search.count`, post detail against user posts). Requiring the label's words in the listing's text did worse (0.48–0.66). A stronger embedding model or a reviewer pass would be the next try; the text and the check are ready for it.
+- Jobs are not merged across near-duplicate labels (`companies.tech_stack` and `companies.technologies`), and not mapped to OASIS intents (`ontology/intents/`, 113 of them). Mapping jobs to intents belongs with step 8.
+
+To rerun: `build_jobs.py` reads only committed files. `collect_text.py` needs the `/tmp/oasis-sources` caches; `embed.mjs` needs `@xenova/transformers` with the model cached (`TRANSFORMERS_DIR=<checkout>/node_modules/@xenova/transformers node embed.mjs <out.bin>`); `match_text.py` runs with `uv run --with numpy`.
 
 ## Scratch that is not in git
 

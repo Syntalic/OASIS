@@ -1,0 +1,290 @@
+{
+ "model": "Xenova/all-MiniLM-L6-v2 (local, mean pooled, normalized)",
+ "K": 10,
+ "chosen": {
+  "T": 0.8,
+  "M": 0.06,
+  "accepted": 41,
+  "right": 33,
+  "precision": 0.805,
+  "recall": 0.037
+ },
+ "target_precision": 0.9,
+ "held_out_listings": 883,
+ "held_out_by_catalog_at_chosen": {
+  "alexandria wrong": 1,
+  "alexandria right": 3,
+  "monid wrong": 1,
+  "monid right": 12,
+  "orthogonal wrong": 6,
+  "orthogonal right": 18
+ },
+ "grid": [
+  {
+   "T": 0.55,
+   "M": 0.0,
+   "accepted": 767,
+   "right": 355,
+   "precision": 0.463,
+   "recall": 0.402
+  },
+  {
+   "T": 0.55,
+   "M": 0.02,
+   "accepted": 560,
+   "right": 290,
+   "precision": 0.518,
+   "recall": 0.328
+  },
+  {
+   "T": 0.55,
+   "M": 0.04,
+   "accepted": 406,
+   "right": 234,
+   "precision": 0.576,
+   "recall": 0.265
+  },
+  {
+   "T": 0.55,
+   "M": 0.06,
+   "accepted": 294,
+   "right": 181,
+   "precision": 0.616,
+   "recall": 0.205
+  },
+  {
+   "T": 0.6,
+   "M": 0.0,
+   "accepted": 636,
+   "right": 311,
+   "precision": 0.489,
+   "recall": 0.352
+  },
+  {
+   "T": 0.6,
+   "M": 0.02,
+   "accepted": 483,
+   "right": 262,
+   "precision": 0.542,
+   "recall": 0.297
+  },
+  {
+   "T": 0.6,
+   "M": 0.04,
+   "accepted": 356,
+   "right": 215,
+   "precision": 0.604,
+   "recall": 0.243
+  },
+  {
+   "T": 0.6,
+   "M": 0.06,
+   "accepted": 264,
+   "right": 173,
+   "precision": 0.655,
+   "recall": 0.196
+  },
+  {
+   "T": 0.65,
+   "M": 0.0,
+   "accepted": 499,
+   "right": 262,
+   "precision": 0.525,
+   "recall": 0.297
+  },
+  {
+   "T": 0.65,
+   "M": 0.02,
+   "accepted": 398,
+   "right": 232,
+   "precision": 0.583,
+   "recall": 0.263
+  },
+  {
+   "T": 0.65,
+   "M": 0.04,
+   "accepted": 311,
+   "right": 196,
+   "precision": 0.63,
+   "recall": 0.222
+  },
+  {
+   "T": 0.65,
+   "M": 0.06,
+   "accepted": 241,
+   "right": 161,
+   "precision": 0.668,
+   "recall": 0.182
+  },
+  {
+   "T": 0.7,
+   "M": 0.0,
+   "accepted": 346,
+   "right": 202,
+   "precision": 0.584,
+   "recall": 0.229
+  },
+  {
+   "T": 0.7,
+   "M": 0.02,
+   "accepted": 279,
+   "right": 179,
+   "precision": 0.642,
+   "recall": 0.203
+  },
+  {
+   "T": 0.7,
+   "M": 0.04,
+   "accepted": 233,
+   "right": 158,
+   "precision": 0.678,
+   "recall": 0.179
+  },
+  {
+   "T": 0.7,
+   "M": 0.06,
+   "accepted": 188,
+   "right": 134,
+   "precision": 0.713,
+   "recall": 0.152
+  },
+  {
+   "T": 0.75,
+   "M": 0.0,
+   "accepted": 182,
+   "right": 121,
+   "precision": 0.665,
+   "recall": 0.137
+  },
+  {
+   "T": 0.75,
+   "M": 0.02,
+   "accepted": 157,
+   "right": 113,
+   "precision": 0.72,
+   "recall": 0.128
+  },
+  {
+   "T": 0.75,
+   "M": 0.04,
+   "accepted": 141,
+   "right": 102,
+   "precision": 0.723,
+   "recall": 0.116
+  },
+  {
+   "T": 0.75,
+   "M": 0.06,
+   "accepted": 123,
+   "right": 91,
+   "precision": 0.74,
+   "recall": 0.103
+  },
+  {
+   "T": 0.8,
+   "M": 0.0,
+   "accepted": 49,
+   "right": 37,
+   "precision": 0.755,
+   "recall": 0.042
+  },
+  {
+   "T": 0.8,
+   "M": 0.02,
+   "accepted": 47,
+   "right": 36,
+   "precision": 0.766,
+   "recall": 0.041
+  },
+  {
+   "T": 0.8,
+   "M": 0.04,
+   "accepted": 45,
+   "right": 35,
+   "precision": 0.778,
+   "recall": 0.04
+  },
+  {
+   "T": 0.8,
+   "M": 0.06,
+   "accepted": 41,
+   "right": 33,
+   "precision": 0.805,
+   "recall": 0.037
+  }
+ ],
+ "wrong_at_chosen": [
+  {
+   "listing": "alexandria|scrapecreators#youtube/video-comments",
+   "truth": "youtube.video.comments",
+   "label": "youtube.comment.replies",
+   "sim": 0.8132,
+   "second": "youtube.video.comments",
+   "margin": 0.1025,
+   "neighbour": "treg|scrapecreators.x.v1-youtube-video-comment-replies"
+  },
+  {
+   "listing": "monid|dataforseo#keywords-bing-search-volume",
+   "truth": "bing.keywords.volume",
+   "label": "bing.keywords.for_site",
+   "sim": 0.8522,
+   "second": "bing.keywords.volume_history",
+   "margin": 0.1231,
+   "neighbour": "treg|dataforseo.x.keywords-data-bing-keywords-for-site-live"
+  },
+  {
+   "listing": "orthogonal|aviato_GET__company_investments",
+   "truth": "companies.investments",
+   "label": "companies.outbound_investments",
+   "sim": 0.8202,
+   "second": "companies.investors.deals",
+   "margin": 0.1683,
+   "neighbour": "treg|aviato.companies.outbound_investments"
+  },
+  {
+   "listing": "orthogonal|brand_dev_GET__v1_brand_screenshot",
+   "truth": "companies.website.screenshot",
+   "label": "web.screenshot",
+   "sim": 0.8038,
+   "second": "web.screenshot.advanced",
+   "margin": 0.1019,
+   "neighbour": "treg|anyapi.web.screenshot"
+  },
+  {
+   "listing": "orthogonal|leadsforge_GET__search_filters_departments",
+   "truth": "people.search.filters",
+   "label": "companies.lookalike.filters",
+   "sim": 0.8017,
+   "second": "ugc.clips.filters",
+   "margin": 0.2229,
+   "neighbour": "treg|leadsforge.companies.lookalike.filters.departments"
+  },
+  {
+   "listing": "orthogonal|leadsforge_GET__search_filters_seniorities",
+   "truth": "people.search.filters",
+   "label": "companies.lookalike.filters",
+   "sim": 0.8276,
+   "second": "people.search",
+   "margin": 0.0814,
+   "neighbour": "treg|leadsforge.companies.lookalike.filters.seniorities"
+  },
+  {
+   "listing": "orthogonal|scrapecreators_GET__v1_tiktok_user_live",
+   "truth": "tiktok.live.status",
+   "label": "tiktok.live.detail",
+   "sim": 0.8427,
+   "second": "tiktok.search.lives",
+   "margin": 0.1618,
+   "neighbour": "treg|tikhub.x.tiktok-web-fetch-user-live-detail"
+  },
+  {
+   "listing": "orthogonal|scrapecreators_GET__v1_twitter_community_tweets",
+   "truth": "x.community.posts",
+   "label": "x.community.detail",
+   "sim": 0.8274,
+   "second": "x.post.detail",
+   "margin": 0.1471,
+   "neighbour": "treg|scrapecreators.x.v1-twitter-community"
+  }
+ ]
+}
