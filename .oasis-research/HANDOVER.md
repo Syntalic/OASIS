@@ -43,9 +43,13 @@ The second pass fetched those files for all 1,080 provider slugs in the row list
 - the call (`provider`, `capability`, `options`) and `request_fields` as `input_schema`
 - `response_example` as `output_example`
 
-`response_fields` was empty, so `output_schema` is null. 141 examples are empty object trees and are marked `shell: true` (The Companies API company enrich is one). The same provider and capability filed under two categories stays two rows. Both get the same schema. `/library/skills` (253 workflow files) is not in the list.
+`response_fields` was empty, so `output_schema` is null. 151 examples are empty object trees and are marked `shell: true` (The Companies API company enrich is one). The same provider and capability filed under two categories stays two rows. Both get the same schema. `/library/skills` (253 workflow files) is not in the list.
 
-827 Alexandria rows are empty. 328 rows across 32 providers return HTTP 404 (no such file), including `fred`, `indeed-com`, and `finance-yahoo-com`. 498 rows across 80 providers returned HTTP 403 during the batch. That status is not final: requested again on their own, Red Hat and Capterra return the OpenAPI file, and YouTube still returns "Not found." One more blank, `/library/other/firecrawl/report-missing-data.md`, is not a capability in the Firecrawl OpenAPI file.
+368 Alexandria rows are empty. 367 of them belong to 40 providers whose OpenAPI URL returns HTTP 404 "Not found", including `fred`, `indeed-com`, `finance-yahoo-com`, `amazon-com`, `zillow-com`, and `youtube`. The full list is `alexandria_openapi_retry.not_found_providers` in `summary.json`. The other blank, `/library/other/firecrawl/report-missing-data.md`, is not a capability in the Firecrawl OpenAPI file.
+
+The first batch left 498 rows across 80 providers on HTTP 403. On 2026-12-09 all 112 providers that had failed (80 on 403, 32 on 404) were requested again, one at a time, 1.5 s apart. 72 of the 403 providers returned their OpenAPI file, which filled 459 rows. The other 8 now return "Not found" (`booking-com`, `expedia-com`, `expedia-co-uk`, `flights-google-com`, `ihg-com`, `ritzcarlton-com`, `youtube`, `youtube-com`). The 32 providers that had returned 404 still return 404. No 403 remains.
+
+The fill used [step0/alex_openapi_cells.py](step0/alex_openapi_cells.py). Run on the cached files, it rebuilt all 8,582 cells of the first pass with no difference, so the new rows match the old ones. One quirk of the first pass is kept: when a provider file has a single capability (no `oneOf`), `call.options` holds the `request_fields` example strings (`"40000"`, `"[]"`). In a `oneOf` file it holds the typed examples (`40000`, `[]`). 32 rows across 18 providers have the string form, all from the first pass. Normalize both if a later step compares `call.options` values.
 
 ## What was deliberately not done
 
@@ -59,7 +63,7 @@ The working model discussed, and not implemented: a task is the job, a tool is o
 
 ## Next
 
-1. Retry the Alexandria providers that returned HTTP 403. Keep a row blank only when the OpenAPI URL still returns "Not found."
+1. ~~Retry the Alexandria providers that returned HTTP 403.~~ Done 2026-12-09: 459 rows filled, and the 368 blanks left all return "Not found" or are not in the OpenAPI file.
 2. Map the same vendor across the four catalogs. Do not treat a gateway as the vendor. `source` on a row is the upstream (Apollo, Hunter), and the catalog is who the user pays.
 3. Join listings that are the same vendor and the same upstream call. Apollo people search does not join Apollo organization enrich.
 4. Join different vendors that do the same job, using Treg capability labels as a clue, not as proof.
@@ -68,4 +72,4 @@ The working model discussed, and not implemented: a task is the job, a tool is o
 
 ## Scratch that is not in git
 
-Fetch caches under `/tmp/oasis-sources/` (Treg detail pages, the Orthogonal OpenAPI file, the Monid clone, the Alexandria OpenAPI downloads) are rebuildable and are wiped on reboot. The JSONL is the compiled result. The paused Markdown workflow `oasis-alex-schemas` must not be resumed and must not be merged.
+Fetch caches under `/tmp/oasis-sources/` (Treg detail pages, the Orthogonal OpenAPI file, the Monid clone, the Alexandria OpenAPI downloads) are rebuildable and are wiped on reboot. After the retry, `/tmp/oasis-sources/schemas/alex-openapi/` holds the 72 refetched files, and each of the 8 providers now on 404 has an `{"error": "404"}` stub. The JSONL is the compiled result. The paused Markdown workflow `oasis-alex-schemas` must not be resumed and must not be merged.
