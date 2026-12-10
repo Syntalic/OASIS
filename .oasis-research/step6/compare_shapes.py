@@ -217,6 +217,16 @@ def is_async(s):
     return bool(ks & ASYNC_ID) and len(ks - ASYNC) <= 3 or (bool(ids) and len(ks) <= 6 and ks <= ASYNC)
 
 
+# every listing's shape
+shapes = {}
+with open(os.path.join(HERE, 'listing_shapes.jsonl'), 'w') as fo:
+    for (cat, eid) in sorted(rows):
+        s = shape(cat, eid)
+        s['returns_handle'] = is_async(s)
+        shapes[(cat, eid)] = s
+        fo.write(json.dumps({'catalog': cat, 'endpoint_id': eid, **s}) + '\n')
+
+
 def compare(a, b):
     if not (a['usable'] or is_async(a)) or not (b['usable'] or is_async(b)):
         return {'label': 'unknown'}
@@ -230,13 +240,6 @@ def compare(a, b):
     return {'label': label, 'overlap': round(ov, 3), 'shared': len(shared), 'sizes': [len(A), len(B)]}
 
 
-# every listing's shape
-shapes = {}
-with open(os.path.join(HERE, 'listing_shapes.jsonl'), 'w') as fo:
-    for (cat, eid) in sorted(rows):
-        s = shape(cat, eid)
-        shapes[(cat, eid)] = s
-        fo.write(json.dumps({'catalog': cat, 'endpoint_id': eid, **s}) + '\n')
 
 # same call
 calls = [json.loads(l) for l in open(os.path.join(ROOT, 'step4', 'calls.jsonl'))]

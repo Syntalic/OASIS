@@ -1,0 +1,60 @@
+{
+ "calls": {
+  "calls": 11189,
+  "calls_with_default": 7277,
+  "listing_block_None": 7505,
+  "listing_block_no_price": 600,
+  "listing_block_not_per_call": 1147,
+  "listing_block_task_handle": 3,
+  "listing_block_undocumented": 3715,
+  "multi_catalog_calls": 1138,
+  "multi_catalog_with_default": 811,
+  "multi_default_holds_over_credit_range": 765,
+  "multi_default_if_docs_shared_moves_to_alexandria": 14,
+  "multi_default_if_docs_shared_moves_to_monid": 62,
+  "multi_default_if_docs_shared_moves_to_orthogonal": 72,
+  "multi_default_if_docs_shared_moves_to_treg": 29,
+  "multi_default_on_alexandria": 55,
+  "multi_default_on_monid": 120,
+  "multi_default_on_treg": 636
+ },
+ "calls_sold_on_one_catalog": {
+  "alexandria": 5733,
+  "orthogonal": 1087,
+  "monid": 287,
+  "treg": 2944
+ },
+ "jobs": {
+  "jobs": 1408,
+  "multi_default_2plus_ranked_vendors": 193,
+  "multi_default_holds_over_credit_range": 267,
+  "multi_default_on_alexandria": 22,
+  "multi_default_on_monid": 3,
+  "multi_default_on_treg": 260,
+  "multi_listing_block_None": 1149,
+  "multi_listing_block_needs_vendor_id": 10,
+  "multi_listing_block_no_price": 118,
+  "multi_listing_block_not_per_call": 603,
+  "multi_listing_block_other_outputs": 35,
+  "multi_listing_block_task_handle": 12,
+  "multi_listing_block_undocumented": 740,
+  "multi_vendor_jobs": 319,
+  "multi_vendor_no_default": 25,
+  "multi_vendor_vendor_bound": 9,
+  "multi_vendor_with_default": 285
+ },
+ "weights": {
+  "eps_usd": 0.0001,
+  "evidence": {
+   "sample": 1.0,
+   "fixture": 1.0,
+   "template": 0.9,
+   "schema": 0.7,
+   "fixture_synthetic": 0.6
+  },
+  "credit_range_scale": [
+   0.599,
+   5.0
+  ]
+ }
+}
