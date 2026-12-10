@@ -1,0 +1,247 @@
+{
+  "sources": 1347,
+  "vendors": 1196,
+  "vendors_by_catalog_count": {
+    "1": 1102,
+    "2": 69,
+    "3": 21,
+    "4": 4
+  },
+  "multi_catalog_combinations": {
+    "alexandria+treg": 49,
+    "alexandria+orthogonal+treg": 12,
+    "orthogonal+treg": 11,
+    "monid+orthogonal+treg": 6,
+    "monid+treg": 5,
+    "alexandria+monid+orthogonal+treg": 4,
+    "alexandria+monid+treg": 3,
+    "monid+orthogonal": 2,
+    "alexandria+orthogonal": 2
+  },
+  "links_by_basis": {
+    "host": 7,
+    "domain": 32,
+    "manual": 4,
+    "name": 77
+  },
+  "name_only_multi_catalog_vendors": 54,
+  "name_conflicts_not_merged": [
+    {
+      "name": "alibaba",
+      "sources": [
+        "alexandria/alibaba",
+        "monid/alibaba"
+      ],
+      "manual": "different products",
+      "pairs": [
+        [
+          "alexandria/alibaba",
+          "monid/alibaba"
+        ]
+      ]
+    },
+    {
+      "name": "amazon",
+      "sources": [
+        "alexandria/amazon-ca",
+        "alexandria/amazon-com-au",
+        "alexandria/amazon-com-br",
+        "alexandria/amazon-com-mx",
+        "alexandria/amazon-de",
+        "alexandria/amazon-es",
+        "alexandria/amazon-fr",
+        "alexandria/amazon-in",
+        "alexandria/amazon-it",
+        "alexandria/amazon-nl"
+      ],
+      "domains": [
+        "amazon.ca",
+        "amazon.com.au",
+        "amazon.com.br",
+        "amazon.com.mx",
+        "amazon.de",
+        "amazon.es",
+        "amazon.fr",
+        "amazon.in",
+        "amazon.it",
+        "amazon.nl"
+      ]
+    },
+    {
+      "name": "dominos",
+      "sources": [
+        "alexandria/dominos-ca",
+        "alexandria/dominos-com"
+      ],
+      "domains": [
+        "dominos.ca",
+        "dominos.com"
+      ]
+    },
+    {
+      "name": "ebay",
+      "sources": [
+        "alexandria/ebay-co-uk",
+        "alexandria/ebay-com",
+        "alexandria/ebay-de",
+        "alexandria/ebay-es",
+        "alexandria/ebay-fr"
+      ],
+      "domains": [
+        "ebay.co.uk",
+        "ebay.com",
+        "ebay.de",
+        "ebay.es",
+        "ebay.fr"
+      ]
+    },
+    {
+      "name": "expedia",
+      "sources": [
+        "alexandria/expedia-co-uk",
+        "alexandria/expedia-com"
+      ],
+      "domains": [
+        "expedia.co.uk",
+        "expedia.com"
+      ]
+    },
+    {
+      "name": "gov",
+      "sources": [
+        "alexandria/gov-br",
+        "alexandria/gov-kr",
+        "alexandria/gov-uk"
+      ],
+      "domains": [
+        "gov.br",
+        "gov.kr",
+        "gov.uk"
+      ]
+    },
+    {
+      "name": "littlecaesars",
+      "sources": [
+        "alexandria/littlecaesars-ca",
+        "alexandria/littlecaesars-com"
+      ],
+      "domains": [
+        "littlecaesars.ca",
+        "littlecaesars.com"
+      ]
+    },
+    {
+      "name": "mercari",
+      "sources": [
+        "alexandria/mercari-com",
+        "alexandria/mercari-jp"
+      ],
+      "domains": [
+        "mercari.com",
+        "mercari.jp"
+      ]
+    },
+    {
+      "name": "openfoodfacts",
+      "sources": [
+        "alexandria/openfoodfacts-org",
+        "alexandria/world-openfoodfacts-org"
+      ],
+      "domains": [
+        "openfoodfacts.org",
+        "world.openfoodfacts.org"
+      ]
+    },
+    {
+      "name": "pizzahut",
+      "sources": [
+        "alexandria/pizzahut-ca",
+        "alexandria/pizzahut-com"
+      ],
+      "domains": [
+        "pizzahut.ca",
+        "pizzahut.com"
+      ]
+    },
+    {
+      "name": "x",
+      "sources": [
+        "alexandria/x-ai",
+        "alexandria/x-com",
+        "treg/x"
+      ],
+      "domains": [
+        "x.ai",
+        "x.com"
+      ]
+    }
+  ],
+  "sources_naming_others": 54,
+  "rows_in_sources_naming_others": 4175,
+  "umbrella_domains_ignored": [
+    "amazon.com",
+    "amazonaws.com",
+    "apidog.com",
+    "apidog.io",
+    "apple.com",
+    "facebook.com",
+    "firecrawl.dev",
+    "getpostman.com",
+    "gitbook.com",
+    "gitbook.io",
+    "github.com",
+    "github.io",
+    "google.com",
+    "medium.com",
+    "microsoft.com",
+    "mintlify.app",
+    "monid.ai",
+    "notion.site",
+    "notion.so",
+    "orthogonal.com",
+    "postman.com",
+    "rapidapi.com",
+    "readme.com",
+    "readme.io",
+    "stoplight.io",
+    "swagger.io",
+    "treg.to"
+  ],
+  "domain_aliases": {
+    "brand.dev": "context.dev"
+  },
+  "never_merge": [
+    [
+      "alexandria/alibaba",
+      "monid/alibaba"
+    ]
+  ],
+  "source_groups": {
+    "abstract": [
+      "orthogonal/avatars",
+      "orthogonal/company-enrichment",
+      "orthogonal/email-reputation",
+      "orthogonal/exchange-rates",
+      "orthogonal/iban-validation",
+      "orthogonal/ip-intelligence",
+      "orthogonal/phone-intelligence",
+      "orthogonal/timezone",
+      "orthogonal/vat-validation"
+    ],
+    "tinyfish": [
+      "orthogonal/tinyfish-agent",
+      "orthogonal/tinyfish-fetch",
+      "orthogonal/tinyfish-search",
+      "treg/tinyfish"
+    ],
+    "serper": [
+      "orthogonal/serper-scrape",
+      "orthogonal/serper"
+    ],
+    "you.com": [
+      "orthogonal/you-com-research",
+      "orthogonal/you-com-search",
+      "treg/you"
+    ]
+  }
+}

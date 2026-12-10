@@ -57,18 +57,44 @@ No OASIS source file was changed on this branch. No ingest, score, bind, or drop
 
 Prices were compared in conversation for a few calls (Apollo, Hunter, People Data Labs, and others). Those prices are not columns in this file.
 
-A vendor crosswalk was counted in conversation (on the order of 1,233 normalized vendor keys, four of them on all four catalogs). It is not a file here.
+An earlier crosswalk, counted in conversation, only stripped punctuation from slugs (1,233 keys, four on all four catalogs). It is replaced by the vendor match in [step2/](step2/), described below.
 
 The working model discussed, and not implemented: a task is the job, a tool is one source's product, a listing is one catalog selling that tool. Bind the tool to the task once. A score may pick a default listing. The other listings stay, because dropping them removes the price comparison and, for Orthogonal, the USDC rail. Do not keep only the highest-scoring listing before binding. Rank stays blocked when the unit differs, a credit has no single dollar value, or the output field list is empty.
 
 ## Next
 
 1. ~~Retry the Alexandria providers that returned HTTP 403.~~ Done 2026-12-09: 459 rows filled, and the 368 blanks left all return "Not found" or are not in the OpenAPI file.
-2. Map the same vendor across the four catalogs. Do not treat a gateway as the vendor. `source` on a row is the upstream (Apollo, Hunter), and the catalog is who the user pays.
-3. Join listings that are the same vendor and the same upstream call. Apollo people search does not join Apollo organization enrich.
-4. Join different vendors that do the same job, using Treg capability labels as a clue, not as proof.
-5. Compare response shapes only where both sides have a real schema or example. One sample, or a shell of empty objects, is not `schema_match: same`.
-6. Score a listing on price and on how much of the response it actually documents. Keep every listing. A score may name a default. It may not delete the others.
+2. ~~Map the same vendor across the four catalogs.~~ Done 2026-12-10: [step2/vendors.jsonl](step2/vendors.jsonl), described under "Vendor match" below.
+3. Add a price to each listing. The caches already hold them: Treg `cost_usd`, `cost_type` and `cost_unit` per endpoint in `treg-endpoints.json`; Orthogonal `x-payment-info.price` on 1,643 of 1,860 operations in `orthogonal-mono-openapi.json`; Alexandria `credits_per_call` per capability in each provider OpenAPI file (credits, not dollars); Monid billing in the connector source (676 of 768 `endpoint.ts` files mention it, often in vendor units such as Ahrefs API units; not parsed yet). Keep the unit with the number. Do not convert credits to dollars until someone decides the rate.
+4. Join listings that are the same vendor and the same upstream call. Apollo people search does not join Apollo organization enrich.
+5. Join different vendors that do the same job, using Treg capability labels as a clue, not as proof.
+6. Compare response shapes only where both sides have a real schema or example. One sample, or a shell of empty objects, is not `schema_match: same`.
+7. Score a listing on price and on how much of the response it actually documents. Keep every listing. A score may name a default. It may not delete the others.
+
+## Vendor match (step 2)
+
+[step2/vendors.jsonl](step2/vendors.jsonl) has one line per vendor: the catalog sources that sell it, their row counts and display names, the domains seen, and `basis`, the evidence behind every link. [step2/summary.json](step2/summary.json) has the counts, the name matches that were refused, and the manual decisions. To rerun: `collect_vendor_sources.py` reads the `/tmp/oasis-sources` caches into [step2/vendor_sources.json](step2/vendor_sources.json) (committed, so the caches are not needed again), then `match_vendors.py` reads only that file and `step0/endpoints.jsonl`.
+
+A vendor is whoever runs the call: the row's `source`, never the catalog. 1,347 catalog sources become 1,196 vendors. 94 of them are sold on more than one catalog: 69 on two, 21 on three, and 4 on all four (Apollo, Hunter, People Data Labs, Akta). The share of each catalog's rows that belong to a vendor sold elsewhere: Orthogonal 82%, Monid 73%, Treg 44%, Alexandria 10%. Price comparison by vendor is possible only within that overlap, 4,923 rows in all.
+
+Evidence, strongest first:
+
+- **domain**: the same registered domain (Monid `homepageUrl`, Treg docs and pricing links, Orthogonal docs links). 32 links.
+- **host**: an Alexandria slug written as a host, such as `espn-com`, equal to another source's domain. A slug with a subdomain (`finance-yahoo-com`) keeps its full host, so it never joins the parent company. 7 links.
+- **name**: the same normalized slug, display name or domain label, refused when the two sides publish different domains. 77 links. 54 multi-catalog vendors rest on names alone. All were read by eye on 2026-12-10; one was wrong and is blocked.
+- **manual**: four groups where Orthogonal splits one vendor into products (Abstract ×9, TinyFish, Serper, You.com).
+
+Manual decisions, with evidence, are in `match_vendors.py`:
+
+- Brand.dev and Context.dev are one vendor. Treg's `branddev` is labelled Context.dev and links `docs.context.dev`, and Orthogonal's `brand-dev` and `context-dev` serve the same `/brand/retrieve`, `/brand/ai/query` and `/brand/retrieve-by-isin` routes.
+- Alexandria `alibaba` (alibaba.com wholesale data) and Monid `alibaba` (Alibaba Cloud's model API) are not joined.
+- A rule joining any source whose name starts with a known brand was tried and dropped: it joined Apollo GraphQL to Apollo.io and Cars & Bids to Cars.com.
+
+Not joined on purpose: regional storefronts (Amazon US and Amazon India, eBay UK and eBay Germany), X and xAI, and docs domains shared by unrelated products (`google.com`, `facebook.com`, `microsoft.com`, docs hosts, the catalogs' own domains). Treg's Google Ads, Google Analytics, YouTube and other Google APIs stay separate vendors for that reason.
+
+`names_others` on a source is a clue, not a classification. It is set when at least 5 of its rows, and at least 30%, name another vendor or a well-known platform in the endpoint id or path. 54 sources (4,175 rows) have it, among them AnyAPI (`anyapi.ahrefs.backlinks`), TikHub, JustOneAPI, ScrapeCreators, LiteScrape, DataForSEO, Crawl4AI, Treg's own `treg.*` routes, Apify, Bright Data, Replicate and OpenRouter. These sell scrapes of, or routes to, someone else's platform. Step 5 needs that: AnyAPI's `ahrefs.backlinks` and Ahrefs' own backlinks call are different vendors doing the same job. The vendor match does not join them.
+
+Known limits: Alexandria publishes no vendor domain, so an Alexandria provider under a different name from the other catalogs (a rename, or a slug that is not the brand) is missed. Orthogonal publishes docs links for only 32 of its 81 sources. The other 49 match on name only.
 
 ## Scratch that is not in git
 
