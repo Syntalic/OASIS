@@ -4,14 +4,15 @@ One line per row, same order, joined on (catalog, endpoint_id, path). Each
 price is kept as the catalog published it: the number, its currency, and
 what it is charged per. `usd` is set only where the catalog itself states a
 dollar figure (Treg's usd, Orthogonal's USDC price, Monid's hosted USD
-price). Nothing is converted here: Firecrawl credits, vendor credits and
-CNY stay in their own unit until someone decides a rate.
+price). The `norm` block then puts every priced row in dollars on one
+footing; see normalize() and FIRECRAWL_USD_PER_CREDIT.
 
 Inputs:
   step0/endpoints.jsonl
   /tmp/oasis-sources/treg-endpoints.json, treg-platforms/*.json
   /tmp/oasis-sources/orthogonal-mono-openapi.json
   /tmp/oasis-sources/schemas/alex-openapi/*.json
+  step3/alexandria_findtools_prices.json (free find-tools prices for the 40 providers with no OpenAPI file)
   /tmp/oasis-sources/monid-endpoints.json (repo amounts in vendor units)
   step3/monid_hosted.json (snapshot of free `monid inspect -j` reads;
       rebuild with: python3 build_prices.py --monid-snapshot <inspect-out-dir>...)
@@ -46,7 +47,11 @@ def treg_prices():
                  'free': 'free'}.get(e['cost_type'])
         extra = {k: c[k] for k in ('confidence', 'source', 'source_url', 'checked', 'reported_charge',
                                    'usd_min', 'usd_default', 'rate_usd', 'rate_usd_min', 'rate_unit',
-                                   'call_fee', 'worst_case') if k in c}
+                                   'display_usd', 'display_unit', 'call_fee', 'worst_case', 'reserve') if k in c}
+        if 'fallback' in c or 'table' in c:
+            # Treg's usd here is the hold: the most one call can be charged
+            # (e.g. limit x rate at the vendor's largest limit), not a unit price.
+            extra['usd_is_hold'] = True
         if e.get('cost_varies'):
             extra['varies'] = e['cost_varies']
         if e['kind'] == 'routed':
@@ -128,6 +133,21 @@ def alexandria_prices():
             out[k] = rec('free' if v == 0 else 'priced', v, 'firecrawl_credit', basis, unit, 1, None,
                          'fixed' if basis == 'call' else 'variable', b.get('description'),
                          'alexandria openapi', extra)
+    # Providers with no OpenAPI file: Firecrawl find-tools publishes the same
+    # credit price (creditsCost, perRecord); snapshot fetched free 2026-12-10.
+    ft = json.load(open(os.path.join(HERE, 'alexandria_findtools_prices.json')))['providers']
+    for slug, caps in ft.items():
+        for cap, c in caps.items():
+            k = f"{slug}#{cap}"
+            if k in out:
+                continue
+            v = c['creditsCost']
+            b = c.get('billing') or {}
+            basis, unit = ('record', 'record') if c.get('perRecord') else \
+                (('unit', b['unitLabel']) if b.get('unitLabel') else ('call', 'call'))
+            extra = {'max_credits': b['maxCredits']} if b.get('maxCredits') is not None else {}
+            out[k] = rec('free' if v == 0 else 'priced', v, 'firecrawl_credit', basis, unit, 1, None,
+                         'fixed' if basis == 'call' else 'variable', None, 'firecrawl find-tools', extra)
     return out
 
 
@@ -224,6 +244,124 @@ def monid_prices():
     return out
 
 
+# ----------------------------------------------------------- normalize
+# One Firecrawl credit in dollars. Alexandria's own billing notes convert a
+# vendor's dollar cost at 1,000 credits per dollar ("Firecrawl credits are that
+# USD price times 1,000"), and Firecrawl's Standard plan billed monthly is $99
+# for 100,000 credits ($0.00099). Plan range, from firecrawl.dev/pricing
+# (effective 2026-09-04): Scale billed yearly $0.000599 to a Hobby top-up $0.005.
+FIRECRAWL_USD_PER_CREDIT = 0.001
+FIRECRAWL_USD_RANGE = (0.000599, 0.005)
+
+VENDOR_UNITS = {'credit', 'api_unit', 'analysis_unit', 'index_item_unit', 'lookup_credit', 'unit'}
+CALL_WORDS = ('call', 'request', 'lookup', 'enrich', 'reveal', 'verification', 'task', 'query', 'search',
+              'result set', 'overview', 'analysis')
+ITEM_WORDS = ('result', 'record', 'row', 'page', 'post', 'user', 'review', 'keyword', 'domain', 'employee',
+              'ad', 'item', 'target', 'image', 'follower', 'compan', 'person', 'people', 'email', 'profile',
+              'listing', 'video', 'job', 'lead', 'creator', 'referrer', 'competitor', 'backlink', 'metric',
+              'channel', 'advertiser', 'announcement', 'product', 'clip')
+SUCCESS_WORDS = ('found', 'successful', 'nonempty', 'non-empty', 'matched', 'completed', 'finished',
+                 'with data', 'returned')
+
+
+def unit_class(label):
+    """call: one charge per request. item: per thing returned (result, record,
+    row, page...). input: per input size (characters, bytes, tokens). time: per
+    second or minute. vendor_unit: a vendor credit or step whose count per call
+    is not stated."""
+    l = (label or 'call').lower().strip()
+    if l == 'call':
+        return 'call'
+    if l.endswith('credit') or l in VENDOR_UNITS or 'step' in l:
+        return 'vendor_unit'
+    if any(w in l for w in ('character', 'byte', 'token', 'subquery', 'word')):
+        return 'input'
+    if any(w in l for w in ('second', 'minute', 'hour')):
+        return 'time'
+    if l.startswith('matched '):
+        return 'call'          # one charge per successful single lookup ("matched person")
+    if ('returned' in l or 'found' in l or ' plus ' in l) and 'call' not in l:
+        return 'item'
+    if any(w in l for w in CALL_WORDS):
+        return 'call'
+    if any(w in l for w in ITEM_WORDS):
+        return 'item'
+    return 'vendor_unit'
+
+
+def r6(x):
+    return None if x is None else round(x, 8)
+
+
+def normalize(row):
+    """Dollar figures on one footing. usd_per_unit is the dollars for one billed
+    unit; usd_min_call is the cheapest successful call (one call, or one unit
+    plus any fixed fee); rank_ready means the price is per call, so listings
+    can be ranked on it without assuming how many items a call returns."""
+    st, cat, ex = row['status'], row['catalog'], row['extra']
+    if st == 'free':
+        return {'usd_per_unit': 0.0, 'unit': row['unit'] or 'call', 'unit_class': 'call', 'charged_on': None,
+                'usd_min_call': 0.0, 'usd_typical_call': None, 'usd_max_call': None, 'usd_from': 'catalog',
+                'rank_ready': True}
+    if st != 'priced':
+        return None
+    unit, charged_on, typical, maxc, fixed_fee = row['unit'], None, None, None, 0.0
+    if cat == 'treg':
+        usd_from = 'treg usd'
+        per_unit = row['usd']
+        if ex.get('rate_usd') is not None:
+            per_unit, unit = ex['rate_usd'], ex.get('rate_unit') or unit
+        elif ex.get('display_usd') is not None:
+            per_unit, unit = ex['display_usd'], ex.get('display_unit') or unit
+        elif ex.get('usd_is_hold'):
+            per_unit = ex.get('usd_min')
+        cls = unit_class(unit)
+        if cls == 'vendor_unit' and row['basis'] in ('call', 'success') and (unit or '').lower() in VENDOR_UNITS:
+            cls = 'call'        # Treg prices a vendor-unit route per call (Majestic: 1,000 units = $0.004 a call)
+        charged_on = {'call': 'every_call', 'success': 'success_only'}.get(row['basis'])
+        fixed_fee = ex.get('call_fee') or 0.0
+        typical = ex.get('usd_default')
+        if typical is None and cls == 'item' and per_unit is not None:
+            dflt = next((v.get('default', {}).get('value') for v in (ex.get('reserve') or {}).values()
+                         if isinstance(v, dict)), None)
+            typical = per_unit * dflt + fixed_fee if isinstance(dflt, (int, float)) else None
+        maxc = row['usd'] if ex.get('usd_is_hold') else None
+        min_call = ex.get('usd_min') if ex.get('usd_min') is not None else \
+            (per_unit + fixed_fee if per_unit is not None and cls in ('call', 'item', 'vendor_unit') else None)
+    elif cat == 'orthogonal':
+        usd_from, per_unit, cls, charged_on = 'orthogonal usdc', row['usd'], 'call', 'every_call'
+        min_call = per_unit
+    elif cat == 'alexandria':
+        usd_from = f'firecrawl_credit@{FIRECRAWL_USD_PER_CREDIT}'
+        per_unit = row['amount'] * FIRECRAWL_USD_PER_CREDIT
+        cls = unit_class(unit)
+        if row['basis'] == 'record':
+            cls = 'item'
+        if any(w in (unit or '').lower() for w in SUCCESS_WORDS):
+            charged_on = 'success_only'
+        if ex.get('max_credits') is not None:
+            maxc = ex['max_credits'] * FIRECRAWL_USD_PER_CREDIT
+        min_call = per_unit if cls in ('call', 'item', 'vendor_unit') else None
+    else:  # monid
+        usd_from = 'monid usd'
+        perq = row['per_quantity'] or 1
+        per_unit = row['amount'] / perq if row['amount'] is not None and row['basis'] == 'unit' else row['amount']
+        cls = unit_class(unit) if row['basis'] else None
+        fixed_fee = ex.get('flat_fee') or 0.0
+        if row['pricing'] == 'tiered':
+            # Monid's headline amount already adds the fixed fees and one primary unit
+            # (Google Scholar: $0.00001 start + $0.005 setup + $0.014554 a page = $0.019564).
+            min_call = row['amount'] if cls in ('call', 'item') else None
+            alts = [v['price']['amount']['value'] for v in (ex.get('detail') or {}).get('variants', [])
+                    if (v.get('price') or {}).get('amount')]
+            maxc = max(alts) if alts else None
+        else:
+            min_call = per_unit + fixed_fee if per_unit is not None and cls in ('call', 'item') else None
+    return {'usd_per_unit': r6(per_unit), 'unit': unit, 'unit_class': cls, 'charged_on': charged_on,
+            'usd_min_call': r6(min_call), 'usd_typical_call': r6(typical), 'usd_max_call': r6(maxc),
+            'usd_from': usd_from, 'rank_ready': cls == 'call' and min_call is not None}
+
+
 # ---------------------------------------------------------------- main
 def main():
     by_cat = {'treg': treg_prices(), 'orthogonal': orthogonal_prices(),
@@ -238,7 +376,12 @@ def main():
                         source=None)
             row = {'catalog': r['catalog'], 'endpoint_id': r['endpoint_id'], 'path': r['path']}
             row.update(p)
+            row['norm'] = n = normalize(row)
             s = stats[r['catalog']]
+            if n:
+                s['norm:' + str(n['unit_class'])] += 1
+                s['norm_min_call'] += n['usd_min_call'] is not None
+                s['norm_rank_ready'] += n['rank_ready']
             s['rows'] += 1
             s[p['status']] += 1
             if p['usd'] is not None:
@@ -249,23 +392,33 @@ def main():
             s['currency:' + str(p['currency'])] += 1
             f.write(json.dumps(row, ensure_ascii=False, separators=(',', ':')) + '\n')
     summary = {c: dict(sorted(s.items())) for c, s in stats.items()}
+    summary['firecrawl_usd_per_credit'] = FIRECRAWL_USD_PER_CREDIT
+    summary['firecrawl_usd_per_credit_range'] = list(FIRECRAWL_USD_RANGE)
     summary['notes'] = [
-        'usd is a dollar figure the catalog published: Treg usd (its own conversion of vendor '
-        'credits and CNY), Orthogonal USDC (a dollar stablecoin), Monid hosted USD. It is null '
-        'for Alexandria, which prices in Firecrawl credits.',
-        'basis says what one charge buys: call, success (a call billed only when it returns), '
-        'result, record, or unit (a vendor unit named in `unit`). Prices on different bases '
-        'are not comparable without knowing how many results a call returns.',
-        'Alexandria amount is the structured credit price, which Firecrawl find-tools also '
-        'reports. text_states_other_credits counts rows whose own prose names a different credit '
-        'amount; extra.text_states_credits lists it.',
-        'Orthogonal dynamic prices are set in the 402 challenge per request; the paid URLs were not called.',
-        'Alexandria rows for the 40 providers with no OpenAPI file have no price here. Firecrawl '
-        'find-tools with includeCosts publishes one for free; it was not fetched.',
+        'amount, currency, basis, unit and per_quantity are the price as the catalog published it. '
+        'usd is a dollar figure the catalog itself states (Treg usd, Orthogonal USDC, Monid USD); '
+        'null for Alexandria.',
+        'norm puts every priced row in dollars. usd_per_unit: one billed unit. usd_min_call: the '
+        'cheapest successful call (one call, or one unit plus any fixed fee). usd_typical_call: '
+        "the catalog's default-size call where it states one. usd_max_call: the stated cap or hold. "
+        'rank_ready: billed per call, so listings rank on usd_min_call without assuming how many '
+        'items a call returns.',
+        'Alexandria credits are converted at firecrawl_usd_per_credit: Alexandria\'s own notes price '
+        'vendor dollars at 1,000 credits per dollar, and Firecrawl Standard billed monthly is $99 '
+        'for 100,000 credits. A buyer pays between the two ends of firecrawl_usd_per_credit_range '
+        'depending on plan (firecrawl.dev/pricing, effective 2026-09-04).',
+        'Treg usd is a hold, not a unit price, where its cost object has a table or fallback '
+        '(extra.usd_is_hold); norm then uses usd_min, usd_default and the rate instead.',
+        'Alexandria amount is the structured credit price; find-tools reports the same number. '
+        'text_states_other_credits counts rows whose prose names a different amount.',
+        'Orthogonal dynamic prices are set in each request\'s 402 payment challenge; Orthogonal '
+        'publishes no number or range for them, and the payment URLs were not called.',
+        'Alexandria rows for the 40 providers with no OpenAPI file are priced from Firecrawl '
+        'find-tools (alexandria_findtools_prices.json, fetched free 2026-12-10).',
     ]
     json.dump(summary, open(os.path.join(HERE, 'summary.json'), 'w'), indent=2, ensure_ascii=False)
     print(json.dumps({c: {k: v for k, v in s.items() if not k.startswith(('basis:', 'currency:'))}
-                      for c, s in stats.items()}, indent=1))
+                      for c, s in stats.items()}))
 
 
 if __name__ == '__main__':

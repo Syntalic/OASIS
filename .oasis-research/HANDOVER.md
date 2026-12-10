@@ -65,7 +65,7 @@ The working model discussed, and not implemented: a task is the job, a tool is o
 
 1. ~~Retry the Alexandria providers that returned HTTP 403.~~ Done 2026-12-09: 459 rows filled, and the 368 blanks left all return "Not found" or are not in the OpenAPI file.
 2. ~~Map the same vendor across the four catalogs.~~ Done 2026-12-10: [step2/vendors.jsonl](step2/vendors.jsonl), described under "Vendor match" below.
-3. ~~Add a price to each listing.~~ Done 2026-12-10: [step3/prices.jsonl](step3/prices.jsonl), described under "Prices" below.
+3. ~~Add a price to each listing and normalize it to dollars.~~ Done 2026-12-10: [step3/prices.jsonl](step3/prices.jsonl), described under "Prices" below. Open: the 645 Orthogonal dynamic prices.
 4. Join listings that are the same vendor and the same upstream call. Apollo people search does not join Apollo organization enrich.
 5. Join different vendors that do the same job, using Treg capability labels as a clue, not as proof.
 6. Compare response shapes only where both sides have a real schema or example. One sample, or a shell of empty objects, is not `schema_match: same`.
@@ -98,27 +98,46 @@ Known limits: Alexandria publishes no vendor domain, so an Alexandria provider u
 
 ## Prices (step 3)
 
-[step3/prices.jsonl](step3/prices.jsonl) has one line per row of `step0/endpoints.jsonl`, in the same order, joined on `catalog`, `endpoint_id` and `path`. Each line keeps the price as the catalog published it: `amount` in `currency`, charged per `basis` (call, success, result, record, or a vendor `unit`) and `per_quantity`. `usd` is filled only where the catalog itself states a dollar figure. Nothing was converted. `extra` holds the catalog-specific detail: Treg's confidence and source, Orthogonal's payment rails, Alexandria's `max_credits`, and Monid's tiers and vendor units. Rebuild with `step3/build_prices.py`.
+[step3/prices.jsonl](step3/prices.jsonl) has one line per row of `step0/endpoints.jsonl`, in the same order, joined on `catalog`, `endpoint_id` and `path`. Each line has two layers. The raw layer keeps the price as the catalog published it: `amount` in `currency`, charged per `basis` (call, success, result, record, or a vendor `unit`) and `per_quantity`, with `usd` only where the catalog itself states a dollar figure, and catalog detail in `extra`. The `norm` block puts it in dollars on one footing. Rebuild with `step3/build_prices.py`.
 
-| Catalog | Rows | USD per call or success | USD on another basis | Credits only | No price |
+`norm` fields:
+
+- `usd_per_unit`: dollars for one billed unit, and `unit` names it.
+- `unit_class`: `call` (one charge per request), `item` (per thing returned: result, record, row, page), `input` (per character, byte or token), `time` (per second or minute), or `vendor_unit` (a vendor credit or step whose count per call is not stated).
+- `charged_on`: `success_only` where the catalog says empty or failed calls are free, `every_call` where it says they are not, else null.
+- `usd_min_call`: the cheapest successful call. That is one call, or one unit plus any fixed fee. Monid's headline amount already includes its fixed fees (Google Scholar: $0.00001 start + $0.005 setup + $0.014554 a page = $0.019564).
+- `usd_typical_call`: the catalog's default-size call where it states one (Treg `usd_default`, or Treg's default reserve times the rate: Lusha search, 25 rows, $0.1248).
+- `usd_max_call`: a stated cap or hold (Treg hold, Alexandria `maxCredits`, Monid's dearest variant).
+- `rank_ready`: billed per call, so listings rank on `usd_min_call` without assuming how many items a call returns.
+
+| Catalog | Rows | Rank-ready (per call) | Min call, per item or vendor unit | Unit price only | No price |
 |---|---:|---:|---:|---:|---:|
-| Treg | 4,294 | 3,710 | 384 | | 200 (no published rate) |
+| Treg | 4,294 | 3,590 | 473 | 31 | 200 (no published rate) |
 | Orthogonal | 1,860 | 998 | | | 645 dynamic, 217 not listed |
-| Monid | 768 | 399 | 255 | | 114 (not in the hosted catalog) |
-| Alexandria | 9,409 | | | 9,041 | 368 (no OpenAPI file) |
+| Monid | 768 | 399 | 221 | 34 | 114 (not in the hosted catalog) |
+| Alexandria | 9,409 | 8,832 | 574 | 2 | 1 (`firecrawl report-missing-data`) |
 
-Where each number comes from:
+Among vendors sold on more than one catalog, the rank-ready rows are Treg 1,480, Orthogonal 827, Monid 307 and Alexandria 457. Those are the rows step 4 can rank first.
 
-- **Treg** `cost_usd`, `cost_type` and `cost_unit` from the catalog rollup, with the original value and currency (USD, vendor credit, CNY) from the platform pages. `usd` is Treg's own conversion. Its `routed` endpoints pick a provider per call, so their price is a range (see `extra.varies`).
-- **Orthogonal** `x-payment-info.price` in USDC. USDC is a dollar stablecoin, so `usd` equals the price. 645 operations say `dynamic`: the price arrives in the 402 challenge for each request, and the paid URLs were not called.
+Decisions taken (2026-12-10):
+
+- **One Firecrawl credit = $0.001** (`FIRECRAWL_USD_PER_CREDIT`). Two sources agree: Alexandria's own billing notes convert vendor dollars at 1,000 credits per dollar ("Firecrawl credits are that USD price times 1,000", Cloro; HarvestAPI "$0.004 per request … 4 Firecrawl credits"), and Firecrawl's Standard plan billed monthly is $99 for 100,000 credits, $0.00099. What a buyer really pays ranges from $0.000599 (Scale, billed yearly) to $0.005 (a Hobby top-up), per firecrawl.dev/pricing effective 2026-09-04; `summary.json` keeps that range.
+- **Treg's `usd` is sometimes a hold, not a price.** Where its cost object has a `table` or `fallback`, `usd` is the most one call can be held at (LeadsForge: $1,225, its largest limit at $0.0245 a follower). `extra.usd_is_hold` marks those 135 rows; `norm` uses `usd_min`, `usd_default` and the per-unit rate instead, and keeps the hold as `usd_max_call`. Otherwise Treg's `usd` is per one `cost_unit` (Local Falcon: $6.40 per 1,000 calls = $0.0064 a call).
+- **Treg vendor units billed per call count as per call.** Majestic's 1,000 analysis units are $0.004 a call.
+- **Orthogonal dynamic prices stay unpriced.** Orthogonal publishes no number or range for them (checked `openapi.json`, `discover/llms.txt` and the `/discover` JSON, which lists 647 as `"dynamic"`). The only source is each request's 402 payment challenge, which this branch has not called.
+
+Where each raw number comes from:
+
+- **Treg** `cost_usd`, `cost_type` and `cost_unit` from the catalog rollup, with the original value and currency (USD, vendor credit, CNY) and the min, default and hold figures from the platform pages. Its `routed` endpoints pick a provider per call, so their price is a range (see `extra.varies`).
+- **Orthogonal** `x-payment-info.price` in USDC. USDC is a dollar stablecoin, so `usd` equals the price.
 - **Monid** hosted prices from free `monid inspect -j` reads, saved in [step3/monid_hosted.json](step3/monid_hosted.json), because the public repo states amounts in vendor units (Hunter credits, Ahrefs API units). The repo amounts stay in `extra.vendor_units`. Monid names an endpoint by its `endpoint` field, or else by `request.path` (`shared/core/schema/endpoint/def.ts`); a first pass with the names from the older compile in `/tmp/oasis-sources/monid-endpoints.json` got NOT_FOUND on 306 of 768, and a second pass using Monid's rule priced 196 more. The other 114 have no hosted price: 113 return NOT_FOUND under the name Monid's rule gives (contextdev 19, litescrape 15, outbound-dev 14, kling 12, clay 10, ploid 10, and others), and one (`apify /crawlerbros/reddit-comment-scraper`) returned an internal error twice. The raw inspect output stays in the session scratchpad; `monid_hosted.json` is the compact copy.
-- **Alexandria** `credits_per_call`, `credits_per_unit` (with `billing.unitLabel`) or `credits_per_record` from each provider's OpenAPI file, in Firecrawl credits. On Apollo these match Firecrawl find-tools `creditsCost` exactly. 447 rows have description text naming a different credit amount (Apollo's says 30 where the price is 11); `extra.text_states_credits` lists those amounts. The 40 providers with no OpenAPI file have no price here. Firecrawl find-tools with `includeCosts` publishes one for free, but returning it through the chat costs too much context; a direct API call would do it.
+- **Alexandria** `credits_per_call`, `credits_per_unit` (with `billing.unitLabel`) or `credits_per_record` from each provider's OpenAPI file, in Firecrawl credits. For the 40 providers with no OpenAPI file, the same `creditsCost` and `perRecord` from Firecrawl find-tools, saved in [step3/alexandria_findtools_prices.json](step3/alexandria_findtools_prices.json) (free; fetched through the `fc.py` request helper in `syntalic/dogfooding/scripts`, whose key stays in that gitignored `.env`; find-tools takes no `includeCosts` option over the API, the price is in the plain response). On Apollo the OpenAPI numbers match find-tools exactly. 447 rows have description text naming a different credit amount (Apollo's says 30 where the price is 11); `extra.text_states_credits` lists those amounts.
 
 Comparison limits:
 
-- A price per call and a price per result compare only when you know how many results a call returns.
-- Alexandria cannot be compared in dollars until someone sets a dollar value for a Firecrawl credit. One provider's own billing note puts the dearest published rate near $0.001 a credit (Adyntel: "$0.00882 per credit … One credit is 9 Firecrawl credits"), but that is one vendor's arithmetic, not Firecrawl's price list.
-- Among vendors sold on more than one catalog, these rows have a USD price per call or success: Treg 1,565, Orthogonal 827, Monid 307. Those are the rows step 4 can rank first.
+- A per-item price ranks against a per-call price only once you know how many items a call returns. `usd_min_call` for an item price is one item.
+- Treg rounds some per-item prices up to started blocks (Lusha: 1 credit per started block of 25 rows). `usd_min_call` does not model the rounding; the note says when it applies.
+- Alexandria's text labels are free-form (83 distinct unit labels); `unit_class` is a keyword rule in `unit_class()`, so check a surprising row's `unit` by eye.
 
 ## Scratch that is not in git
 

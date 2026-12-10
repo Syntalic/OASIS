@@ -1,0 +1,1121 @@
+{
+ "catalogueVersion": [
+  "sha256:0ff8bb1b2275df2a33eb6d4cb7c9b5cb5b6f2b0e85e9ed4da51db63345256237"
+ ],
+ "fetched": "2026-12-10",
+ "how": "Firecrawl find-tools (free, creditsCost 0), providers=[p], expand=[], limit=100, via the dogfooding fc.py request helper",
+ "providers": {
+  "adstransparency-google-com": {
+   "ad-transparency/get_ad": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "ad-transparency/get_advertiser": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "ad-transparency/list_ads": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "ad-transparency/political_stats": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "ad-transparency/resolve_locations": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "ad-transparency/search_advertisers": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "ad-transparency/suggest": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "airbnb-com": {
+   "vacation-rental-listings/get_availability": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "vacation-rental-listings/get_listing": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "vacation-rental-listings/get_policies": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "vacation-rental-listings/get_price_quote": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "vacation-rental-listings/get_reviews": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "vacation-rental-listings/search_stays": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "vacation-rental-listings/suggest_destinations": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "amazon-com": {
+   "products/bestsellers": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/offer": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/photos": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/prices": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/product": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/review_summary": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/reviews": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/search": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/specifications": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/suggestions": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/variants": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/variations": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "amazon-in": {
+   "products/photos": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/product": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/review_summary": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/search": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/specifications": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/variations": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "autotrader-com": {
+   "vehicles/get_listing": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "vehicles/listing_facets": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "vehicles/search_listings": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "vehicles/suggest_make_model": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "vehicles/vehicle_specs": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "bhphotovideo-com": {
+   "products/browse_category": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/list_category": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/lookup_part_number": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/search_products": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "booking-com": {
+   "hotels/availability": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "hotels/hotel": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "hotels/locations": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "hotels/reviews": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "hotels/search": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "hotels/surroundings": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "branding": {
+   "extract": {
+    "creditsCost": 1,
+    "perRecord": false
+   }
+  },
+  "cftc": {
+   "disaggregated/combined": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "disaggregated/futures-only": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "financial/combined": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "financial/futures-only": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "legacy/combined": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "legacy/futures-only": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "supplemental/index-traders": {
+    "creditsCost": 1,
+    "perRecord": false
+   }
+  },
+  "classpass-com": {
+   "fitness-classes/location": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "fitness-classes/markets": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "fitness-classes/schedule": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "fitness-classes/search_schedules": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "fitness-classes/search_venues": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "fitness-classes/venue": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "fitness-classes/venue_schedule": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "costco-com": {
+   "products/find_warehouses": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/get_availability": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/get_product": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/get_reviews": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/list_deals": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/suggest_queries": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "craigslist-org": {
+   "housing/posting": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "housing/regions": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "housing/search": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "ebay-com": {
+   "listings/item": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "listings/item_shipping": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "listings/item_variations": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "listings/product_reviews": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "listings/suggest": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "expedia-co-uk": {
+   "hotels/availability": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "hotels/locations": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "hotels/search": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "expedia-com": {
+   "car-rentals/locations": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "car-rentals/offer": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "car-rentals/policies": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "car-rentals/search": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "finance-yahoo-com": {
+   "equities/dividends": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "equities/earnings": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "equities/history": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "equities/quote": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "equities/search": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "flights-google-com": {
+   "flights/search_flights": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "flights/suggest_places": {
+    "creditsCost": 0,
+    "perRecord": false
+   }
+  },
+  "fred": {
+   "categories/category": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "categories/children": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "categories/related": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "categories/related-tags": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "categories/series": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "categories/tags": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "releases/dates": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "releases/related-tags": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "releases/release": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "releases/release-dates": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "releases/releases": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "releases/series": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "releases/sources": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "releases/tables": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "releases/tags": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "series/categories": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "series/observations": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "series/release": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "series/search": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "series/search-related-tags": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "series/search-tags": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "series/series": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "series/tags": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "series/updates": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "series/vintage-dates": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "sources/releases": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "sources/source": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "sources/sources": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "tags/related": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "tags/series": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "tags/tags": {
+    "creditsCost": 0,
+    "perRecord": false
+   }
+  },
+  "hertz-com": {
+   "car-rentals/location": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "car-rentals/location_policies": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "car-rentals/locations": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "car-rentals/offers": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "homedepot-com": {
+   "products/browse_category": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/find_stores": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/get_product": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/search_products": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "ihg-com": {
+   "hotels/hotel_profile": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "hotels/meeting_spaces": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "hotels/price_summary": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "hotels/rate_categories": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "hotels/room_rates": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "hotels/search_hotels": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "hotels/suggest_destinations": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "indeed-com": {
+   "jobs/employer": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "jobs/job": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "jobs/search": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "jobs-apple-com": {
+   "job-postings/get_job": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "job-postings/list_store_locations": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "job-postings/list_teams": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "job-postings/lookup_locations": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "job-postings/search_jobs": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "job-postings/suggest_roles": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "lowes-com": {
+   "products/category_products": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/product": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "products/suggest": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "mobile-de": {
+   "vehicle-listing/count_listings": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "vehicle-listing/list_makes": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "vehicle-listing/list_models": {
+    "creditsCost": 0,
+    "perRecord": false
+   },
+   "vehicle-listing/listing_detail": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "vehicle-listing/search_listings": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "vehicle-listing/similar_listings": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "pricing-us-east-1-amazonaws-com": {
+   "cloud-pricing/ec2_on_demand_prices": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "cloud-pricing/offers_list": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "cloud-pricing/records_list": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "cloud-pricing/regions_list": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "cloud-pricing/source_status": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "cloud-pricing/versions_list": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "redfin-com": {
+   "properties/amenities": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/floor_plans": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/listings_newest": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/policies": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/related_areas": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/rental": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/search": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "rei-com": {
+   "events/find_stores": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "events/get_event": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "events/get_event_session": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "events/search_articles": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "events/search_events": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "events/search_products": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "resy-com": {
+   "restaurants/availability": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "restaurants/calendar": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "restaurants/locations": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "restaurants/search_venues": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "restaurants/slot_conditions": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "restaurants/venue": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "rightmove-co-uk": {
+   "property-listings/locations": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "property-listings/property": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "property-listings/search": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "property-listings/sold_prices": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "ritzcarlton-com": {
+   "hotel/dining": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "hotel/event_spaces": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "hotel/hotel": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "hotel/hotels": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "hotel/rooms": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "rtings-com": {
+   "tests/guides": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "tests/products": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "tests/ranking": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "tests/review": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "semanticscholar-org": {
+   "papers/get_author": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "papers/get_author_papers": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "papers/get_citations": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "papers/get_paper": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "papers/get_papers": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "papers/get_recommendations": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "papers/get_references": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "papers/match_paper": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "papers/search_authors": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "papers/search_papers": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "tickpick-com": {
+   "events/categories": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "events/event": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "events/event_price_history": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "events/nearby_events": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "events/performer_events": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "events/search": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "events/venue_events": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "treasury-fiscal-data": {
+   "auctions/results": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "auctions/upcoming": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "buybacks/operations": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "buybacks/securities": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "daily-statement/deposits-and-withdrawals": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "daily-statement/operating-cash-balance": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "daily-statement/public-debt-transactions": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "debt/average-interest-rates": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "debt/historical-outstanding": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "debt/interest-expense": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "debt/to-the-penny": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "monthly-statement/receipts-and-outlays": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "rates/exchange": {
+    "creditsCost": 1,
+    "perRecord": false
+   },
+   "reserves/gold": {
+    "creditsCost": 1,
+    "perRecord": false
+   }
+  },
+  "ubereats-com": {
+   "restaurants/cities": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "restaurants/city_stores": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "restaurants/find_address": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "x-com": {
+   "posts/lookup": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "posts/search": {
+    "creditsCost": 3,
+    "perRecord": false
+   },
+   "users/lookup": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "users/posts": {
+    "creditsCost": 3,
+    "perRecord": false
+   }
+  },
+  "youtube": {
+   "read": {
+    "creditsCost": 1,
+    "perRecord": false
+   }
+  },
+  "youtube-com": {
+   "videos/channel_live": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "videos/channel_playlists": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "videos/channel_shorts": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "videos/channel_videos": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "videos/comment_replies": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "videos/playlist_videos": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "videos/resolve_channel": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "videos/search_videos": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "videos/video_comments": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "videos/video_details": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "videos/video_transcript": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  },
+  "zillow-com": {
+   "properties/building": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/comparables": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/listings_newest": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/locations": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/map": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/nearby": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/price_history": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/property": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/rental": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/rental_search": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/schools": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/scores": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/search": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/tax_history": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/value_history": {
+    "creditsCost": 5,
+    "perRecord": false
+   },
+   "properties/zori": {
+    "creditsCost": 5,
+    "perRecord": false
+   }
+  }
+ }
+}
