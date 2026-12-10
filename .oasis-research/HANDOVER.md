@@ -65,7 +65,7 @@ The working model discussed, and not implemented: a task is the job, a tool is o
 
 1. ~~Retry the Alexandria providers that returned HTTP 403.~~ Done 2026-12-09: 459 rows filled, and the 368 blanks left all return "Not found" or are not in the OpenAPI file.
 2. ~~Map the same vendor across the four catalogs.~~ Done 2026-12-10: [step2/vendors.jsonl](step2/vendors.jsonl), described under "Vendor match" below.
-3. Add a price to each listing. The caches already hold them: Treg `cost_usd`, `cost_type` and `cost_unit` per endpoint in `treg-endpoints.json`; Orthogonal `x-payment-info.price` on 1,643 of 1,860 operations in `orthogonal-mono-openapi.json`; Alexandria `credits_per_call` per capability in each provider OpenAPI file (credits, not dollars); Monid billing in the connector source (676 of 768 `endpoint.ts` files mention it, often in vendor units such as Ahrefs API units; not parsed yet). Keep the unit with the number. Do not convert credits to dollars until someone decides the rate.
+3. ~~Add a price to each listing.~~ Done 2026-12-10: [step3/prices.jsonl](step3/prices.jsonl), described under "Prices" below.
 4. Join listings that are the same vendor and the same upstream call. Apollo people search does not join Apollo organization enrich.
 5. Join different vendors that do the same job, using Treg capability labels as a clue, not as proof.
 6. Compare response shapes only where both sides have a real schema or example. One sample, or a shell of empty objects, is not `schema_match: same`.
@@ -95,6 +95,30 @@ Not joined on purpose: regional storefronts (Amazon US and Amazon India, eBay UK
 `names_others` on a source is a clue, not a classification. It is set when at least 5 of its rows, and at least 30%, name another vendor or a well-known platform in the endpoint id or path. 54 sources (4,175 rows) have it, among them AnyAPI (`anyapi.ahrefs.backlinks`), TikHub, JustOneAPI, ScrapeCreators, LiteScrape, DataForSEO, Crawl4AI, Treg's own `treg.*` routes, Apify, Bright Data, Replicate and OpenRouter. These sell scrapes of, or routes to, someone else's platform. Step 5 needs that: AnyAPI's `ahrefs.backlinks` and Ahrefs' own backlinks call are different vendors doing the same job. The vendor match does not join them.
 
 Known limits: Alexandria publishes no vendor domain, so an Alexandria provider under a different name from the other catalogs (a rename, or a slug that is not the brand) is missed. Orthogonal publishes docs links for only 32 of its 81 sources. The other 49 match on name only.
+
+## Prices (step 3)
+
+[step3/prices.jsonl](step3/prices.jsonl) has one line per row of `step0/endpoints.jsonl`, in the same order, joined on `catalog`, `endpoint_id` and `path`. Each line keeps the price as the catalog published it: `amount` in `currency`, charged per `basis` (call, success, result, record, or a vendor `unit`) and `per_quantity`. `usd` is filled only where the catalog itself states a dollar figure. Nothing was converted. `extra` holds the catalog-specific detail: Treg's confidence and source, Orthogonal's payment rails, Alexandria's `max_credits`, and Monid's tiers and vendor units. Rebuild with `step3/build_prices.py`.
+
+| Catalog | Rows | USD per call or success | USD on another basis | Credits only | No price |
+|---|---:|---:|---:|---:|---:|
+| Treg | 4,294 | 3,710 | 384 | | 200 (no published rate) |
+| Orthogonal | 1,860 | 998 | | | 645 dynamic, 217 not listed |
+| Monid | 768 | 399 | 255 | | 114 (not in the hosted catalog) |
+| Alexandria | 9,409 | | | 9,041 | 368 (no OpenAPI file) |
+
+Where each number comes from:
+
+- **Treg** `cost_usd`, `cost_type` and `cost_unit` from the catalog rollup, with the original value and currency (USD, vendor credit, CNY) from the platform pages. `usd` is Treg's own conversion. Its `routed` endpoints pick a provider per call, so their price is a range (see `extra.varies`).
+- **Orthogonal** `x-payment-info.price` in USDC. USDC is a dollar stablecoin, so `usd` equals the price. 645 operations say `dynamic`: the price arrives in the 402 challenge for each request, and the paid URLs were not called.
+- **Monid** hosted prices from free `monid inspect -j` reads, saved in [step3/monid_hosted.json](step3/monid_hosted.json), because the public repo states amounts in vendor units (Hunter credits, Ahrefs API units). The repo amounts stay in `extra.vendor_units`. Monid names an endpoint by its `endpoint` field, or else by `request.path` (`shared/core/schema/endpoint/def.ts`); a first pass with the names from the older compile in `/tmp/oasis-sources/monid-endpoints.json` got NOT_FOUND on 306 of 768, and a second pass using Monid's rule priced 196 more. The other 114 have no hosted price: 113 return NOT_FOUND under the name Monid's rule gives (contextdev 19, litescrape 15, outbound-dev 14, kling 12, clay 10, ploid 10, and others), and one (`apify /crawlerbros/reddit-comment-scraper`) returned an internal error twice. The raw inspect output stays in the session scratchpad; `monid_hosted.json` is the compact copy.
+- **Alexandria** `credits_per_call`, `credits_per_unit` (with `billing.unitLabel`) or `credits_per_record` from each provider's OpenAPI file, in Firecrawl credits. On Apollo these match Firecrawl find-tools `creditsCost` exactly. 447 rows have description text naming a different credit amount (Apollo's says 30 where the price is 11); `extra.text_states_credits` lists those amounts. The 40 providers with no OpenAPI file have no price here. Firecrawl find-tools with `includeCosts` publishes one for free, but returning it through the chat costs too much context; a direct API call would do it.
+
+Comparison limits:
+
+- A price per call and a price per result compare only when you know how many results a call returns.
+- Alexandria cannot be compared in dollars until someone sets a dollar value for a Firecrawl credit. One provider's own billing note puts the dearest published rate near $0.001 a credit (Adyntel: "$0.00882 per credit … One credit is 9 Firecrawl credits"), but that is one vendor's arithmetic, not Firecrawl's price list.
+- Among vendors sold on more than one catalog, these rows have a USD price per call or success: Treg 1,565, Orthogonal 827, Monid 307. Those are the rows step 4 can rank first.
 
 ## Scratch that is not in git
 

@@ -1,0 +1,64 @@
+{
+  "treg": {
+    "basis:None": 9,
+    "basis:call": 1794,
+    "basis:free": 917,
+    "basis:result": 390,
+    "basis:success": 1184,
+    "currency:CNY": 232,
+    "currency:None": 200,
+    "currency:USD": 3097,
+    "currency:credit": 747,
+    "currency:unit": 18,
+    "free": 917,
+    "not_listed": 200,
+    "priced": 3177,
+    "rows": 4294,
+    "with_usd": 4094
+  },
+  "orthogonal": {
+    "basis:None": 217,
+    "basis:call": 1643,
+    "currency:None": 217,
+    "currency:USDC": 1643,
+    "dynamic": 645,
+    "free": 19,
+    "not_listed": 217,
+    "priced": 979,
+    "rows": 1860,
+    "with_usd": 998
+  },
+  "monid": {
+    "basis:None": 133,
+    "basis:call": 399,
+    "basis:result": 217,
+    "basis:unit": 19,
+    "currency:None": 114,
+    "currency:USD": 654,
+    "free": 84,
+    "not_listed": 114,
+    "priced": 570,
+    "rows": 768,
+    "with_usd": 654
+  },
+  "alexandria": {
+    "basis:None": 368,
+    "basis:call": 8208,
+    "basis:record": 195,
+    "basis:unit": 638,
+    "currency:None": 368,
+    "currency:firecrawl_credit": 9041,
+    "free": 199,
+    "not_listed": 368,
+    "priced": 8842,
+    "rows": 9409,
+    "text_states_other_credits": 447
+  },
+  "notes": [
+    "usd is a dollar figure the catalog published: Treg usd (its own conversion of vendor credits and CNY), Orthogonal USDC (a dollar stablecoin), Monid hosted USD. It is null for Alexandria, which prices in Firecrawl credits.",
+    "basis says what one charge buys: call, success (a call billed only when it returns), result, record, or unit (a vendor unit named in `unit`). Prices on different bases are not comparable without knowing how many results a call returns.",
+    "Alexandria amount is the structured credit price, which Firecrawl find-tools also reports. text_states_other_credits counts rows whose own prose names a different credit amount; extra.text_states_credits lists it.",
+    "Orthogonal dynamic prices are set in the 402 challenge per request; the paid URLs were not called.",
+    "Alexandria rows for the 40 providers with no OpenAPI file have no price here. Firecrawl find-tools with includeCosts publishes one for free; it was not fetched."
+  ]
+}
