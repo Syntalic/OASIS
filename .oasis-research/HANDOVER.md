@@ -55,7 +55,7 @@ The fill used [step0/alex_openapi_cells.py](step0/alex_openapi_cells.py). Run on
 
 No OASIS source file was changed on this branch. No ingest, score, bind, or drop. No `schema_match: same`. No paid `monid run`, no billed `alexandria_library_read`, and no paid call to an Orthogonal 402 URL (unpaid quote requests were approved on 2026-12-10; see Prices).
 
-Prices were compared in conversation for a few calls (Apollo, Hunter, People Data Labs, and others). Those prices are not columns in this file.
+Prices for the same call on different catalogs are side by side in [step4/calls.jsonl](step4/calls.jsonl) (see "Same call" below). Nothing picks a default listing yet.
 
 An earlier crosswalk, counted in conversation, only stripped punctuation from slugs (1,233 keys, four on all four catalogs). It is replaced by the vendor match in [step2/](step2/), described below.
 
@@ -66,7 +66,7 @@ The working model discussed, and not implemented: a task is the job, a tool is o
 1. ~~Retry the Alexandria providers that returned HTTP 403.~~ Done 2026-12-09: 459 rows filled, and the 368 blanks left all return "Not found" or are not in the OpenAPI file.
 2. ~~Map the same vendor across the four catalogs.~~ Done 2026-12-10: [step2/vendors.jsonl](step2/vendors.jsonl), described under "Vendor match" below.
 3. ~~Add a price to each listing and normalize it to dollars.~~ Done 2026-12-10: [step3/prices.jsonl](step3/prices.jsonl), described under "Prices" below.
-4. Join listings that are the same vendor and the same upstream call. Apollo people search does not join Apollo organization enrich.
+4. ~~Join listings that are the same vendor and the same upstream call.~~ Done 2026-12-10: [step4/calls.jsonl](step4/calls.jsonl), described under "Same call" below.
 5. Join different vendors that do the same job, using Treg capability labels as a clue, not as proof.
 6. Compare response shapes only where both sides have a real schema or example. One sample, or a shell of empty objects, is not `schema_match: same`.
 7. Score a listing on price and on how much of the response it actually documents. Keep every listing. A score may name a default. It may not delete the others.
@@ -143,6 +143,45 @@ Comparison limits:
 - A per-item price ranks against a per-call price only once you know how many items a call returns. `usd_min_call` for an item price is one item.
 - Treg rounds some per-item prices up to started blocks (Lusha: 1 credit per started block of 25 rows). `usd_min_call` does not model the rounding; the note says when it applies.
 - Alexandria's text labels are free-form (83 distinct unit labels); `unit_class` is a keyword rule in `unit_class()`, so check a surprising row's `unit` by eye.
+
+## Same call (step 4)
+
+[step4/join_calls.py](step4/join_calls.py) gives every step 0 row a `call_id` ([step4/listings.jsonl](step4/listings.jsonl)). A call is one vendor's upstream operation, such as Apollo `POST /people/match`; a listing is one catalog's row for it. Joins happen only inside one vendor from step 2, so Apollo people search can never join Apollo organization enrich. The 16,331 rows make 11,189 calls. [step4/calls.jsonl](step4/calls.jsonl) holds the 1,138 calls sold on two or more catalogs (2,611 listings), each with its listings, their step 3 prices, and the cheapest catalog.
+
+| Catalogs | Calls |
+|---|---:|
+| Orthogonal + Treg | 432 |
+| Monid + Treg | 219 |
+| Alexandria + Treg | 159 |
+| Monid + Orthogonal | 123 |
+| Alexandria + Orthogonal + Treg | 99 |
+| Monid + Orthogonal + Treg | 70 |
+| Alexandria + Monid + Treg | 15 |
+| All four | 14 |
+| Alexandria + Orthogonal | 7 |
+
+Evidence, recorded per listing:
+
+- `path` (2,312 listings): same HTTP method and the same path once `/api`, `/v1`, `/v3` and Orthogonal's `/<slug>` prefix are removed. A bare `/` never joins on path alone.
+- `docs` (626): the same vendor docs URL, used only when that URL names one listing in each catalog. It catches renamed paths such as Surf's `/gateway/v1/exchange/depth` on Orthogonal and `/exchange/depth` on Monid, and Context.dev's `/brand/fonts` on Treg and `/web/fonts` on Monid.
+- `suffix` (210): same method and one path is the tail of the other, unique both ways.
+- `fields` (315): Alexandria only, because it publishes no upstream path. Each Alexandria capability of a shared vendor (562) is scored against that vendor's calls on request-field overlap (IDF-weighted), capability-name words against path words and Treg labels, and whether its text names the path. It joins when every name word matches and the score clears 0.45 with a 0.12 lead over the runner-up, or when half the name matches, an action word agrees, 2+ fields are shared, the field score is 0.8+ and the lead is doubled, or when the text names the path. All 319 joins were read by hand; 4 were wrong because the vendor's matching call is on no other catalog, and are refused in `ALEX_REJECT` (Scrape Creators `facebook/post` to `/facebook/post/transcript`, `youtube/video` to `/youtube/video/sponsors`, Hirebase `companies/get` to the company jobs list, LeadsForge `people/search` to `/search/count`). The other 247 stay as their own calls. Every score, joined or not, is in [step4/alexandria_matches.json](step4/alexandria_matches.json).
+
+A call is `exact` (844) when every cross-catalog link is path, docs or suffix evidence, and `probable` (294) when an Alexandria listing joined it on fields. `presets` (57) marks a call one catalog lists more than once: Treg's Exa people, company and web search are all `POST /search`, and Orthogonal sells Data Legion's person enrich as four tiered APIs. Those listings differ by preset options (`preset_words` names them), so their prices are not like for like. Alexandria lists many capabilities under two categories; those rows collapse into one listing (`also_at`).
+
+Prices compared:
+
+- Per call, between `rank_ready` listings (`usd_min_call`): 774 calls, 737 without presets, 597 of those `exact`. On the 597 the cheapest catalog is Treg on 464, Monid on 107 and Orthogonal on 26. Pairwise on shared calls: Treg is cheaper than Orthogonal on 426 of 467; Monid and Treg charge the same on 125 of 153; Monid is cheaper than Orthogonal on 124 of 137. Median spread between cheapest and dearest is 1.74×; 66 calls cost the same everywhere and 125 differ by more than 10×.
+- Per item, between listings whose unit is one returned item (`usd_per_unit`): 91 calls. Alexandria's "task plus row" units are a base fee plus one item and are left out.
+- Example: Apollo `POST /people/match` is $0.04 on Orthogonal, $0.026 on Monid and $0.011 on Alexandria per call, and Treg's `apollo.people.enrich` is $0.026 per item. People Data Labs person enrich is $0.28 on Treg and Monid, $0.35 on Orthogonal and $0.06 on Alexandria.
+
+What the wide spreads are, checked on the largest:
+
+- Real differences in published price. Orthogonal sells Scrape Creators calls at $0.02 against $0.00188 on Treg (98 of the 99 calls both list), and AnyAPI calls at 5–75× Treg's price; Orthogonal's AnyAPI quotes were flat at every tested result count.
+- A different thing priced. Treg's DataForSEO LLM-response calls ($0.02–0.04) are 40–60× Monid's $0.0006, which is DataForSEO's base task fee; Treg's likely includes the model's cost. Not verified. Orthogonal's flat $6 quote for Fundable `deals/{id}/investors` is 100 × the $0.06 Treg and Monid charge, which looks like a full-page price.
+- Alexandria's dollar prices assume $0.001 a credit (plan range $0.000599–$0.005, see Prices), so whether Alexandria is cheapest can flip with the plan.
+
+[step4/alexandria_text.json](step4/alexandria_text.json) keeps the Alexandria description text the path-mention rule reads, so a rerun does not need the `/tmp` cache.
 
 ## Scratch that is not in git
 

@@ -1,0 +1,41 @@
+{
+  "rows": 16331,
+  "calls": 11189,
+  "comparable_either": 863,
+  "calls_on_2plus_catalogs": 1138,
+  "listings_in_them": 2611,
+  "calls_with_presets": 57,
+  "calls_probable": 294,
+  "comparable_per_call": 774,
+  "comparable_per_call_without_presets": 737,
+  "comparable_per_call_exact_without_presets": 597,
+  "calls_exact": 844,
+  "comparable_per_item": 91,
+  "comparable_per_item_without_presets": 80,
+  "calls_by_catalog_set": {
+    "orthogonal + treg": 432,
+    "monid + treg": 219,
+    "alexandria + treg": 159,
+    "monid + orthogonal": 123,
+    "alexandria + orthogonal + treg": 99,
+    "monid + orthogonal + treg": 70,
+    "alexandria + monid + treg": 15,
+    "alexandria + monid + orthogonal + treg": 14,
+    "alexandria + orthogonal": 7
+  },
+  "listings_by_evidence": {
+    "same_capability": 6105,
+    "fields": 315,
+    "path": 2312,
+    "docs": 626,
+    "suffix": 210
+  },
+  "alexandria_field_match": {
+    "unjoined": 247,
+    "joined": 315
+  },
+  "alexandria_thresholds": {
+    "min_score": 0.45,
+    "min_margin": 0.12
+  }
+}
