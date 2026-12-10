@@ -69,7 +69,8 @@ The working model discussed, and not implemented: a task is the job, a tool is o
 4. ~~Join listings that are the same vendor and the same upstream call.~~ Done 2026-12-10: [step4/calls.jsonl](step4/calls.jsonl), described under "Same call" below.
 5. ~~Join different vendors that do the same job, using Treg capability labels as a clue, not as proof.~~ Done 2026-12-10 for labelled calls: [step5/jobs.jsonl](step5/jobs.jsonl), described under "Same job" below. About 1,800 calls of labelled vendors still have no job.
 6. ~~Compare response shapes only where both sides have a real schema or example. One sample, or a shell of empty objects, is not `schema_match: same`.~~ Done 2026-12-10 by field names: [step6/](step6/), described under "Response shapes" below. No `schema_match: same` was set.
-7. Score a listing on price and on how much of the response it actually documents. Keep every listing. A score may name a default. It may not delete the others.
+7. ~~Score a listing on price and on how much of the response it actually documents. Keep every listing. A score may name a default. It may not delete the others.~~ Done 2026-12-10: [step7/](step7/), described under "Scores and defaults" below.
+8. Switch OASIS over. Research part done 2026-12-10: jobs mapped to OASIS's intents in [step8/](step8/), described under "OASIS intents" below. The code change, build and deploy are not done; that section lists the decisions they need first.
 
 ## Vendor match (step 2)
 
@@ -239,7 +240,78 @@ Prices: each job's `prices` is step 5's ladder with every entry's output flag, a
 
 Limits: field names only, not types or values. One sample leaves out fields that were empty or optional that time. A template shows list items only when the schema described them. Synthetic fixtures are hand-written. Names vary between vendors more than the suffix rule catches (`likecount` against `like`). The thresholds (0.8 and 0.4; a third and a half of vendors) were set by reading results, not tested on a labelled set.
 
-To rerun: `compare_shapes.py` reads only committed files. `collect_monid_fixtures.py` needs the Monid clone at `/tmp/oasis-sources/monid`.
+To rerun: `compare_shapes.py` reads only committed files. `collect_monid_fixtures.py` needs the Monid clone at `/tmp/oasis-sources/monid`. Each listing in `listing_shapes.jsonl` also carries `returns_handle` (24 Treg listings), which step 7 reads.
+
+## Scores and defaults (step 7)
+
+[step7/score.py](step7/score.py) ranks listings twice: the catalogs selling one vendor's call ([step7/calls.jsonl](step7/calls.jsonl), all 11,189 calls) and every listing of every vendor doing one job ([step7/jobs.jsonl](step7/jobs.jsonl), all 1,408 jobs, each ranking only the listings step 5 gave that job). Nothing is removed. Every listing keeps its price, evidence, score or block, and rank.
+
+A listing is ranked only when nothing blocks it:
+
+| Block | Meaning | Listings in the call ranking |
+|---|---|---:|
+| `no_price` | no price at all | 600 |
+| `not_per_call` | priced per item, input, second or vendor unit, so not comparable per call without guessing how much one call returns | 1,147 |
+| `undocumented` | no usable response evidence on the listing itself (step 6); every Orthogonal listing | 3,715 |
+| `task_handle` | returns an id to poll while another listing of the same call or job returns the result | 3 |
+| `routed` (jobs) | a Treg listing that picks the provider per call; its price is the low end | |
+| `needs_vendor_id` (jobs) | needs an id from the same vendor's earlier call (step 5 inputs) | |
+| `other_outputs` (jobs) | shares none of the job's core output fields (step 6) | |
+
+7,505 listings are ranked. Among the ranked listings of a call or job, score = price × (0.5 + 0.5 doc), times (0.5 + 0.5 output) for jobs. Price is (cheapest + $0.0001) / (price + $0.0001), so the cheapest scores 1 and a free call does not zero every other price. Doc is the evidence weight (sample or recorded fixture 1.0, template 0.9, published schema 0.7, synthetic fixture 0.6) times log(1 + value fields) over the group's best. Output is 1.0 for a member that covers the job's anchors, 0.5 plus half its anchor coverage when partial, 0.75 when the job has too little evidence to say. Price leads: documentation or output can each outweigh at most a 2× price gap. The default is the top score.
+
+**Calls.** 7,277 of 11,189 calls have a default. Of the 1,138 sold on two or more catalogs, 811 do: Treg 636, Monid 120, Alexandria 55, Orthogonal 0. The other 327 have every listing blocked (118 undocumented, 98 per-item, 59 a mix of the two, 51 with an unpriced listing among them, 1 per-item beside a task handle). Wherever two or more listings are ranked (130 calls), the default is also the cheapest. Orthogonal never wins because it documents no response; `default_if_docs_shared` gives the default if each listing could borrow the call's best documentation from another catalog. That would move it in 177 calls: to Orthogonal 72, Monid 62, Treg 29, Alexandria 14. It is reported, not applied, because borrowing is what step 6 refused to do.
+
+Calls sold on one catalog only: Alexandria 5,733, Treg 2,944, Orthogonal 1,087, Monid 287. These have no comparison; their default is themselves when not blocked.
+
+**Jobs.** Of the 319 multi-vendor jobs, 285 have a default (on Treg 260, Alexandria 22, Monid 3), 9 are `vendor_bound` (a status or results call that only works on the vendor that started it, ranked per vendor), and 25 have every listing blocked. 193 have two or more ranked vendors. The default is also the cheapest ranked listing in 217 of the 221 jobs with two or more ranked listings, so documentation and output change the pick rarely. The most frequent default vendors are TikHub 69, Crawl4AI 45, JustOneAPI 16, LiteScrape 15, GetXAPI 15 and Scrape Creators 12. Some defaults: `people.email.find` Crawl4AI ($0.00095), `people.email.verify` Orbisearch on Alexandria ($0.001), `web.search` Crawl4AI (`web.search.rich`, $0.00015), `google.serp.organic` LiteScrape ($0.00015), `companies.enrich` Crustdata identify ($0), `instagram.user.profile` Crawl4AI ($0.00084).
+
+Crawl4AI is a real hosted vendor in step 2 (`crawl4ai.com`): 123 Treg endpoints under `/tools/...`, priced at Treg's note "treg's account price". It is the cheapest documented listing in many jobs, so check that this price is what a buyer pays before any default leans on it.
+
+**Credit range.** Alexandria's dollars assume $0.001 a Firecrawl credit; a buyer pays $0.000599 to $0.005. Every default was recomputed at both ends: 765 of the 811 multi-catalog call defaults and 267 of the 285 job defaults stay the same. `holds_over_credit_range` marks the rest (`people.email.verify` is one).
+
+Limits: the weights and the 2× ceiling were set by judgment, not fitted. Doc counts value fields, so a verbose response scores higher than a tidy one with the same data. A `not_per_call` listing is never a default even when it is the cheaper deal at the volume a caller wants. One sample per listing stands for its documentation.
+
+To rerun: `score.py` reads only committed files; two runs give identical output.
+
+## OASIS intents (step 8)
+
+OASIS binds an endpoint to one of 113 curated intents in `ontology/intents/`. [step8/map_intents.py](step8/map_intents.py) maps each step 5 job to an intent with a reviewed rule table (platform, pattern on the label, intent), not text similarity, which step 5 found too imprecise. A rule that gives no intent names the reason, so the gaps can be counted. Outputs: [step8/job_intents.jsonl](step8/job_intents.jsonl) (one row per job, with the rule that matched), [step8/intents.jsonl](step8/intents.jsonl) (per intent: the jobs, vendors, calls and listings the catalogs would offer, step 7's defaults, and how many endpoints the current OASIS index binds there) and [step8/summary.json](step8/summary.json).
+
+985 of the 1,408 jobs map to 37 intents, including 275 of the 319 multi-vendor jobs. The biggest, as catalog calls (listings) against endpoints bound in the current index:
+
+| Intent | Catalog calls (listings) | Current index |
+|---|---:|---:|
+| `social.social_data` | 1,113 (1,326) | 361 |
+| `identity.person_search` | 342 (597) | 102 |
+| `identity.company_enrich` | 277 (488) | 112 |
+| `web.search` | 77 (211) | 438 |
+| `commerce.product_catalog` | 72 (91) | 189 |
+| `data.job_search` | 61 (89) | 75 |
+| `web.scrape` | 51 (70) | 900 |
+| `maps.places` | 42 (96) | 86 |
+| `finance.company_fundamentals` | 39 (72) | 424 |
+| `finance.stock_quote` | 39 (52) | 126 |
+| `utility.email_validate` | 29 (53) | 460 |
+| `web.crawl` | 26 (41) | 25 |
+
+The 423 jobs with no intent: managing the caller's own account 182 (Google Analytics, Ads, Tag Manager, Business Profile and Search Console; Meta, TikTok, Pinterest, Snapchat and Microsoft ads; Postiz; Slack), acting on it 66 (posting, messaging, following), reading it 17 (DMs, bookmarks, page insights), SEO data 32, ad intelligence and ad libraries 25, AI-search visibility 19, app store data 12, video generation 12, page change monitoring 12, and 46 more in small groups. The first three are not data an agent buys about the world, so they may never belong. SEO data, ad libraries, product reviews, app store data and video generation are sold by several vendors and have no intent; they are candidates for new intents, not created here.
+
+**Cross-check.** OASIS's semantic binder already bound Orthogonal's x402 endpoints in the current index (the local build in the main checkout, 2026-10-14). Matched to our Orthogonal listings by method and path, 33 of 35 listing-job pairs agree. The 2 that differ are Icypeas's LinkedIn scrapers, which OASIS put under `web.scrape` and step 5 under person and company enrich. The index extract comes from [step8/extract_index.py](step8/extract_index.py) and is not committed (pass its output to `map_intents.py` to reproduce the cross-check; without it the cross-check and current-index counts are empty).
+
+**What the job table cannot reach.** Only 2,773 of the 11,189 calls have a job. The other 8,416 have none: Alexandria-only 5,645, Orthogonal-only 1,087, Treg-only 955, Monid-only 287, and 442 sold on several catalogs. Those need OASIS's binder. Meanwhile 8,004 of the 16,372 bindings in the current index sit in intents no job reaches (WHOIS 796, TLS inspection 648, book lookup 579, RPC 374), and weather, with 837, gets one job. [step8/probe_gaps.py](step8/probe_gaps.py) counts job-less calls whose name or first line matches a few words for 39 such intents ([step8/gap_probe.json](step8/gap_probe.json)). About two thirds of a 30-hit sample were right; the misses are mostly single-site listings (one airline's airport guide, a museum's tickets, a sports equipment shop). It finds candidates for 35 of the 39 (Alexandria has 64 weather calls, 67 for CVEs, 82 for government spending) and none for TLS inspection, token balances, document extraction or trading signals, where the current index binds 648, 265, 121 and 112 endpoints.
+
+**What the switch still needs.** None of this is started, and it needs decisions first:
+
+1. Replace or add. Replacing the crawl with the four catalogs would leave some intents empty (above). Adding them as sources beside the crawl keeps those, and keeps the crawl's noise.
+2. How a listing is called and paid. OASIS records an endpoint as origin, method and path paid over x402 or MPP. Orthogonal fits (USDC on `x402.orthogonal.com`). Treg, Monid and Alexandria are called through their own gateway, CLI or provider/capability address and paid from an account or credits. The record needs a way to say that, and `oasis_discover` a way to tell the agent.
+3. The record. New optional fields on `EndpointRecord` (`src/core/types.ts`, its schema test, the spec JSON schema): catalog, `call_id`, job, `unit_class`, block, default. The MCP server then groups listings by call and shows the default with the others.
+4. Binding. The job table here can seed bindings for the 2,773 calls with a job; the semantic binder covers the rest.
+5. Build and deploy. A new source module beside `src/ingest/bazaar.ts`, or a snapshot file fed to `node dist/cli.js ingest --snapshot`, then enrich (needs `GOOGLE_API_KEY`), embed, endpoint index, workflows and health, then `fly deploy`. The build is memory-heavy, and the deploy changes the public server.
+
+Limits: the rule table was reviewed by reading labels, with a few vendors checked; it can be wrong where a label is vague. A job maps to one intent, though a few could fit two. Product Hunt, Wikipedia and Stack Overflow jobs have no intent. The cross-check covers Orthogonal only, because the current index holds no Treg, Monid or Alexandria endpoints. The gap probe is a keyword count, not a binding.
+
+To rerun: `map_intents.py` and `probe_gaps.py` read only committed files, plus the optional index extract; two runs give identical output.
 
 ## Scratch that is not in git
 

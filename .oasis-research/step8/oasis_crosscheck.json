@@ -1,0 +1,121 @@
+[
+{
+"result": "agree",
+"job": "people.search",
+"ours": "identity.person_search",
+"oasis": "identity.person_search",
+"n": 7
+},
+{
+"result": "agree",
+"job": "people.enrich",
+"ours": "identity.person_search",
+"oasis": "identity.person_search",
+"n": 5
+},
+{
+"result": "agree",
+"job": "web.search",
+"ours": "web.search",
+"oasis": "web.search",
+"n": 3
+},
+{
+"result": "agree",
+"job": "companies.enrich",
+"ours": "identity.company_enrich",
+"oasis": "identity.company_enrich",
+"n": 3
+},
+{
+"result": "agree",
+"job": "people.email.verify",
+"ours": "utility.email_validate",
+"oasis": "utility.email_validate",
+"n": 3
+},
+{
+"result": "agree",
+"job": "people.identity.resolve",
+"ours": "identity.person_search",
+"oasis": "identity.person_search",
+"n": 2
+},
+{
+"result": "agree",
+"job": "people.email.find",
+"ours": "identity.person_search",
+"oasis": "identity.person_search",
+"n": 2
+},
+{
+"result": "agree",
+"job": "web.extract",
+"ours": "web.scrape",
+"oasis": "web.scrape",
+"n": 1
+},
+{
+"result": "agree",
+"job": "people.phone.find",
+"ours": "identity.person_search",
+"oasis": "identity.person_search",
+"n": 1
+},
+{
+"result": "agree",
+"job": "companies.jobs",
+"ours": "data.job_search",
+"oasis": "data.job_search",
+"n": 1
+},
+{
+"result": "agree",
+"job": "stocks.quote.live",
+"ours": "finance.stock_quote",
+"oasis": "finance.stock_quote",
+"n": 1
+},
+{
+"result": "agree",
+"job": "people.profile.url",
+"ours": "identity.person_search",
+"oasis": "identity.person_search",
+"n": 1
+},
+{
+"result": "agree",
+"job": "creators.search",
+"ours": "social.influencer_search",
+"oasis": "social.influencer_search",
+"n": 1
+},
+{
+"result": "agree",
+"job": "google.serp.local",
+"ours": "maps.places",
+"oasis": "maps.places",
+"n": 1
+},
+{
+"result": "agree",
+"job": "google.serp.maps",
+"ours": "maps.places",
+"oasis": "maps.places",
+"n": 1
+},
+{
+"result": "differ",
+"job": "people.enrich",
+"ours": "identity.person_search",
+"oasis": "web.scrape",
+"n": 1
+},
+{
+"result": "differ",
+"job": "companies.enrich",
+"ours": "identity.company_enrich",
+"oasis": "web.scrape",
+"n": 1
+}
+]
