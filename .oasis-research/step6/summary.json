@@ -1,0 +1,69 @@
+{
+ "listings_by_evidence": {
+  "alexandria none unusable": 259,
+  "alexandria template unusable": 220,
+  "alexandria template usable": 5569,
+  "monid fixture unusable": 4,
+  "monid fixture usable": 51,
+  "monid fixture_synthetic unusable": 241,
+  "monid fixture_synthetic usable": 317,
+  "monid none unusable": 118,
+  "monid schema unusable": 19,
+  "monid schema usable": 18,
+  "orthogonal none unusable": 1860,
+  "treg none unusable": 1606,
+  "treg sample unusable": 396,
+  "treg sample usable": 2292
+ },
+ "calls_on_2plus_catalogs": 1138,
+ "calls_by_fields_verdict": {
+  "unknown": 908,
+  "same_fields": 163,
+  "mixed": 49,
+  "different": 15,
+  "async_vs_result": 3
+ },
+ "call_pairs": {
+  "alexandria-monid overlap": 3,
+  "alexandria-monid same_fields": 12,
+  "alexandria-monid unknown": 14,
+  "alexandria-orthogonal unknown": 120,
+  "alexandria-treg async_vs_result": 2,
+  "alexandria-treg different": 13,
+  "alexandria-treg overlap": 27,
+  "alexandria-treg same_fields": 123,
+  "alexandria-treg unknown": 122,
+  "monid-orthogonal unknown": 207,
+  "monid-treg async_vs_result": 1,
+  "monid-treg different": 2,
+  "monid-treg overlap": 20,
+  "monid-treg same_fields": 57,
+  "monid-treg unknown": 238,
+  "orthogonal-treg unknown": 615
+ },
+ "jobs_on_2plus_vendors": 319,
+ "jobs_with_core_outputs": 215,
+ "members_by_outputs": {
+  "covers_core": 895,
+  "other_outputs": 51,
+  "unknown": 442,
+  "partial": 203,
+  "no_core": 150,
+  "async_start": 6
+ },
+ "like_for_like": {
+  "jobs": 155,
+  "spread_median": 5.0,
+  "spread_over_10x": 48,
+  "cheapest_by_catalog": {
+   "treg": 135,
+   "alexandria": 19,
+   "orthogonal": 1
+  }
+ },
+ "thresholds": {
+  "min_keys": 2,
+  "same_fields": 0.8,
+  "overlap": 0.4
+ }
+}

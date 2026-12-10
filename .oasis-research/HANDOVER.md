@@ -68,7 +68,7 @@ The working model discussed, and not implemented: a task is the job, a tool is o
 3. ~~Add a price to each listing and normalize it to dollars.~~ Done 2026-12-10: [step3/prices.jsonl](step3/prices.jsonl), described under "Prices" below.
 4. ~~Join listings that are the same vendor and the same upstream call.~~ Done 2026-12-10: [step4/calls.jsonl](step4/calls.jsonl), described under "Same call" below.
 5. ~~Join different vendors that do the same job, using Treg capability labels as a clue, not as proof.~~ Done 2026-12-10 for labelled calls: [step5/jobs.jsonl](step5/jobs.jsonl), described under "Same job" below. About 1,800 calls of labelled vendors still have no job.
-6. Compare response shapes only where both sides have a real schema or example. One sample, or a shell of empty objects, is not `schema_match: same`.
+6. ~~Compare response shapes only where both sides have a real schema or example. One sample, or a shell of empty objects, is not `schema_match: same`.~~ Done 2026-12-10 by field names: [step6/](step6/), described under "Response shapes" below. No `schema_match: same` was set.
 7. Score a listing on price and on how much of the response it actually documents. Keep every listing. A score may name a default. It may not delete the others.
 
 ## Vendor match (step 2)
@@ -209,6 +209,37 @@ Not done, and why:
 - Jobs are not merged across near-duplicate labels (`companies.tech_stack` and `companies.technologies`), and not mapped to OASIS intents (`ontology/intents/`, 113 of them). Mapping jobs to intents belongs with step 8.
 
 To rerun: `build_jobs.py` reads only committed files. `collect_text.py` needs the `/tmp/oasis-sources` caches; `embed.mjs` needs `@xenova/transformers` with the model cached (`TRANSFORMERS_DIR=<checkout>/node_modules/@xenova/transformers node embed.mjs <out.bin>`); `match_text.py` runs with `uv run --with numpy`.
+
+## Response shapes (step 6)
+
+[step6/compare_shapes.py](step6/compare_shapes.py) compares what listings send back, by field name. Nothing is copied from one listing to fill another's blank, and no `schema_match: same` is set: a sample is one response, and a template is only as complete as the schema behind it.
+
+What there is to compare, per listing ([step6/listing_shapes.jsonl](step6/listing_shapes.jsonl)):
+
+| Catalog | Evidence | Usable | Not usable |
+|---|---|---:|---:|
+| Treg | `sample`: the captured example on the detail page, a real response | 2,292 | 396, of which 245 are TikHub and JustOneAPI samples carrying only their envelope (cache notice, docs link, empty `data`); 1,606 rows have none |
+| Alexandria | `template`: `response_example`, every schema field with a placeholder (`"<email>"`, `0`, `[]`) | 5,569 | 220 shells or near-empty; 259 have none |
+| Monid | `fixture`: a recorded vendor response from the connector tests | 51 | 4 |
+| Monid | `fixture_synthetic`: a response the connector author wrote by hand | 317 | 241, of which 234 are placeholders: the same fields on 3 or more endpoints of a connector (DataForSEO's `keyword`, `rank_absolute`, `search_volume` on 211 endpoints), there to test billing |
+| Monid | `schema`: a published output schema | 18 | 19; 118 have nothing |
+| Orthogonal | none: its OpenAPI has no response bodies | 0 | 1,860 |
+
+The Monid fixtures come from [step6/collect_monid_fixtures.py](step6/collect_monid_fixtures.py): a fixture belongs to an endpoint when it sits in the endpoint's `fixtures/` folder, or in the connector's shared one and the endpoint's test names it. Failure fixtures (error, rejected, miss, empty ...) are left out; the last 2xx body is kept as a skeleton of field names and types in [step6/monid_fixtures.json](step6/monid_fixtures.json). 613 of the 768 endpoints have one, 558 of them synthetic only.
+
+A response becomes a set of field names: lower case, punctuation dropped, plural made singular, without envelope and billing keys (`success`, `code`, `credits_*`, `request_id`), wrappers (`data`, `result`, `items`), paging (`cursor`, `next_max_id`) or echoed input (`input`, `searchParameters`). Evidence with fewer than 2 value fields is not usable. Two sets are compared by overlap, shared fields over the smaller set: `same_fields` at 0.8 or more with at least 2 shared, `overlap` at 0.4, `different` below. `async_vs_result` marks a pair where one side returns a task or job id to poll and the other the result.
+
+**Same call.** [step6/call_shapes.jsonl](step6/call_shapes.jsonl). 230 of the 1,138 calls on two or more catalogs can be checked; Orthogonal can never be, and most of the rest lack evidence on one side. 163 have the same fields on every checked pair, 49 are mixed, 15 differ, and 3 are `async_vs_result`. By pair: Alexandria–Treg 123 same, 27 overlap, 13 different, 2 async; Monid–Treg 57, 20, 2, 1; Alexandria–Monid 12, 3, 0. For step 4's `probable` joins that is 122 same, 29 mixed, 13 different and 2 async of 166 checkable; for `exact` joins 41, 20, 2 and 1 of 64. All 15 differing calls were read. Most differ because the response changes with an option and each catalog shows a different one (Akta's enrichment returns the sections you ask for; Valyu's one `/search` covers 12 sources; influencers.club returns data, comments or a transcript), or because Alexandria's template lists a curated set of fields where Treg's sample shows the raw platform response (Scrape Creators' Instagram posts and TikTok search). One join is contradicted: Ashby's call holds Treg's list of open jobs and two Alexandria capabilities that describe the board itself and one posting. It stays joined and is listed here for review.
+
+The 3 `async_vs_result` calls show a real difference: for Enrow's email find and verify, Alexandria returns the result and Treg the id to poll; for MiniMax video, Monid's (synthetic) fixture is the finished video and Treg's sample the task id. A per-call price for a task handle is not the price of the result. A handle needs an id field: a sample with only `status` (an empty page, a one-word verdict) is not counted as one.
+
+**Same job.** [step6/job_outputs.jsonl](step6/job_outputs.jsonl). For each of the 319 multi-vendor jobs, the core output fields are those sent by at least a third of the vendors with usable evidence, and the anchor fields those sent by at least half (`email` and `status` for `people.email.find`; `query`, `title` and `url` for `web.search`). 215 jobs have them. A member is the call's response, all its listings' fields together (presets of one call return different parts: ZeroBounce `guessformat` returns a guessed email or a format). It is `covers_core` when it has at least half of the anchors (a field ending in an anchor counts: `companyname` meets `name`), `partial` when it has some core field, `other_outputs` when none, `async_start` when it returns a handle (an id to poll, a callback URL, a queue count), `unknown` without usable evidence, and `no_core` when fewer than two vendors of the job have evidence. Of 1,747 members: 895 covers_core, 203 partial, 51 other_outputs, 6 async_start (Diffbot bulk enhance, Enrichlayer `/profile/email`, Wiza reveals, ContactOut LinkedIn batch, Enrow and Surfe phone), 442 unknown, 150 no_core. The 51 were read. A few return something else: Apollo's `/enrich` under `people.phone.verify` returns a bulk submission receipt (accepted and rejected counts). Most carry the job's data under other names: 22 are TikHub and JustOneAPI calls on different versions of a platform's own API (Weibo, Douyin, Kuaishou, WeChat), Finnhub's quote uses one-letter keys (`c`, `h`, `l`, `o`, `pc`), Moz names its link counts its own way, Enrichlayer says `linkedin_profile_url` where others say `linkedin_url`. A caller cannot swap these for another vendor without remapping fields, which is what the flag records. The official Instagram API is `partial` against the scrapers for the same reason. Like the input check in step 5, the flag drops nobody.
+
+Prices: each job's `prices` is step 5's ladder with every entry's output flag, and `like_for_like_prices` keeps only vendors whose member covers the core (Treg's routed listings left out). 155 jobs have two or more such vendors. The median spread is 5×; 48 jobs differ by more than 10×. Against step 5's 275 priced jobs, the cheapest vendor stays the same in 131. In 103 it changes because the cheapest member has no usable evidence or its job has no core, which is a gap in the evidence, not proof the vendor differs; in 41 because the cheapest member's outputs differ (partial 31, other 10).
+
+Limits: field names only, not types or values. One sample leaves out fields that were empty or optional that time. A template shows list items only when the schema described them. Synthetic fixtures are hand-written. Names vary between vendors more than the suffix rule catches (`likecount` against `like`). The thresholds (0.8 and 0.4; a third and a half of vendors) were set by reading results, not tested on a labelled set.
+
+To rerun: `compare_shapes.py` reads only committed files. `collect_monid_fixtures.py` needs the Monid clone at `/tmp/oasis-sources/monid`.
 
 ## Scratch that is not in git
 
