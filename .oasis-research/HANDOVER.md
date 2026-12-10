@@ -53,7 +53,7 @@ The fill used [step0/alex_openapi_cells.py](step0/alex_openapi_cells.py). Run on
 
 ## What was deliberately not done
 
-No OASIS source file was changed on this branch. No ingest, score, bind, or drop. No `schema_match: same`. No paid `monid run`, no billed `alexandria_library_read`, and no call to an Orthogonal 402 URL.
+No OASIS source file was changed on this branch. No ingest, score, bind, or drop. No `schema_match: same`. No paid `monid run`, no billed `alexandria_library_read`, and no paid call to an Orthogonal 402 URL (unpaid quote requests were approved on 2026-12-10; see Prices).
 
 Prices were compared in conversation for a few calls (Apollo, Hunter, People Data Labs, and others). Those prices are not columns in this file.
 
@@ -65,7 +65,7 @@ The working model discussed, and not implemented: a task is the job, a tool is o
 
 1. ~~Retry the Alexandria providers that returned HTTP 403.~~ Done 2026-12-09: 459 rows filled, and the 368 blanks left all return "Not found" or are not in the OpenAPI file.
 2. ~~Map the same vendor across the four catalogs.~~ Done 2026-12-10: [step2/vendors.jsonl](step2/vendors.jsonl), described under "Vendor match" below.
-3. ~~Add a price to each listing and normalize it to dollars.~~ Done 2026-12-10: [step3/prices.jsonl](step3/prices.jsonl), described under "Prices" below. Open: the 645 Orthogonal dynamic prices.
+3. ~~Add a price to each listing and normalize it to dollars.~~ Done 2026-12-10: [step3/prices.jsonl](step3/prices.jsonl), described under "Prices" below.
 4. Join listings that are the same vendor and the same upstream call. Apollo people search does not join Apollo organization enrich.
 5. Join different vendors that do the same job, using Treg capability labels as a clue, not as proof.
 6. Compare response shapes only where both sides have a real schema or example. One sample, or a shell of empty objects, is not `schema_match: same`.
@@ -113,18 +113,23 @@ Known limits: Alexandria publishes no vendor domain, so an Alexandria provider u
 | Catalog | Rows | Rank-ready (per call) | Min call, per item or vendor unit | Unit price only | No price |
 |---|---:|---:|---:|---:|---:|
 | Treg | 4,294 | 3,590 | 473 | 31 | 200 (no published rate) |
-| Orthogonal | 1,860 | 998 | | | 645 dynamic, 217 not listed |
+| Orthogonal | 1,860 | 1,507 | 90 | 44 (quote for the example request only) | 217 not listed, 2 refused a quote |
 | Monid | 768 | 399 | 221 | 34 | 114 (not in the hosted catalog) |
 | Alexandria | 9,409 | 8,832 | 574 | 2 | 1 (`firecrawl report-missing-data`) |
 
-Among vendors sold on more than one catalog, the rank-ready rows are Treg 1,480, Orthogonal 827, Monid 307 and Alexandria 457. Those are the rows step 4 can rank first.
+Among vendors sold on more than one catalog, the rank-ready rows are Treg 1,480, Orthogonal 1,305, Monid 307 and Alexandria 457. Those are the rows step 4 can rank first.
 
 Decisions taken (2026-12-10):
 
 - **One Firecrawl credit = $0.001** (`FIRECRAWL_USD_PER_CREDIT`). Two sources agree: Alexandria's own billing notes convert vendor dollars at 1,000 credits per dollar ("Firecrawl credits are that USD price times 1,000", Cloro; HarvestAPI "$0.004 per request … 4 Firecrawl credits"), and Firecrawl's Standard plan billed monthly is $99 for 100,000 credits, $0.00099. What a buyer really pays ranges from $0.000599 (Scale, billed yearly) to $0.005 (a Hobby top-up), per firecrawl.dev/pricing effective 2026-09-04; `summary.json` keeps that range.
 - **Treg's `usd` is sometimes a hold, not a price.** Where its cost object has a `table` or `fallback`, `usd` is the most one call can be held at (LeadsForge: $1,225, its largest limit at $0.0245 a follower). `extra.usd_is_hold` marks those 135 rows; `norm` uses `usd_min`, `usd_default` and the per-unit rate instead, and keeps the hold as `usd_max_call`. Otherwise Treg's `usd` is per one `cost_unit` (Local Falcon: $6.40 per 1,000 calls = $0.0064 a call).
 - **Treg vendor units billed per call count as per call.** Majestic's 1,000 analysis units are $0.004 a call.
-- **Orthogonal dynamic prices stay unpriced.** Orthogonal publishes no number or range for them (checked `openapi.json`, `discover/llms.txt` and the `/discover` JSON, which lists 647 as `"dynamic"`). The only source is each request's 402 payment challenge, which this branch has not called.
+- **Orthogonal dynamic prices come from unpaid 402 quotes** (Azad approved lifting the no-402 rule for this, 2026-12-10). Orthogonal publishes no number or range for them (checked `openapi.json`, `discover/llms.txt` and the `/discover` JSON, which lists 647 as `"dynamic"`). Each of the 647 x402 URLs got one request built from Orthogonal's own example parameters, with no payment header and no wallet, so nothing could be charged. The price is the `amount` in the x402 v2 `Payment-Required` header (USDC, 6 decimals); the Base and Monad quotes agreed everywhere. Re-quoting at a result count of 1, 10 and 50, or with a list of 1 and 2 inputs, sorted each endpoint into a model, saved with the evidence in [step3/orthogonal_quotes.json](step3/orthogonal_quotes.json) and copied to `extra.quote_model`:
+  - `per_call` (509): flat when tested (421), no count, list or free-text input to scale with (83), or every tested endpoint of the same vendor is flat (5). AnyAPI is flat on every one.
+  - `per_requested_result` (56): Fundable $0.06 a result, People Data Labs person search $0.30, Crustdata, Fiber, Fullenrich. `base_plus_per_result` (3: Akta list and news, $0.00654 + $0.000654 a company) and `stepped_by_result_count` (6: Ploid search $0.131 then $0.655 at 50, Tavily crawl and map, Fiber NLP search).
+  - `per_input_item` (23): bulk routes priced per input sent (Apollo bulk enrich $0.04 a domain, Fullenrich reverse email $0.06). `base_plus_per_input_item` (2: Olostep batches, Bytemine sales agent).
+  - `per_call_untested` (43) and `depends_on_request` (1, Ploid enrich: fields differ in price): only the example request's quote is known, kept as `usd_typical_call`, not rank-ready.
+  - 2 answer 400 `UNPRICED_REQUEST` to every request tried (Fiber company logos, Fiber Mosaic); 2 Didit routes in `/discover` offer no payment and are not in `openapi.json`.
 
 Where each raw number comes from:
 

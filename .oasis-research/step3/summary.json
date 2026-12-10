@@ -24,18 +24,21 @@
   },
   "orthogonal": {
     "basis:None": 217,
-    "basis:call": 1643,
+    "basis:call": 1553,
+    "basis:result": 65,
+    "basis:unit": 25,
     "currency:None": 217,
     "currency:USDC": 1643,
-    "dynamic": 645,
+    "dynamic": 2,
     "free": 19,
-    "norm:call": 998,
-    "norm_min_call": 998,
-    "norm_rank_ready": 998,
+    "norm:call": 1551,
+    "norm:item": 90,
+    "norm_min_call": 1597,
+    "norm_rank_ready": 1507,
     "not_listed": 217,
-    "priced": 979,
+    "priced": 1622,
     "rows": 1860,
-    "with_usd": 998
+    "with_usd": 1641
   },
   "monid": {
     "basis:None": 133,
@@ -88,7 +91,7 @@
     "Alexandria credits are converted at firecrawl_usd_per_credit: Alexandria's own notes price vendor dollars at 1,000 credits per dollar, and Firecrawl Standard billed monthly is $99 for 100,000 credits. A buyer pays between the two ends of firecrawl_usd_per_credit_range depending on plan (firecrawl.dev/pricing, effective 2026-09-04).",
     "Treg usd is a hold, not a unit price, where its cost object has a table or fallback (extra.usd_is_hold); norm then uses usd_min, usd_default and the rate instead.",
     "Alexandria amount is the structured credit price; find-tools reports the same number. text_states_other_credits counts rows whose prose names a different amount.",
-    "Orthogonal dynamic prices are set in each request's 402 payment challenge; Orthogonal publishes no number or range for them, and the payment URLs were not called.",
+    "Orthogonal dynamic prices come from unpaid requests to their x402 URLs (orthogonal_quotes.json): the 402 challenge states the amount, and re-quoting at different sizes shows whether it is per call, per requested result, or per input sent (extra.quote_model). No payment was made.",
     "Alexandria rows for the 40 providers with no OpenAPI file are priced from Firecrawl find-tools (alexandria_findtools_prices.json, fetched free 2026-12-10)."
   ]
 }

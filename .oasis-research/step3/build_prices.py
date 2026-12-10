@@ -11,6 +11,7 @@ Inputs:
   step0/endpoints.jsonl
   /tmp/oasis-sources/treg-endpoints.json, treg-platforms/*.json
   /tmp/oasis-sources/orthogonal-mono-openapi.json
+  step3/orthogonal_quotes.json (402 quotes for the dynamic prices, from unpaid requests)
   /tmp/oasis-sources/schemas/alex-openapi/*.json
   step3/alexandria_findtools_prices.json (free find-tools prices for the 40 providers with no OpenAPI file)
   /tmp/oasis-sources/monid-endpoints.json (repo amounts in vendor units)
@@ -74,9 +75,10 @@ def treg_prices():
 # ---------------------------------------------------------- Orthogonal
 def orthogonal_prices():
     d = json.load(open(os.path.join(CACHE, 'orthogonal-mono-openapi.json')))
+    quotes = json.load(open(os.path.join(HERE, 'orthogonal_quotes.json')))['quotes']
     out = {}
-    for p in d['paths'].values():
-        for op in p.values():
+    for path, p in d['paths'].items():
+        for method, op in p.items():
             if not isinstance(op, dict) or 'operationId' not in op:
                 continue
             pi = op.get('x-payment-info')
@@ -86,16 +88,38 @@ def orthogonal_prices():
             rails = sorted({f"{o.get('method')}:{o.get('rail')}" for o in pi.get('offers', [])})
             price = pi.get('price')
             if price == 'dynamic':
-                out[op['operationId']] = rec('dynamic', currency='USDC', basis='call', unit='call',
-                                             pricing='dynamic', source='orthogonal x-payment-info',
-                                             note='Price is set in the 402 challenge for each request.',
-                                             extra={'rails': rails})
+                q = quotes.get(f"{method.upper()} {path}") or {}
+                out[op['operationId']] = orthogonal_quoted(q, rails)
             else:
                 # USDC is a dollar stablecoin, so the published price is the USD figure.
                 out[op['operationId']] = rec('free' if price == 0 else 'priced', price, 'USDC', 'call',
                                              'call', 1, float(price), 'fixed', None,
                                              'orthogonal x-payment-info', {'rails': rails})
     return out
+
+
+def orthogonal_quoted(q, rails):
+    """A dynamic price, read from the 402 challenge of an unpaid request
+    (step3/orthogonal_quotes.json). amount is per `basis`; extra.quote_usd is
+    what the example request itself was quoted."""
+    extra = {'rails': rails, 'quote_model': q.get('model'), 'quote_evidence': q.get('evidence'),
+             'quote_usd': q.get('quote_usd'), 'quote_request': q.get('request')}
+    for k in ('size_test', 'bulk_test', 'base_usd'):
+        if k in q:
+            extra[k] = q[k]
+    m, src = q.get('model'), 'orthogonal 402 quote'
+    if m in (None, 'unpriced_request', 'no_payment_offered'):
+        return rec('dynamic', currency='USDC', basis='call', unit='call', pricing='dynamic', source=src,
+                   note='Price is set in the 402 challenge for each request; no quote was obtained.', extra=extra)
+    if m == 'per_call':
+        amt, basis, unit = q['quote_usd'], 'call', 'call'
+    elif m in ('per_requested_result', 'base_plus_per_result', 'stepped_by_result_count'):
+        amt, basis, unit = q['usd_per_unit'], 'result', 'requested result'
+    elif m in ('per_input_item', 'base_plus_per_input_item'):
+        amt, basis, unit = q['usd_per_unit'], 'unit', 'input item'
+    else:   # depends_on_request, per_call_untested: only the example request's quote is known
+        amt, basis, unit = q['quote_usd'], 'call', 'call'
+    return rec('free' if amt == 0 else 'priced', amt, 'USDC', basis, unit, 1, float(amt), 'quoted', None, src, extra)
 
 
 # ---------------------------------------------------------- Alexandria
@@ -331,6 +355,14 @@ def normalize(row):
     elif cat == 'orthogonal':
         usd_from, per_unit, cls, charged_on = 'orthogonal usdc', row['usd'], 'call', 'every_call'
         min_call = per_unit
+        m = ex.get('quote_model')
+        if m:
+            usd_from = 'orthogonal 402 quote'
+            test = (ex.get('size_test') or ex.get('bulk_test') or {}).get('quotes') or {}
+            if m in ('depends_on_request', 'per_call_untested'):
+                per_unit, min_call, typical = None, None, ex['quote_usd']
+            elif m != 'per_call':
+                cls, min_call, typical = 'item', test.get('1'), ex['quote_usd']
     elif cat == 'alexandria':
         usd_from = f'firecrawl_credit@{FIRECRAWL_USD_PER_CREDIT}'
         per_unit = row['amount'] * FIRECRAWL_USD_PER_CREDIT
@@ -411,8 +443,9 @@ def main():
         '(extra.usd_is_hold); norm then uses usd_min, usd_default and the rate instead.',
         'Alexandria amount is the structured credit price; find-tools reports the same number. '
         'text_states_other_credits counts rows whose prose names a different amount.',
-        'Orthogonal dynamic prices are set in each request\'s 402 payment challenge; Orthogonal '
-        'publishes no number or range for them, and the payment URLs were not called.',
+        'Orthogonal dynamic prices come from unpaid requests to their x402 URLs (orthogonal_quotes.json): '
+        'the 402 challenge states the amount, and re-quoting at different sizes shows whether it is per '
+        'call, per requested result, or per input sent (extra.quote_model). No payment was made.',
         'Alexandria rows for the 40 providers with no OpenAPI file are priced from Firecrawl '
         'find-tools (alexandria_findtools_prices.json, fetched free 2026-12-10).',
     ]
