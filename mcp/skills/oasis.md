@@ -23,8 +23,11 @@ OASIS maps a natural-language task to the right **paid** HTTP API. One tool does
 
 ## oasis_discover — the one call
 
-One call returns a ranked, host-deduped list of paid `endpoints` (each with `method`, `url`,
-`price_usd`, `rails`) **plus `next_steps`** — adjacent and cross-domain capabilities to chain into:
+One call returns a ranked list of paid `endpoints`, one per vendor call, **plus `next_steps`** —
+adjacent and cross-domain capabilities to chain into. The endpoints come from four curated catalogs
+of paid APIs (Treg, Orthogonal, Monid, Alexandria). Each result names the `vendor`, the `catalog`
+it is shown from, `price_usd` (the smallest charge for one call; `priced_per` when the catalog
+charges per item, input or credit), `how` to place the call and `paid_from`:
 
 ```json
 { "query": "who owns the domain mycoolstartup.xyz" }
@@ -33,7 +36,10 @@ One call returns a ranked, host-deduped list of paid `endpoints` (each with `met
 
 - **Query in plain language** — the task a person would type.
 - The list is pre-ranked; the top few are usually right. Pick by **fit + price + rails**.
-- Then **pay and call the endpoint directly** (below) — OASIS does not proxy the call.
+- When several catalogs sell the same call, the result shows the **default** listing and
+  `listings` with every catalog, its price and its call line. `only_on` names the catalog when
+  only one sells it. Pick by what you can pay with (`paid_from`), then price.
+- Then **call it yourself** (below) — OASIS does not proxy the call.
 
 ## The loop — chain a multi-step task
 
@@ -58,15 +64,23 @@ first call; add `finding` on every follow-up. (Power path: pass typed `entities[
 
 ## Calling a paid endpoint
 
-Each endpoint declares its payment rail(s):
-- **`x402`** — pay-per-call via the `X-Payment` header (Coinbase x402).
-- **`mpp`** — session via `X-MPP-Session` (Tempo MPP).
+Each listing's `how` is a ready-to-adapt call line (fill in the inputs); `also` lists other ways in.
+`paid_from` says who pays:
 
-Use a payment-capable client (an x402/MPP wallet or SDK, or a paying fetch bridge) to satisfy the
-`402` and get the response. Fetch the endpoint's own `/openapi.json` for its request schema.
+| Catalog | How | Paid from |
+|---------|-----|-----------|
+| **Treg** | `GET/POST https://treg.to/call/<id>` with header `X-Treg-Token`, or the `treg` CLI / MCP | `account` (Treg balance), or `wallet`: without a token the same URL answers `402` (x402 / MPP) |
+| **Orthogonal** | `https://mono.orthogonal.com/pay/<path>` | `wallet` — x402 or MPP, per `rails` |
+| **Monid** | `monid run -p <provider> -e <endpoint> -i '{…}'`; `monid inspect` first is free | `account` (Monid workspace balance) |
+| **Alexandria** | Firecrawl's `alexandria_library_read` tool with `{provider, capability, options}` | `credits` (Firecrawl) |
+
+For a `wallet` listing, use a payment-capable client (an x402/MPP wallet or SDK, or a paying fetch
+bridge) to satisfy the `402`. **`x402`** pays per call via the `X-Payment` header; **`mpp`** via
+`X-MPP-Session`. For the request schema, call `oasis_schema` with the listing's `endpoint_id`, or
+pass `include_schema: true` to discover. A `note` on a listing is a caveat about placing the call.
 
 ## Tips
-- Results are pre-ranked and deduped — read the top few; don't over-fetch.
+- Results are pre-ranked, one per vendor call — read the top few; don't over-fetch.
 - The hosted instance needs no key; it is rate-limited per IP.
 - If `oasis_discover` comes up thin, rephrase the **task**, not the vendor name
   ("compare retail prices for X", not "the BestBuy API").
