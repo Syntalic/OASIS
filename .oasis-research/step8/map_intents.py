@@ -1,4 +1,5 @@
-"""Step 8 (research part): map each job to one of OASIS's 113 curated intents, and show what each
+"""Step 8 (research part): map each job to one of OASIS's curated intents (104 since the
+2026-12-11 rebuild of the list), and show what each
 intent would offer if OASIS served the four catalogs.
 
 A job is a Treg capability label, platform.object.action (step 5). The mapping is a reviewed
@@ -45,20 +46,20 @@ SEO = r'backlink|anchors|linking_domains|ranked_keywords|paid_keywords|domain\.(
 RULES = [
     # the caller's own accounts and write actions: OASIS indexes data and actions an agent buys, not account admin
     (OWN_ACCOUNT, r'.', None, "manages the caller's own account"),
-    ({'meta-ads', 'tiktok-ads'}, r'^library', None, 'ad library: no ad-intelligence intent'),
+    ({'meta-ads', 'tiktok-ads'}, r'^library', 'social.ad_library', None),
     ({'meta-ads', 'tiktok-ads'}, r'.', None, "manages the caller's own account"),
-    ({'web'}, r'^monitor', None, 'page change monitoring: no intent'),
+    ({'web'}, r'^monitor', 'web.page_monitor', None),
     ('*', r'(^|\.)cancel$', None, 'cancels a running job: belongs with the call that started it'),
     ({'tiktok'}, r'^search\.insights', 'social.social_data', None),
     ('*', WRITE, None, "acts on the caller's own account"),
     (SOCIAL, OWN, None, "reads the caller's own account"),
-    # SEO and AI-search visibility have no intent
-    (SERP | {'web', 'ai-search'}, SEO, None, 'SEO data: no intent'),
+    # SEO data, including how often a brand shows up in AI answers
+    (SERP | {'web', 'ai-search'}, SEO, 'web.seo_data', None),
     ({'ai-search'}, r'^brave\.answer', 'ai.web_research', None),
-    ({'ai-search'}, r'.', None, 'AI-search visibility: no intent'),
-    ({'ads'}, r'.', None, 'ad intelligence: no intent'),
-    ({'google'}, r'^ads\.transparency', None, 'ad intelligence: no intent'),
-    ({'linkedin'}, r'^ad\.|^search\.ads', None, 'ad intelligence: no intent'),
+    ({'ai-search'}, r'.', 'web.seo_data', None),
+    ({'ads'}, r'.', 'social.ad_library', None),
+    ({'google'}, r'^ads\.transparency', 'social.ad_library', None),
+    ({'linkedin'}, r'^ad\.|^search\.ads', 'social.ad_library', None),
     # search engines
     (SERP, r'maps\.(reviews|contributor_reviews)', 'travel.place_reviews', None),
     (SERP, r'serp\.local', 'maps.places', None),
@@ -110,10 +111,10 @@ RULES = [
     ({'facebook'}, r'marketplace', 'commerce.product_catalog', None),
     (SOCIAL, r'.', 'social.social_data', None),
     # commerce, places, media
-    (SHOPS, r'reviews|comments', None, 'product reviews: no intent'),
+    (SHOPS, r'reviews|comments', 'commerce.product_reviews', None),
     (SHOPS, r'seller|shop\.(items|products)$|categories', 'commerce.product_catalog', None),
     (SHOPS, r'.', 'commerce.product_catalog', None),
-    ({'app-store', 'google-play', 'steam'}, r'.', None, 'app store data: no intent'),
+    ({'app-store', 'google-play', 'steam'}, r'.', 'data.app_store', None),
     ({'places'}, r'.', 'maps.places', None),
     ({'apple-maps', 'yelp', 'tripadvisor'}, r'reviews', 'travel.place_reviews', None),
     ({'yelp', 'tripadvisor'}, r'.', 'maps.places', None),
@@ -137,14 +138,14 @@ RULES = [
     ({'markets'}, r'.', 'finance.stock_quote', None),
     ({'economics'}, r'.', 'finance.economic_data', None),
     ({'health'}, r'references', 'science.drug_label', None),
-    ({'health'}, r'trials', 'science.literature_search', None),
+    ({'health'}, r'trials', 'science.clinical_trials', None),
     ({'research'}, r'papers', 'science.literature_search', None),
     ({'research'}, r'^deep', 'ai.web_research', None),
     # generation
     ({'image-gen'}, r'.', 'ai.image_generate', None),
     ({'voice-gen'}, r'generate|voices', 'ai.text_to_speech', None),
     ({'ai-judge'}, r'.', 'ai.llm_complete', None),
-    ({'video-gen'}, r'.', None, 'video generation: no intent'),
+    ({'video-gen'}, r'.', 'ai.video_generate', None),
     ({'music-gen'}, r'.', None, 'music generation: no intent'),
     ({'video-understand'}, r'.', None, 'video understanding: no intent'),
     ({'producthunt'}, r'.', None, 'product launches: no intent'),

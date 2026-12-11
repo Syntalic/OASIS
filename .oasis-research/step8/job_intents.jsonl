@@ -1,53 +1,53 @@
 {"job": "1688.item.detail", "platform": "1688", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /./", "n_vendors": 1, "n_calls": 1}
 {"job": "1688.search.items", "platform": "1688", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ads.advertiser.compare", "platform": "ads", "intent": null, "no_intent_reason": "ad intelligence: no intent", "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ads.advertiser.detail", "platform": "ads", "intent": null, "no_intent_reason": "ad intelligence: no intent", "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ads.advertiser.request", "platform": "ads", "intent": null, "no_intent_reason": "ad intelligence: no intent", "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ads.advertiser.resolve", "platform": "ads", "intent": null, "no_intent_reason": "ad intelligence: no intent", "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ads.advertiser.search", "platform": "ads", "intent": null, "no_intent_reason": "ad intelligence: no intent", "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ads.advertiser.similar", "platform": "ads", "intent": null, "no_intent_reason": "ad intelligence: no intent", "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ads.detail", "platform": "ads", "intent": null, "no_intent_reason": "ad intelligence: no intent", "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ads.landing_page.detail", "platform": "ads", "intent": null, "no_intent_reason": "ad intelligence: no intent", "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ads.landing_page.list", "platform": "ads", "intent": null, "no_intent_reason": "ad intelligence: no intent", "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ads.landing_page.list.by_advertiser", "platform": "ads", "intent": null, "no_intent_reason": "ad intelligence: no intent", "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ads.search", "platform": "ads", "intent": null, "no_intent_reason": "ad intelligence: no intent", "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ads.similar", "platform": "ads", "intent": null, "no_intent_reason": "ad intelligence: no intent", "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ads.taxonomy.categories", "platform": "ads", "intent": null, "no_intent_reason": "ad intelligence: no intent", "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ads.taxonomy.verticals", "platform": "ads", "intent": null, "no_intent_reason": "ad intelligence: no intent", "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ads.advertiser.compare", "platform": "ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ads.advertiser.detail", "platform": "ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ads.advertiser.request", "platform": "ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ads.advertiser.resolve", "platform": "ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ads.advertiser.search", "platform": "ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ads.advertiser.similar", "platform": "ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ads.detail", "platform": "ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ads.landing_page.detail", "platform": "ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ads.landing_page.list", "platform": "ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ads.landing_page.list.by_advertiser", "platform": "ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ads.search", "platform": "ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ads.similar", "platform": "ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ads.taxonomy.categories", "platform": "ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ads.taxonomy.verticals", "platform": "ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "ads /./", "n_vendors": 1, "n_calls": 1}
 {"job": "ai-judge.decide", "platform": "ai-judge", "intent": "ai.llm_complete", "no_intent_reason": null, "rule": "ai-judge /./", "n_vendors": 1, "n_calls": 1}
 {"job": "ai-search.brave.answer", "platform": "ai-search", "intent": "ai.web_research", "no_intent_reason": null, "rule": "ai-search /^brave\\.answer/", "n_vendors": 1, "n_calls": 1}
-{"job": "ai-search.chatgpt.answer", "platform": "ai-search", "intent": null, "no_intent_reason": "AI-search visibility: no intent", "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ai-search.chatgpt.scrape", "platform": "ai-search", "intent": null, "no_intent_reason": "AI-search visibility: no intent", "rule": "ai-search /./", "n_vendors": 4, "n_calls": 4}
-{"job": "ai-search.chatgpt.scrape.task", "platform": "ai-search", "intent": null, "no_intent_reason": "AI-search visibility: no intent", "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ai-search.chatgpt.shopping", "platform": "ai-search", "intent": null, "no_intent_reason": "AI-search visibility: no intent", "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ai-search.claude.answer", "platform": "ai-search", "intent": null, "no_intent_reason": "AI-search visibility: no intent", "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ai-search.doubao.answer", "platform": "ai-search", "intent": null, "no_intent_reason": "AI-search visibility: no intent", "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ai-search.gemini.answer", "platform": "ai-search", "intent": null, "no_intent_reason": "AI-search visibility: no intent", "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ai-search.gemini.scrape", "platform": "ai-search", "intent": null, "no_intent_reason": "AI-search visibility: no intent", "rule": "ai-search /./", "n_vendors": 3, "n_calls": 3}
-{"job": "ai-search.keywords.volume", "platform": "ai-search", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
-{"job": "ai-search.mentions.historical", "platform": "ai-search", "intent": null, "no_intent_reason": "AI-search visibility: no intent", "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ai-search.mentions.multi_target", "platform": "ai-search", "intent": null, "no_intent_reason": "AI-search visibility: no intent", "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ai-search.mentions.search", "platform": "ai-search", "intent": null, "no_intent_reason": "AI-search visibility: no intent", "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ai-search.mentions.summary", "platform": "ai-search", "intent": null, "no_intent_reason": "AI-search visibility: no intent", "rule": "ai-search /./", "n_vendors": 1, "n_calls": 2}
-{"job": "ai-search.mentions.timeseries_delta", "platform": "ai-search", "intent": null, "no_intent_reason": "AI-search visibility: no intent", "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ai-search.mentions.timeseries_new_lost", "platform": "ai-search", "intent": null, "no_intent_reason": "AI-search visibility: no intent", "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ai-search.mentions.top_brand_categories", "platform": "ai-search", "intent": null, "no_intent_reason": "AI-search visibility: no intent", "rule": "ai-search /./", "n_vendors": 1, "n_calls": 2}
-{"job": "ai-search.mentions.top_brands", "platform": "ai-search", "intent": null, "no_intent_reason": "AI-search visibility: no intent", "rule": "ai-search /./", "n_vendors": 1, "n_calls": 2}
-{"job": "ai-search.mentions.top_domains", "platform": "ai-search", "intent": null, "no_intent_reason": "AI-search visibility: no intent", "rule": "ai-search /./", "n_vendors": 1, "n_calls": 2}
-{"job": "ai-search.mentions.top_pages", "platform": "ai-search", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 2}
-{"job": "ai-search.perplexity.answer", "platform": "ai-search", "intent": null, "no_intent_reason": "AI-search visibility: no intent", "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
-{"job": "ai-search.task.status", "platform": "ai-search", "intent": null, "no_intent_reason": "AI-search visibility: no intent", "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ai-search.chatgpt.answer", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ai-search.chatgpt.scrape", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search /./", "n_vendors": 4, "n_calls": 4}
+{"job": "ai-search.chatgpt.scrape.task", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ai-search.chatgpt.shopping", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ai-search.claude.answer", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ai-search.doubao.answer", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ai-search.gemini.answer", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ai-search.gemini.scrape", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search /./", "n_vendors": 3, "n_calls": 3}
+{"job": "ai-search.keywords.volume", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
+{"job": "ai-search.mentions.historical", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ai-search.mentions.multi_target", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ai-search.mentions.search", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ai-search.mentions.summary", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search /./", "n_vendors": 1, "n_calls": 2}
+{"job": "ai-search.mentions.timeseries_delta", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ai-search.mentions.timeseries_new_lost", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ai-search.mentions.top_brand_categories", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search /./", "n_vendors": 1, "n_calls": 2}
+{"job": "ai-search.mentions.top_brands", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search /./", "n_vendors": 1, "n_calls": 2}
+{"job": "ai-search.mentions.top_domains", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search /./", "n_vendors": 1, "n_calls": 2}
+{"job": "ai-search.mentions.top_pages", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 2}
+{"job": "ai-search.perplexity.answer", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
+{"job": "ai-search.task.status", "platform": "ai-search", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search /./", "n_vendors": 1, "n_calls": 1}
 {"job": "airbnb.listing.detail", "platform": "airbnb", "intent": "travel.lodging", "no_intent_reason": null, "rule": "airbnb,booking /./", "n_vendors": 1, "n_calls": 1}
 {"job": "amazon.bestsellers.list", "platform": "amazon", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /seller|shop\\.(items|products)$|categorie/", "n_vendors": 1, "n_calls": 1}
 {"job": "amazon.product.detail", "platform": "amazon", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /./", "n_vendors": 5, "n_calls": 5}
-{"job": "amazon.product.reviews", "platform": "amazon", "intent": null, "no_intent_reason": "product reviews: no intent", "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /reviews|comments/", "n_vendors": 3, "n_calls": 3}
+{"job": "amazon.product.reviews", "platform": "amazon", "intent": "commerce.product_reviews", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /reviews|comments/", "n_vendors": 3, "n_calls": 3}
 {"job": "amazon.product.sellers", "platform": "amazon", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /seller|shop\\.(items|products)$|categorie/", "n_vendors": 1, "n_calls": 1}
 {"job": "amazon.product.variants", "platform": "amazon", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /./", "n_vendors": 2, "n_calls": 2}
 {"job": "amazon.search.products", "platform": "amazon", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /./", "n_vendors": 16, "n_calls": 16}
-{"job": "app-store.app.detail", "platform": "app-store", "intent": null, "no_intent_reason": "app store data: no intent", "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
-{"job": "app-store.product", "platform": "app-store", "intent": null, "no_intent_reason": "app store data: no intent", "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
-{"job": "app-store.reviews", "platform": "app-store", "intent": null, "no_intent_reason": "app store data: no intent", "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
-{"job": "app-store.search.apps", "platform": "app-store", "intent": null, "no_intent_reason": "app store data: no intent", "rule": "app-store,google-play,steam /./", "n_vendors": 3, "n_calls": 3}
+{"job": "app-store.app.detail", "platform": "app-store", "intent": "data.app_store", "no_intent_reason": null, "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
+{"job": "app-store.product", "platform": "app-store", "intent": "data.app_store", "no_intent_reason": null, "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
+{"job": "app-store.reviews", "platform": "app-store", "intent": "data.app_store", "no_intent_reason": null, "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
+{"job": "app-store.search.apps", "platform": "app-store", "intent": "data.app_store", "no_intent_reason": null, "rule": "app-store,google-play,steam /./", "n_vendors": 3, "n_calls": 3}
 {"job": "apple-maps.places", "platform": "apple-maps", "intent": "maps.places", "no_intent_reason": null, "rule": "apple-maps,baidu,bing,duckduckgo,google, /maps|^places/", "n_vendors": 1, "n_calls": 1}
 {"job": "apple-maps.reviews", "platform": "apple-maps", "intent": "travel.place_reviews", "no_intent_reason": null, "rule": "apple-maps,tripadvisor,yelp /reviews/", "n_vendors": 1, "n_calls": 1}
 {"job": "baidu.serp.news", "platform": "baidu", "intent": "web.search", "no_intent_reason": null, "rule": "baidu,bing,duckduckgo,google,naver,sezna /serp\\.news/", "n_vendors": 1, "n_calls": 1}
@@ -77,14 +77,14 @@
 {"job": "bilibili.video.detail", "platform": "bilibili", "intent": "social.social_data", "no_intent_reason": null, "rule": "bilibili,bluesky,creators,douyin,douyin- /./", "n_vendors": 3, "n_calls": 7}
 {"job": "bilibili.video.play_url", "platform": "bilibili", "intent": "social.social_data", "no_intent_reason": null, "rule": "bilibili,bluesky,creators,douyin,douyin- /./", "n_vendors": 1, "n_calls": 2}
 {"job": "bilibili.video.subtitles", "platform": "bilibili", "intent": "social.social_data", "no_intent_reason": null, "rule": "bilibili,bluesky,creators,douyin,douyin- /./", "n_vendors": 2, "n_calls": 2}
-{"job": "bing.audience.estimate", "platform": "bing", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
-{"job": "bing.keywords.for_site", "platform": "bing", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
-{"job": "bing.keywords.ideas", "platform": "bing", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
-{"job": "bing.keywords.performance", "platform": "bing", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
-{"job": "bing.keywords.volume", "platform": "bing", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
-{"job": "bing.keywords.volume_history", "platform": "bing", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
+{"job": "bing.audience.estimate", "platform": "bing", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
+{"job": "bing.keywords.for_site", "platform": "bing", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
+{"job": "bing.keywords.ideas", "platform": "bing", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
+{"job": "bing.keywords.performance", "platform": "bing", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
+{"job": "bing.keywords.volume", "platform": "bing", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
+{"job": "bing.keywords.volume_history", "platform": "bing", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
 {"job": "bing.maps.search", "platform": "bing", "intent": "maps.places", "no_intent_reason": null, "rule": "apple-maps,baidu,bing,duckduckgo,google, /maps|^places/", "n_vendors": 1, "n_calls": 1}
-{"job": "bing.serp.ai_mode", "platform": "bing", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
+{"job": "bing.serp.ai_mode", "platform": "bing", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
 {"job": "bing.serp.images", "platform": "bing", "intent": "web.search", "no_intent_reason": null, "rule": "baidu,bing,duckduckgo,google,naver,sezna /serp|search/", "n_vendors": 1, "n_calls": 1}
 {"job": "bing.serp.news", "platform": "bing", "intent": "web.search", "no_intent_reason": null, "rule": "baidu,bing,duckduckgo,google,naver,sezna /serp\\.news/", "n_vendors": 1, "n_calls": 1}
 {"job": "bing.serp.organic", "platform": "bing", "intent": "web.search", "no_intent_reason": null, "rule": "baidu,bing,duckduckgo,google,naver,sezna /serp|search/", "n_vendors": 5, "n_calls": 6}
@@ -251,7 +251,7 @@
 {"job": "douban.title.reviews", "platform": "douban", "intent": "media.movie_lookup", "no_intent_reason": null, "rule": "douban,imdb /./", "n_vendors": 1, "n_calls": 1}
 {"job": "douban.trending.movies", "platform": "douban", "intent": "media.movie_lookup", "no_intent_reason": null, "rule": "douban,imdb /./", "n_vendors": 1, "n_calls": 1}
 {"job": "douban.trending.tv", "platform": "douban", "intent": "media.movie_lookup", "no_intent_reason": null, "rule": "douban,imdb /./", "n_vendors": 1, "n_calls": 1}
-{"job": "douyin-shop.item.comments", "platform": "douyin-shop", "intent": null, "no_intent_reason": "product reviews: no intent", "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /reviews|comments/", "n_vendors": 1, "n_calls": 1}
+{"job": "douyin-shop.item.comments", "platform": "douyin-shop", "intent": "commerce.product_reviews", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /reviews|comments/", "n_vendors": 1, "n_calls": 1}
 {"job": "douyin-shop.item.detail", "platform": "douyin-shop", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /./", "n_vendors": 1, "n_calls": 1}
 {"job": "douyin-shop.item.skus", "platform": "douyin-shop", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /./", "n_vendors": 1, "n_calls": 1}
 {"job": "douyin-shop.search.items", "platform": "douyin-shop", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /./", "n_vendors": 1, "n_calls": 1}
@@ -523,13 +523,13 @@
 {"job": "google-business.review.reply", "platform": "google-business", "intent": null, "no_intent_reason": "manages the caller's own account", "rule": "google-ads,google-analytics,google-busin /./", "n_vendors": 1, "n_calls": 1}
 {"job": "google-business.reviews", "platform": "google-business", "intent": null, "no_intent_reason": "manages the caller's own account", "rule": "google-ads,google-analytics,google-busin /./", "n_vendors": 1, "n_calls": 3}
 {"job": "google-business.verification.status", "platform": "google-business", "intent": null, "no_intent_reason": "manages the caller's own account", "rule": "google-ads,google-analytics,google-busin /./", "n_vendors": 1, "n_calls": 1}
-{"job": "google-play.app.detail", "platform": "google-play", "intent": null, "no_intent_reason": "app store data: no intent", "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
-{"job": "google-play.product", "platform": "google-play", "intent": null, "no_intent_reason": "app store data: no intent", "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
-{"job": "google-play.reviews", "platform": "google-play", "intent": null, "no_intent_reason": "app store data: no intent", "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
-{"job": "google-play.search.apps", "platform": "google-play", "intent": null, "no_intent_reason": "app store data: no intent", "rule": "app-store,google-play,steam /./", "n_vendors": 2, "n_calls": 2}
-{"job": "google-play.search.books", "platform": "google-play", "intent": null, "no_intent_reason": "app store data: no intent", "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
-{"job": "google-play.search.games", "platform": "google-play", "intent": null, "no_intent_reason": "app store data: no intent", "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
-{"job": "google-play.search.movies", "platform": "google-play", "intent": null, "no_intent_reason": "app store data: no intent", "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
+{"job": "google-play.app.detail", "platform": "google-play", "intent": "data.app_store", "no_intent_reason": null, "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
+{"job": "google-play.product", "platform": "google-play", "intent": "data.app_store", "no_intent_reason": null, "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
+{"job": "google-play.reviews", "platform": "google-play", "intent": "data.app_store", "no_intent_reason": null, "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
+{"job": "google-play.search.apps", "platform": "google-play", "intent": "data.app_store", "no_intent_reason": null, "rule": "app-store,google-play,steam /./", "n_vendors": 2, "n_calls": 2}
+{"job": "google-play.search.books", "platform": "google-play", "intent": "data.app_store", "no_intent_reason": null, "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
+{"job": "google-play.search.games", "platform": "google-play", "intent": "data.app_store", "no_intent_reason": null, "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
+{"job": "google-play.search.movies", "platform": "google-play", "intent": "data.app_store", "no_intent_reason": null, "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
 {"job": "google-tag-manager.accounts", "platform": "google-tag-manager", "intent": null, "no_intent_reason": "manages the caller's own account", "rule": "google-ads,google-analytics,google-busin /./", "n_vendors": 1, "n_calls": 1}
 {"job": "google-tag-manager.containers", "platform": "google-tag-manager", "intent": null, "no_intent_reason": "manages the caller's own account", "rule": "google-ads,google-analytics,google-busin /./", "n_vendors": 1, "n_calls": 1}
 {"job": "google-tag-manager.live_version", "platform": "google-tag-manager", "intent": null, "no_intent_reason": "manages the caller's own account", "rule": "google-ads,google-analytics,google-busin /./", "n_vendors": 1, "n_calls": 1}
@@ -538,17 +538,17 @@
 {"job": "google-tag-manager.version.publish", "platform": "google-tag-manager", "intent": null, "no_intent_reason": "manages the caller's own account", "rule": "google-ads,google-analytics,google-busin /./", "n_vendors": 1, "n_calls": 1}
 {"job": "google-tag-manager.workspace.sync", "platform": "google-tag-manager", "intent": null, "no_intent_reason": "manages the caller's own account", "rule": "google-ads,google-analytics,google-busin /./", "n_vendors": 1, "n_calls": 1}
 {"job": "google-tag-manager.workspaces", "platform": "google-tag-manager", "intent": null, "no_intent_reason": "manages the caller's own account", "rule": "google-ads,google-analytics,google-busin /./", "n_vendors": 1, "n_calls": 1}
-{"job": "google.ads.transparency", "platform": "google", "intent": null, "no_intent_reason": "ad intelligence: no intent", "rule": "google /^ads\\.transparency/", "n_vendors": 2, "n_calls": 2}
-{"job": "google.domain.ad_history", "platform": "google", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
-{"job": "google.domain.competitors", "platform": "google", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 4, "n_calls": 5}
-{"job": "google.domain.overview", "platform": "google", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 4, "n_calls": 4}
-{"job": "google.domain.paid_keywords", "platform": "google", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 2, "n_calls": 2}
-{"job": "google.domain.ranked_keywords", "platform": "google", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 5, "n_calls": 5}
-{"job": "google.keywords.ideas", "platform": "google", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 8, "n_calls": 8}
-{"job": "google.keywords.trends", "platform": "google", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 3, "n_calls": 3}
-{"job": "google.keywords.volume", "platform": "google", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 6, "n_calls": 6}
+{"job": "google.ads.transparency", "platform": "google", "intent": "social.ad_library", "no_intent_reason": null, "rule": "google /^ads\\.transparency/", "n_vendors": 2, "n_calls": 2}
+{"job": "google.domain.ad_history", "platform": "google", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
+{"job": "google.domain.competitors", "platform": "google", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 4, "n_calls": 5}
+{"job": "google.domain.overview", "platform": "google", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 4, "n_calls": 4}
+{"job": "google.domain.paid_keywords", "platform": "google", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 2, "n_calls": 2}
+{"job": "google.domain.ranked_keywords", "platform": "google", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 5, "n_calls": 5}
+{"job": "google.keywords.ideas", "platform": "google", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 8, "n_calls": 8}
+{"job": "google.keywords.trends", "platform": "google", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 3, "n_calls": 3}
+{"job": "google.keywords.volume", "platform": "google", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 6, "n_calls": 6}
 {"job": "google.maps.contributor_reviews", "platform": "google", "intent": "travel.place_reviews", "no_intent_reason": null, "rule": "baidu,bing,duckduckgo,google,naver,sezna /maps\\.(reviews|contributor_reviews)/", "n_vendors": 1, "n_calls": 1}
-{"job": "google.maps.grid_points", "platform": "google", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
+{"job": "google.maps.grid_points", "platform": "google", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
 {"job": "google.maps.photo_metadata", "platform": "google", "intent": "maps.places", "no_intent_reason": null, "rule": "apple-maps,baidu,bing,duckduckgo,google, /maps|^places/", "n_vendors": 1, "n_calls": 1}
 {"job": "google.maps.popular_times", "platform": "google", "intent": "maps.places", "no_intent_reason": null, "rule": "apple-maps,baidu,bing,duckduckgo,google, /maps|^places/", "n_vendors": 1, "n_calls": 1}
 {"job": "google.maps.posts", "platform": "google", "intent": "maps.places", "no_intent_reason": null, "rule": "apple-maps,baidu,bing,duckduckgo,google, /maps|^places/", "n_vendors": 1, "n_calls": 1}
@@ -557,7 +557,7 @@
 {"job": "google.maps.reviews", "platform": "google", "intent": "travel.place_reviews", "no_intent_reason": null, "rule": "baidu,bing,duckduckgo,google,naver,sezna /maps\\.(reviews|contributor_reviews)/", "n_vendors": 4, "n_calls": 4}
 {"job": "google.redirect.resolve", "platform": "google", "intent": null, "no_intent_reason": "other Google data: no intent", "rule": "google /./", "n_vendors": 1, "n_calls": 1}
 {"job": "google.serp.ads", "platform": "google", "intent": "web.search", "no_intent_reason": null, "rule": "baidu,bing,duckduckgo,google,naver,sezna /serp|search/", "n_vendors": 1, "n_calls": 1}
-{"job": "google.serp.ai_mode", "platform": "google", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 5, "n_calls": 5}
+{"job": "google.serp.ai_mode", "platform": "google", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 5, "n_calls": 5}
 {"job": "google.serp.ai_overview", "platform": "google", "intent": "web.search", "no_intent_reason": null, "rule": "baidu,bing,duckduckgo,google,naver,sezna /serp|search/", "n_vendors": 2, "n_calls": 2}
 {"job": "google.serp.autocomplete", "platform": "google", "intent": "web.search", "no_intent_reason": null, "rule": "baidu,bing,duckduckgo,google,naver,sezna /serp|search/", "n_vendors": 1, "n_calls": 1}
 {"job": "google.serp.images", "platform": "google", "intent": "web.search", "no_intent_reason": null, "rule": "baidu,bing,duckduckgo,google,naver,sezna /serp|search/", "n_vendors": 1, "n_calls": 1}
@@ -576,7 +576,7 @@
 {"job": "hackernews.search.stories", "platform": "hackernews", "intent": "media.news_headlines", "no_intent_reason": null, "rule": "hackernews /stories/", "n_vendors": 1, "n_calls": 1}
 {"job": "hackernews.stories.front", "platform": "hackernews", "intent": "media.news_headlines", "no_intent_reason": null, "rule": "hackernews /stories/", "n_vendors": 1, "n_calls": 1}
 {"job": "health.references.search", "platform": "health", "intent": "science.drug_label", "no_intent_reason": null, "rule": "health /references/", "n_vendors": 1, "n_calls": 1}
-{"job": "health.trials.search", "platform": "health", "intent": "science.literature_search", "no_intent_reason": null, "rule": "health /trials/", "n_vendors": 1, "n_calls": 1}
+{"job": "health.trials.search", "platform": "health", "intent": "science.clinical_trials", "no_intent_reason": null, "rule": "health /trials/", "n_vendors": 1, "n_calls": 1}
 {"job": "home-depot.products.search", "platform": "home-depot", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /./", "n_vendors": 2, "n_calls": 2}
 {"job": "image-gen.flux-schnell.from_text", "platform": "image-gen", "intent": "ai.image_generate", "no_intent_reason": null, "rule": "image-gen /./", "n_vendors": 1, "n_calls": 1}
 {"job": "image-gen.gemini-3-1-flash-image.generate", "platform": "image-gen", "intent": "ai.image_generate", "no_intent_reason": null, "rule": "image-gen /./", "n_vendors": 1, "n_calls": 1}
@@ -637,7 +637,7 @@
 {"job": "instagram.user.similar", "platform": "instagram", "intent": "social.social_data", "no_intent_reason": null, "rule": "bilibili,bluesky,creators,douyin,douyin- /./", "n_vendors": 1, "n_calls": 3}
 {"job": "instagram.user.stories", "platform": "instagram", "intent": "social.social_data", "no_intent_reason": null, "rule": "bilibili,bluesky,creators,douyin,douyin- /./", "n_vendors": 1, "n_calls": 2}
 {"job": "instagram.user.tagged", "platform": "instagram", "intent": "social.social_data", "no_intent_reason": null, "rule": "bilibili,bluesky,creators,douyin,douyin- /./", "n_vendors": 1, "n_calls": 3}
-{"job": "jd.item.comments", "platform": "jd", "intent": null, "no_intent_reason": "product reviews: no intent", "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /reviews|comments/", "n_vendors": 1, "n_calls": 2}
+{"job": "jd.item.comments", "platform": "jd", "intent": "commerce.product_reviews", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /reviews|comments/", "n_vendors": 1, "n_calls": 2}
 {"job": "jd.item.detail", "platform": "jd", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /./", "n_vendors": 1, "n_calls": 1}
 {"job": "jd.item.price", "platform": "jd", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /./", "n_vendors": 1, "n_calls": 1}
 {"job": "jd.search.items", "platform": "jd", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /./", "n_vendors": 1, "n_calls": 2}
@@ -679,7 +679,7 @@
 {"job": "lemon8.user.followers", "platform": "lemon8", "intent": "social.social_data", "no_intent_reason": null, "rule": "bilibili,bluesky,creators,douyin,douyin- /./", "n_vendors": 1, "n_calls": 1}
 {"job": "lemon8.user.following", "platform": "lemon8", "intent": "social.social_data", "no_intent_reason": null, "rule": "bilibili,bluesky,creators,douyin,douyin- /./", "n_vendors": 1, "n_calls": 1}
 {"job": "lemon8.user.profile", "platform": "lemon8", "intent": "social.social_data", "no_intent_reason": null, "rule": "bilibili,bluesky,creators,douyin,douyin- /./", "n_vendors": 1, "n_calls": 1}
-{"job": "linkedin.ad.detail", "platform": "linkedin", "intent": null, "no_intent_reason": "ad intelligence: no intent", "rule": "linkedin /^ad\\.|^search\\.ads/", "n_vendors": 2, "n_calls": 2}
+{"job": "linkedin.ad.detail", "platform": "linkedin", "intent": "social.ad_library", "no_intent_reason": null, "rule": "linkedin /^ad\\.|^search\\.ads/", "n_vendors": 2, "n_calls": 2}
 {"job": "linkedin.comment.reactions", "platform": "linkedin", "intent": "social.social_data", "no_intent_reason": null, "rule": "bilibili,bluesky,creators,douyin,douyin- /./", "n_vendors": 1, "n_calls": 1}
 {"job": "linkedin.comment.replies", "platform": "linkedin", "intent": "social.social_data", "no_intent_reason": null, "rule": "bilibili,bluesky,creators,douyin,douyin- /./", "n_vendors": 1, "n_calls": 1}
 {"job": "linkedin.company.followers", "platform": "linkedin", "intent": "social.social_data", "no_intent_reason": null, "rule": "bilibili,bluesky,creators,douyin,douyin- /./", "n_vendors": 1, "n_calls": 1}
@@ -705,7 +705,7 @@
 {"job": "linkedin.profile.picture", "platform": "linkedin", "intent": "identity.person_search", "no_intent_reason": null, "rule": "linkedin /^(user\\.profile|search\\.people|company\\./", "n_vendors": 1, "n_calls": 1}
 {"job": "linkedin.profile.search", "platform": "linkedin", "intent": "identity.person_search", "no_intent_reason": null, "rule": "linkedin /^(user\\.profile|search\\.people|company\\./", "n_vendors": 1, "n_calls": 1}
 {"job": "linkedin.school.profile", "platform": "linkedin", "intent": "social.social_data", "no_intent_reason": null, "rule": "bilibili,bluesky,creators,douyin,douyin- /./", "n_vendors": 1, "n_calls": 1}
-{"job": "linkedin.search.ads", "platform": "linkedin", "intent": null, "no_intent_reason": "ad intelligence: no intent", "rule": "linkedin /^ad\\.|^search\\.ads/", "n_vendors": 3, "n_calls": 4}
+{"job": "linkedin.search.ads", "platform": "linkedin", "intent": "social.ad_library", "no_intent_reason": null, "rule": "linkedin /^ad\\.|^search\\.ads/", "n_vendors": 3, "n_calls": 4}
 {"job": "linkedin.search.companies", "platform": "linkedin", "intent": "identity.company_enrich", "no_intent_reason": null, "rule": "linkedin /^company\\.(profile|from_domain)|^search\\/", "n_vendors": 1, "n_calls": 1}
 {"job": "linkedin.search.groups", "platform": "linkedin", "intent": "social.social_data", "no_intent_reason": null, "rule": "bilibili,bluesky,creators,douyin,douyin- /./", "n_vendors": 1, "n_calls": 1}
 {"job": "linkedin.search.jobs", "platform": "linkedin", "intent": "data.job_search", "no_intent_reason": null, "rule": "glassdoor,hackernews,indeed,linkedin,rem /jobs|hiring/", "n_vendors": 5, "n_calls": 6}
@@ -726,10 +726,10 @@
 {"job": "meta-ads.accounts", "platform": "meta-ads", "intent": null, "no_intent_reason": "manages the caller's own account", "rule": "meta-ads,tiktok-ads /./", "n_vendors": 1, "n_calls": 1}
 {"job": "meta-ads.campaigns", "platform": "meta-ads", "intent": null, "no_intent_reason": "manages the caller's own account", "rule": "meta-ads,tiktok-ads /./", "n_vendors": 1, "n_calls": 1}
 {"job": "meta-ads.insights", "platform": "meta-ads", "intent": null, "no_intent_reason": "manages the caller's own account", "rule": "meta-ads,tiktok-ads /./", "n_vendors": 1, "n_calls": 1}
-{"job": "meta-ads.library.advertiser", "platform": "meta-ads", "intent": null, "no_intent_reason": "ad library: no ad-intelligence intent", "rule": "meta-ads,tiktok-ads /^library/", "n_vendors": 6, "n_calls": 6}
-{"job": "meta-ads.library.eu_reach", "platform": "meta-ads", "intent": null, "no_intent_reason": "ad library: no ad-intelligence intent", "rule": "meta-ads,tiktok-ads /^library/", "n_vendors": 1, "n_calls": 1}
-{"job": "meta-ads.library.political", "platform": "meta-ads", "intent": null, "no_intent_reason": "ad library: no ad-intelligence intent", "rule": "meta-ads,tiktok-ads /^library/", "n_vendors": 1, "n_calls": 1}
-{"job": "meta-ads.library.search", "platform": "meta-ads", "intent": null, "no_intent_reason": "ad library: no ad-intelligence intent", "rule": "meta-ads,tiktok-ads /^library/", "n_vendors": 5, "n_calls": 5}
+{"job": "meta-ads.library.advertiser", "platform": "meta-ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "meta-ads,tiktok-ads /^library/", "n_vendors": 6, "n_calls": 6}
+{"job": "meta-ads.library.eu_reach", "platform": "meta-ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "meta-ads,tiktok-ads /^library/", "n_vendors": 1, "n_calls": 1}
+{"job": "meta-ads.library.political", "platform": "meta-ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "meta-ads,tiktok-ads /^library/", "n_vendors": 1, "n_calls": 1}
+{"job": "meta-ads.library.search", "platform": "meta-ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "meta-ads,tiktok-ads /^library/", "n_vendors": 5, "n_calls": 5}
 {"job": "microsoft-ads.adgroups", "platform": "microsoft-ads", "intent": null, "no_intent_reason": "manages the caller's own account", "rule": "google-ads,google-analytics,google-busin /./", "n_vendors": 1, "n_calls": 1}
 {"job": "microsoft-ads.ads", "platform": "microsoft-ads", "intent": null, "no_intent_reason": "manages the caller's own account", "rule": "google-ads,google-analytics,google-busin /./", "n_vendors": 1, "n_calls": 1}
 {"job": "microsoft-ads.keywords", "platform": "microsoft-ads", "intent": null, "no_intent_reason": "manages the caller's own account", "rule": "google-ads,google-analytics,google-busin /./", "n_vendors": 1, "n_calls": 1}
@@ -905,7 +905,7 @@
 {"job": "spotify.search", "platform": "spotify", "intent": null, "no_intent_reason": "music metadata: no intent", "rule": "spotify /./", "n_vendors": 1, "n_calls": 1}
 {"job": "spotify.track.detail", "platform": "spotify", "intent": null, "no_intent_reason": "music metadata: no intent", "rule": "spotify /./", "n_vendors": 1, "n_calls": 1}
 {"job": "stackoverflow.search.questions", "platform": "stackoverflow", "intent": null, "no_intent_reason": "Q&A sites: no intent", "rule": "stackoverflow /./", "n_vendors": 1, "n_calls": 1}
-{"job": "steam.app.detail", "platform": "steam", "intent": null, "no_intent_reason": "app store data: no intent", "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
+{"job": "steam.app.detail", "platform": "steam", "intent": "data.app_store", "no_intent_reason": null, "rule": "app-store,google-play,steam /./", "n_vendors": 1, "n_calls": 1}
 {"job": "stocks.actions.dividends", "platform": "stocks", "intent": "finance.company_fundamentals", "no_intent_reason": null, "rule": "stocks /./", "n_vendors": 1, "n_calls": 1}
 {"job": "stocks.actions.splits", "platform": "stocks", "intent": "finance.company_fundamentals", "no_intent_reason": null, "rule": "stocks /./", "n_vendors": 1, "n_calls": 1}
 {"job": "stocks.company.news", "platform": "stocks", "intent": "media.news_headlines", "no_intent_reason": null, "rule": "stocks /news/", "n_vendors": 2, "n_calls": 2}
@@ -975,15 +975,15 @@
 {"job": "tiktok-ads.adgroups", "platform": "tiktok-ads", "intent": null, "no_intent_reason": "manages the caller's own account", "rule": "meta-ads,tiktok-ads /./", "n_vendors": 1, "n_calls": 1}
 {"job": "tiktok-ads.ads", "platform": "tiktok-ads", "intent": null, "no_intent_reason": "manages the caller's own account", "rule": "meta-ads,tiktok-ads /./", "n_vendors": 1, "n_calls": 1}
 {"job": "tiktok-ads.campaigns", "platform": "tiktok-ads", "intent": null, "no_intent_reason": "manages the caller's own account", "rule": "meta-ads,tiktok-ads /./", "n_vendors": 1, "n_calls": 1}
-{"job": "tiktok-ads.library.ad.analytics", "platform": "tiktok-ads", "intent": null, "no_intent_reason": "ad library: no ad-intelligence intent", "rule": "meta-ads,tiktok-ads /^library/", "n_vendors": 1, "n_calls": 3}
-{"job": "tiktok-ads.library.ad.detail", "platform": "tiktok-ads", "intent": null, "no_intent_reason": "ad library: no ad-intelligence intent", "rule": "meta-ads,tiktok-ads /^library/", "n_vendors": 2, "n_calls": 2}
-{"job": "tiktok-ads.library.search", "platform": "tiktok-ads", "intent": null, "no_intent_reason": "ad library: no ad-intelligence intent", "rule": "meta-ads,tiktok-ads /^library/", "n_vendors": 4, "n_calls": 4}
-{"job": "tiktok-ads.library.top_ads", "platform": "tiktok-ads", "intent": null, "no_intent_reason": "ad library: no ad-intelligence intent", "rule": "meta-ads,tiktok-ads /^library/", "n_vendors": 1, "n_calls": 2}
+{"job": "tiktok-ads.library.ad.analytics", "platform": "tiktok-ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "meta-ads,tiktok-ads /^library/", "n_vendors": 1, "n_calls": 3}
+{"job": "tiktok-ads.library.ad.detail", "platform": "tiktok-ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "meta-ads,tiktok-ads /^library/", "n_vendors": 2, "n_calls": 2}
+{"job": "tiktok-ads.library.search", "platform": "tiktok-ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "meta-ads,tiktok-ads /^library/", "n_vendors": 4, "n_calls": 4}
+{"job": "tiktok-ads.library.top_ads", "platform": "tiktok-ads", "intent": "social.ad_library", "no_intent_reason": null, "rule": "meta-ads,tiktok-ads /^library/", "n_vendors": 1, "n_calls": 2}
 {"job": "tiktok-ads.query", "platform": "tiktok-ads", "intent": null, "no_intent_reason": "manages the caller's own account", "rule": "meta-ads,tiktok-ads /./", "n_vendors": 1, "n_calls": 1}
 {"job": "tiktok-shop.categories", "platform": "tiktok-shop", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /seller|shop\\.(items|products)$|categorie/", "n_vendors": 1, "n_calls": 1}
 {"job": "tiktok-shop.category.products", "platform": "tiktok-shop", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /./", "n_vendors": 1, "n_calls": 1}
 {"job": "tiktok-shop.product.detail", "platform": "tiktok-shop", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /./", "n_vendors": 4, "n_calls": 4}
-{"job": "tiktok-shop.product.reviews", "platform": "tiktok-shop", "intent": null, "no_intent_reason": "product reviews: no intent", "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /reviews|comments/", "n_vendors": 2, "n_calls": 2}
+{"job": "tiktok-shop.product.reviews", "platform": "tiktok-shop", "intent": "commerce.product_reviews", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /reviews|comments/", "n_vendors": 2, "n_calls": 2}
 {"job": "tiktok-shop.search.products", "platform": "tiktok-shop", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /./", "n_vendors": 4, "n_calls": 5}
 {"job": "tiktok-shop.shop.products", "platform": "tiktok-shop", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /seller|shop\\.(items|products)$|categorie/", "n_vendors": 2, "n_calls": 3}
 {"job": "tiktok.comment.replies", "platform": "tiktok", "intent": "social.social_data", "no_intent_reason": null, "rule": "bilibili,bluesky,creators,douyin,douyin- /./", "n_vendors": 4, "n_calls": 4}
@@ -1050,18 +1050,18 @@
 {"job": "ugc.clips.purchase", "platform": "ugc", "intent": null, "no_intent_reason": "acts on the caller's own account", "rule": "* /(^|\\.)(create|delete|update|publish|send/", "n_vendors": 1, "n_calls": 1}
 {"job": "ugc.clips.search", "platform": "ugc", "intent": null, "no_intent_reason": "stock clip marketplace: no intent", "rule": "ugc /./", "n_vendors": 1, "n_calls": 1}
 {"job": "ugc.purchases.list", "platform": "ugc", "intent": null, "no_intent_reason": "stock clip marketplace: no intent", "rule": "ugc /./", "n_vendors": 1, "n_calls": 1}
-{"job": "video-gen.h3.generate", "platform": "video-gen", "intent": null, "no_intent_reason": "video generation: no intent", "rule": "video-gen /./", "n_vendors": 1, "n_calls": 1}
-{"job": "video-gen.hailuo.from_image", "platform": "video-gen", "intent": null, "no_intent_reason": "video generation: no intent", "rule": "video-gen /./", "n_vendors": 1, "n_calls": 1}
-{"job": "video-gen.hailuo.from_text", "platform": "video-gen", "intent": null, "no_intent_reason": "video generation: no intent", "rule": "video-gen /./", "n_vendors": 1, "n_calls": 1}
-{"job": "video-gen.models.list", "platform": "video-gen", "intent": null, "no_intent_reason": "video generation: no intent", "rule": "video-gen /./", "n_vendors": 1, "n_calls": 1}
-{"job": "video-gen.result.retrieve", "platform": "video-gen", "intent": null, "no_intent_reason": "video generation: no intent", "rule": "video-gen /./", "n_vendors": 2, "n_calls": 2}
-{"job": "video-gen.seedance-1-lite.from_text", "platform": "video-gen", "intent": null, "no_intent_reason": "video generation: no intent", "rule": "video-gen /./", "n_vendors": 1, "n_calls": 1}
-{"job": "video-gen.seedance-2-5-unrestricted.generate", "platform": "video-gen", "intent": null, "no_intent_reason": "video generation: no intent", "rule": "video-gen /./", "n_vendors": 2, "n_calls": 2}
-{"job": "video-gen.seedance-2-5.generate", "platform": "video-gen", "intent": null, "no_intent_reason": "video generation: no intent", "rule": "video-gen /./", "n_vendors": 3, "n_calls": 3}
-{"job": "video-gen.task.status", "platform": "video-gen", "intent": null, "no_intent_reason": "video generation: no intent", "rule": "video-gen /./", "n_vendors": 5, "n_calls": 6}
-{"job": "video-gen.veo-3-1-fast.generate", "platform": "video-gen", "intent": null, "no_intent_reason": "video generation: no intent", "rule": "video-gen /./", "n_vendors": 1, "n_calls": 1}
-{"job": "video-gen.wan-3-0.from_image", "platform": "video-gen", "intent": null, "no_intent_reason": "video generation: no intent", "rule": "video-gen /./", "n_vendors": 1, "n_calls": 1}
-{"job": "video-gen.wan-3-0.from_text", "platform": "video-gen", "intent": null, "no_intent_reason": "video generation: no intent", "rule": "video-gen /./", "n_vendors": 1, "n_calls": 1}
+{"job": "video-gen.h3.generate", "platform": "video-gen", "intent": "ai.video_generate", "no_intent_reason": null, "rule": "video-gen /./", "n_vendors": 1, "n_calls": 1}
+{"job": "video-gen.hailuo.from_image", "platform": "video-gen", "intent": "ai.video_generate", "no_intent_reason": null, "rule": "video-gen /./", "n_vendors": 1, "n_calls": 1}
+{"job": "video-gen.hailuo.from_text", "platform": "video-gen", "intent": "ai.video_generate", "no_intent_reason": null, "rule": "video-gen /./", "n_vendors": 1, "n_calls": 1}
+{"job": "video-gen.models.list", "platform": "video-gen", "intent": "ai.video_generate", "no_intent_reason": null, "rule": "video-gen /./", "n_vendors": 1, "n_calls": 1}
+{"job": "video-gen.result.retrieve", "platform": "video-gen", "intent": "ai.video_generate", "no_intent_reason": null, "rule": "video-gen /./", "n_vendors": 2, "n_calls": 2}
+{"job": "video-gen.seedance-1-lite.from_text", "platform": "video-gen", "intent": "ai.video_generate", "no_intent_reason": null, "rule": "video-gen /./", "n_vendors": 1, "n_calls": 1}
+{"job": "video-gen.seedance-2-5-unrestricted.generate", "platform": "video-gen", "intent": "ai.video_generate", "no_intent_reason": null, "rule": "video-gen /./", "n_vendors": 2, "n_calls": 2}
+{"job": "video-gen.seedance-2-5.generate", "platform": "video-gen", "intent": "ai.video_generate", "no_intent_reason": null, "rule": "video-gen /./", "n_vendors": 3, "n_calls": 3}
+{"job": "video-gen.task.status", "platform": "video-gen", "intent": "ai.video_generate", "no_intent_reason": null, "rule": "video-gen /./", "n_vendors": 5, "n_calls": 6}
+{"job": "video-gen.veo-3-1-fast.generate", "platform": "video-gen", "intent": "ai.video_generate", "no_intent_reason": null, "rule": "video-gen /./", "n_vendors": 1, "n_calls": 1}
+{"job": "video-gen.wan-3-0.from_image", "platform": "video-gen", "intent": "ai.video_generate", "no_intent_reason": null, "rule": "video-gen /./", "n_vendors": 1, "n_calls": 1}
+{"job": "video-gen.wan-3-0.from_text", "platform": "video-gen", "intent": "ai.video_generate", "no_intent_reason": null, "rule": "video-gen /./", "n_vendors": 1, "n_calls": 1}
 {"job": "video-understand.gemini-3-8-flash.generate", "platform": "video-understand", "intent": null, "no_intent_reason": "video understanding: no intent", "rule": "video-understand /./", "n_vendors": 1, "n_calls": 1}
 {"job": "voice-gen.fishaudio.s2-1-pro.generate", "platform": "voice-gen", "intent": "ai.text_to_speech", "no_intent_reason": null, "rule": "voice-gen /generate|voices/", "n_vendors": 1, "n_calls": 1}
 {"job": "voice-gen.gemini-3-8-flash-lite-tts.generate", "platform": "voice-gen", "intent": "ai.text_to_speech", "no_intent_reason": null, "rule": "voice-gen /generate|voices/", "n_vendors": 1, "n_calls": 1}
@@ -1074,7 +1074,7 @@
 {"job": "voice-gen.speech-2-8-turbo.generate", "platform": "voice-gen", "intent": "ai.text_to_speech", "no_intent_reason": null, "rule": "voice-gen /generate|voices/", "n_vendors": 1, "n_calls": 1}
 {"job": "voice-gen.voices.list", "platform": "voice-gen", "intent": "ai.text_to_speech", "no_intent_reason": null, "rule": "voice-gen /generate|voices/", "n_vendors": 2, "n_calls": 2}
 {"job": "walmart.product.detail", "platform": "walmart", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /./", "n_vendors": 3, "n_calls": 3}
-{"job": "walmart.product.reviews", "platform": "walmart", "intent": null, "no_intent_reason": "product reviews: no intent", "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /reviews|comments/", "n_vendors": 2, "n_calls": 2}
+{"job": "walmart.product.reviews", "platform": "walmart", "intent": "commerce.product_reviews", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /reviews|comments/", "n_vendors": 2, "n_calls": 2}
 {"job": "walmart.search.products", "platform": "walmart", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /./", "n_vendors": 2, "n_calls": 2}
 {"job": "walmart.seller.profile", "platform": "walmart", "intent": "commerce.product_catalog", "no_intent_reason": null, "rule": "1688,amazon,dewu,douyin-shop,ebay,etsy,h /seller|shop\\.(items|products)$|categorie/", "n_vendors": 1, "n_calls": 1}
 {"job": "weather.forecast.daily", "platform": "weather", "intent": "data.weather_forecast", "no_intent_reason": null, "rule": "weather /./", "n_vendors": 1, "n_calls": 1}
@@ -1083,16 +1083,16 @@
 {"job": "web.agent.run.status", "platform": "web", "intent": null, "no_intent_reason": "browser agent: no intent", "rule": "web /^agent/", "n_vendors": 1, "n_calls": 1}
 {"job": "web.agent.step.html", "platform": "web", "intent": null, "no_intent_reason": "browser agent: no intent", "rule": "web /^agent/", "n_vendors": 1, "n_calls": 1}
 {"job": "web.agent.step.screenshot", "platform": "web", "intent": null, "no_intent_reason": "browser agent: no intent", "rule": "web /^agent/", "n_vendors": 1, "n_calls": 1}
-{"job": "web.anchors.list", "platform": "web", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 7, "n_calls": 7}
+{"job": "web.anchors.list", "platform": "web", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 7, "n_calls": 7}
 {"job": "web.answer", "platform": "web", "intent": "ai.web_research", "no_intent_reason": null, "rule": "web /^answer/", "n_vendors": 7, "n_calls": 7}
 {"job": "web.answer.cancel", "platform": "web", "intent": null, "no_intent_reason": "cancels a running job: belongs with the call that started it", "rule": "* /(^|\\.)cancel$/", "n_vendors": 1, "n_calls": 1}
 {"job": "web.answer.research", "platform": "web", "intent": "ai.web_research", "no_intent_reason": null, "rule": "web /^answer/", "n_vendors": 2, "n_calls": 2}
 {"job": "web.answer.status", "platform": "web", "intent": "ai.web_research", "no_intent_reason": null, "rule": "web /^answer/", "n_vendors": 3, "n_calls": 3}
-{"job": "web.backlinks.competitors", "platform": "web", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 2, "n_calls": 2}
-{"job": "web.backlinks.intersect", "platform": "web", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
-{"job": "web.backlinks.list", "platform": "web", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 7, "n_calls": 9}
-{"job": "web.backlinks.status", "platform": "web", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
-{"job": "web.backlinks.summary", "platform": "web", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 7, "n_calls": 8}
+{"job": "web.backlinks.competitors", "platform": "web", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 2, "n_calls": 2}
+{"job": "web.backlinks.intersect", "platform": "web", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
+{"job": "web.backlinks.list", "platform": "web", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 7, "n_calls": 9}
+{"job": "web.backlinks.status", "platform": "web", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
+{"job": "web.backlinks.summary", "platform": "web", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 7, "n_calls": 8}
 {"job": "web.crawl", "platform": "web", "intent": "web.crawl", "no_intent_reason": null, "rule": "web /^(crawl|map)/", "n_vendors": 10, "n_calls": 10}
 {"job": "web.crawl.results", "platform": "web", "intent": "web.crawl", "no_intent_reason": null, "rule": "web /^(crawl|map)/", "n_vendors": 2, "n_calls": 2}
 {"job": "web.crawl.status", "platform": "web", "intent": "web.crawl", "no_intent_reason": null, "rule": "web /^(crawl|map)/", "n_vendors": 5, "n_calls": 5}
@@ -1104,24 +1104,24 @@
 {"job": "web.extract.estimate", "platform": "web", "intent": "web.scrape", "no_intent_reason": null, "rule": "web /^(scrape|extract|batch|unlock|fetch|html/", "n_vendors": 1, "n_calls": 1}
 {"job": "web.extract.structured", "platform": "web", "intent": "web.scrape", "no_intent_reason": null, "rule": "web /^(scrape|extract|batch|unlock|fetch|html/", "n_vendors": 4, "n_calls": 4}
 {"job": "web.feed.read", "platform": "web", "intent": "web.scrape", "no_intent_reason": null, "rule": "web /^(scrape|extract|batch|unlock|fetch|html/", "n_vendors": 1, "n_calls": 1}
-{"job": "web.global.top_domains", "platform": "web", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
-{"job": "web.global.top_pages", "platform": "web", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
-{"job": "web.index.metadata", "platform": "web", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
-{"job": "web.linking_domains.list", "platform": "web", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 6, "n_calls": 6}
+{"job": "web.global.top_domains", "platform": "web", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
+{"job": "web.global.top_pages", "platform": "web", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
+{"job": "web.index.metadata", "platform": "web", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
+{"job": "web.linking_domains.list", "platform": "web", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 6, "n_calls": 6}
 {"job": "web.map", "platform": "web", "intent": "web.crawl", "no_intent_reason": null, "rule": "web /^(crawl|map)/", "n_vendors": 9, "n_calls": 9}
-{"job": "web.monitor.activity", "platform": "web", "intent": null, "no_intent_reason": "page change monitoring: no intent", "rule": "web /^monitor/", "n_vendors": 2, "n_calls": 2}
-{"job": "web.monitor.budget.add", "platform": "web", "intent": null, "no_intent_reason": "page change monitoring: no intent", "rule": "web /^monitor/", "n_vendors": 1, "n_calls": 1}
-{"job": "web.monitor.budget.get", "platform": "web", "intent": null, "no_intent_reason": "page change monitoring: no intent", "rule": "web /^monitor/", "n_vendors": 1, "n_calls": 1}
-{"job": "web.monitor.changes", "platform": "web", "intent": null, "no_intent_reason": "page change monitoring: no intent", "rule": "web /^monitor/", "n_vendors": 1, "n_calls": 1}
-{"job": "web.monitor.create", "platform": "web", "intent": null, "no_intent_reason": "page change monitoring: no intent", "rule": "web /^monitor/", "n_vendors": 2, "n_calls": 2}
-{"job": "web.monitor.delete", "platform": "web", "intent": null, "no_intent_reason": "page change monitoring: no intent", "rule": "web /^monitor/", "n_vendors": 2, "n_calls": 2}
-{"job": "web.monitor.get", "platform": "web", "intent": null, "no_intent_reason": "page change monitoring: no intent", "rule": "web /^monitor/", "n_vendors": 2, "n_calls": 2}
-{"job": "web.monitor.list", "platform": "web", "intent": null, "no_intent_reason": "page change monitoring: no intent", "rule": "web /^monitor/", "n_vendors": 2, "n_calls": 2}
-{"job": "web.monitor.pause", "platform": "web", "intent": null, "no_intent_reason": "page change monitoring: no intent", "rule": "web /^monitor/", "n_vendors": 1, "n_calls": 1}
-{"job": "web.monitor.resume", "platform": "web", "intent": null, "no_intent_reason": "page change monitoring: no intent", "rule": "web /^monitor/", "n_vendors": 1, "n_calls": 1}
-{"job": "web.monitor.update", "platform": "web", "intent": null, "no_intent_reason": "page change monitoring: no intent", "rule": "web /^monitor/", "n_vendors": 2, "n_calls": 2}
-{"job": "web.monitor.version", "platform": "web", "intent": null, "no_intent_reason": "page change monitoring: no intent", "rule": "web /^monitor/", "n_vendors": 1, "n_calls": 1}
-{"job": "web.page.audit", "platform": "web", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
+{"job": "web.monitor.activity", "platform": "web", "intent": "web.page_monitor", "no_intent_reason": null, "rule": "web /^monitor/", "n_vendors": 2, "n_calls": 2}
+{"job": "web.monitor.budget.add", "platform": "web", "intent": "web.page_monitor", "no_intent_reason": null, "rule": "web /^monitor/", "n_vendors": 1, "n_calls": 1}
+{"job": "web.monitor.budget.get", "platform": "web", "intent": "web.page_monitor", "no_intent_reason": null, "rule": "web /^monitor/", "n_vendors": 1, "n_calls": 1}
+{"job": "web.monitor.changes", "platform": "web", "intent": "web.page_monitor", "no_intent_reason": null, "rule": "web /^monitor/", "n_vendors": 1, "n_calls": 1}
+{"job": "web.monitor.create", "platform": "web", "intent": "web.page_monitor", "no_intent_reason": null, "rule": "web /^monitor/", "n_vendors": 2, "n_calls": 2}
+{"job": "web.monitor.delete", "platform": "web", "intent": "web.page_monitor", "no_intent_reason": null, "rule": "web /^monitor/", "n_vendors": 2, "n_calls": 2}
+{"job": "web.monitor.get", "platform": "web", "intent": "web.page_monitor", "no_intent_reason": null, "rule": "web /^monitor/", "n_vendors": 2, "n_calls": 2}
+{"job": "web.monitor.list", "platform": "web", "intent": "web.page_monitor", "no_intent_reason": null, "rule": "web /^monitor/", "n_vendors": 2, "n_calls": 2}
+{"job": "web.monitor.pause", "platform": "web", "intent": "web.page_monitor", "no_intent_reason": null, "rule": "web /^monitor/", "n_vendors": 1, "n_calls": 1}
+{"job": "web.monitor.resume", "platform": "web", "intent": "web.page_monitor", "no_intent_reason": null, "rule": "web /^monitor/", "n_vendors": 1, "n_calls": 1}
+{"job": "web.monitor.update", "platform": "web", "intent": "web.page_monitor", "no_intent_reason": null, "rule": "web /^monitor/", "n_vendors": 2, "n_calls": 2}
+{"job": "web.monitor.version", "platform": "web", "intent": "web.page_monitor", "no_intent_reason": null, "rule": "web /^monitor/", "n_vendors": 1, "n_calls": 1}
+{"job": "web.page.audit", "platform": "web", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 1, "n_calls": 1}
 {"job": "web.places.description", "platform": "web", "intent": "maps.places", "no_intent_reason": null, "rule": "web /^places/", "n_vendors": 1, "n_calls": 1}
 {"job": "web.places.detail", "platform": "web", "intent": "maps.places", "no_intent_reason": null, "rule": "web /^places/", "n_vendors": 1, "n_calls": 1}
 {"job": "web.places.search", "platform": "web", "intent": "maps.places", "no_intent_reason": null, "rule": "web /^places/", "n_vendors": 1, "n_calls": 1}
@@ -1144,10 +1144,10 @@
 {"job": "web.search.podcasts", "platform": "web", "intent": "media.podcast_lookup", "no_intent_reason": null, "rule": "web /^search\\.podcasts/", "n_vendors": 2, "n_calls": 2}
 {"job": "web.search.publications", "platform": "web", "intent": "web.search", "no_intent_reason": null, "rule": "web /^search/", "n_vendors": 3, "n_calls": 3}
 {"job": "web.search.videos", "platform": "web", "intent": "web.search", "no_intent_reason": null, "rule": "web /^search/", "n_vendors": 1, "n_calls": 1}
-{"job": "web.site.top_pages", "platform": "web", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 3, "n_calls": 3}
+{"job": "web.site.top_pages", "platform": "web", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 3, "n_calls": 3}
 {"job": "web.trending", "platform": "web", "intent": null, "no_intent_reason": "other web data: no intent", "rule": "web /./", "n_vendors": 1, "n_calls": 1}
 {"job": "web.unblock", "platform": "web", "intent": "web.scrape", "no_intent_reason": null, "rule": "web /^(scrape|extract|batch|unlock|fetch|html/", "n_vendors": 1, "n_calls": 1}
-{"job": "web.url.metrics", "platform": "web", "intent": null, "no_intent_reason": "SEO data: no intent", "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 5, "n_calls": 5}
+{"job": "web.url.metrics", "platform": "web", "intent": "web.seo_data", "no_intent_reason": null, "rule": "ai-search,baidu,bing,duckduckgo,google,n /backlink|anchors|linking_domains|ranked_/", "n_vendors": 5, "n_calls": 5}
 {"job": "wechat-channels.collection.videos", "platform": "wechat-channels", "intent": "social.social_data", "no_intent_reason": null, "rule": "bilibili,bluesky,creators,douyin,douyin- /./", "n_vendors": 1, "n_calls": 1}
 {"job": "wechat-channels.comment.replies", "platform": "wechat-channels", "intent": "social.social_data", "no_intent_reason": null, "rule": "bilibili,bluesky,creators,douyin,douyin- /./", "n_vendors": 1, "n_calls": 1}
 {"job": "wechat-channels.live.detail", "platform": "wechat-channels", "intent": "social.social_data", "no_intent_reason": null, "rule": "bilibili,bluesky,creators,douyin,douyin- /./", "n_vendors": 1, "n_calls": 1}

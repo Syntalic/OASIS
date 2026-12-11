@@ -2,7 +2,7 @@
 
 The reviewed rule table in map_intents.py covers only calls with a job (step 5 jobs come from Treg
 labels). The other 8,416 calls have only their catalog text. This script asks Jev, per call, which
-of the 113 curated intents the call performs, and whether any of them fits at all.
+of OASIS's curated intents (104 since the 2026-12-11 rebuild) the call performs, and whether any of them fits at all.
 
     uv run --with pyyaml python jev_intents.py calibrate [--designs A,B] [--budget 0.5]
     uv run --with pyyaml python jev_intents.py run --design B [--budget 4.5]
@@ -49,7 +49,8 @@ sys.path.insert(0, os.path.expanduser('~/dev/syntalic-labs/syntalic/dogfooding/s
 
 GATEWAY = 'https://ai-gateway.vercel.sh/v4/ai/evaluation-model'
 MODEL = 'typesafe-ai/jev-1.14.0'
-VERSION = 'oasis-intent-1'   # change it when the questions or the state change, so the cache asks again
+VERSION = 'oasis-intent-2'   # change it when the questions or the state change, so the cache asks again
+# (2: the rebuilt list of 2026-12-11, 16 intents added and 25 removed)
 CACHE = os.path.join(HERE, 'jev_cache.jsonl')
 SEED = 8
 
@@ -171,6 +172,18 @@ def compact():
             c['answers'] = trim(c['answers'])
             fo.write(json.dumps(c) + '\n')
     os.replace(CACHE + '.tmp', CACHE)
+
+
+def prune():
+    """Drop cached answers the current VERSION would never read (an older question set). They stay in
+    git history; the 2026-12-11 rebuild of the category list made version 1's answers unreachable."""
+    rows = [json.loads(l) for l in open(CACHE)]
+    keep = [c for c in rows if c['k'] == cache_key(c['call_id'], c['design'])]
+    with open(CACHE + '.tmp', 'w') as fo:
+        for c in keep:
+            fo.write(json.dumps(c) + '\n')
+    os.replace(CACHE + '.tmp', CACHE)
+    print(f'prune: kept {len(keep)} of {len(rows)} cached answers (version {VERSION})')
 
 
 def ask(key, cid, design):
@@ -340,11 +353,12 @@ DECISION = {'design': 'C', 'p_min': 0.5, 'noul_min': 0.5}
 # whose two orders agree at CANDIDATE_P or more is written as a candidate, not an intent: 19 of 25 were right.
 CANDIDATE_P = 0.9
 # Intents whose name Jev reads literally, found by reading every call given them: written as candidates.
-DEMOTE = {'agent.marketplace': 'read literally: registered agents, real-estate agents, pet sitters, chefs and design '
-                               'marketplaces; 2 of 22 (the Grok bot marketplace) were agent marketplaces'}
+# Version 1 demoted agent.marketplace (read literally: registered agents, real-estate agents, pet sitters, chefs and
+# design marketplaces; 2 of 22 were agent marketplaces). The intent was removed in the 2026-12-11 rebuild.
+DEMOTE = {}
 
 
-THIN = ('devtools.tls_inspect', 'blockchain.token_balance', 'ai.document_extract', 'finance.trading_signals')
+THIN = ('blockchain.token_balance', 'ai.document_extract', 'finance.trading_signals')
 
 
 def crosscheck(index_path, given_by_call):
@@ -444,6 +458,7 @@ def main():
     rp = sub.add_parser('report'); rp.add_argument('index', nargs='?', help='index extract from extract_index.py, for the cross-check')
     sub.add_parser('pilot')
     sub.add_parser('compact')
+    sub.add_parser('prune')
     a = ap.parse_args()
     if a.cmd == 'calibrate':
         calibrate(a.designs.split(','), a.budget)
@@ -451,6 +466,8 @@ def main():
         cids = nojob()
         ask_many(cids[:a.limit] if a.limit else cids, a.design, a.budget)
         report()
+    elif a.cmd == 'prune':
+        prune()
     elif a.cmd == 'pilot':
         pos, neg, lab = sample()
         print(len(pos), 'with intent,', len(neg), 'none; labelled calls', len(lab), '; calls without job', len(nojob()))

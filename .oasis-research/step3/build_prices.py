@@ -15,6 +15,7 @@ Inputs:
   /tmp/oasis-sources/schemas/alex-openapi/*.json
   step3/alexandria_findtools_prices.json (free find-tools prices for the 40 providers with no OpenAPI file)
   /tmp/oasis-sources/monid-endpoints.json (repo amounts in vendor units)
+  step3/monid_names.json (step0 row id -> hosted name; rebuild with: python3 build_prices.py --monid-names)
   step3/monid_hosted.json (snapshot of free `monid inspect -j` reads;
       rebuild with: python3 build_prices.py --monid-snapshot <inspect-out-dir>...)
 Outputs: step3/prices.jsonl, step3/summary.json
@@ -457,5 +458,11 @@ def main():
 if __name__ == '__main__':
     if len(sys.argv) >= 3 and sys.argv[1] == '--monid-snapshot':
         monid_snapshot(*sys.argv[2:])
+    elif len(sys.argv) == 2 and sys.argv[1] == '--monid-names':
+        # step0 row id -> the name `monid run -e` takes, so ingest needs no connector clone
+        names = monid_names()
+        json.dump({k: names[k] for k in sorted(names)}, open(os.path.join(HERE, 'monid_names.json'), 'w'),
+                  indent=1, sort_keys=True)
+        print('monid names:', len(names), 'rows,', sum(1 for v in names.values() if v), 'named')
     else:
         main()
