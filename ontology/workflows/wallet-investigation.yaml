@@ -1,0 +1,21 @@
+id: workflow.wallet_investigation
+goal: Investigate a crypto wallet address — its holdings, transaction history, who it belongs to, and sanctions exposure
+shape: fanout
+aliases:
+  - investigate this crypto wallet
+  - who owns this wallet address and what does it hold
+  - trace a wallet that scammed me
+  - onchain investigation of an address
+  - is this wallet linked to an exchange or a hacker
+  - check a wallet before accepting funds from it
+steps:
+  - intent: blockchain.token_balance
+    do: Get the token balances and portfolio of a crypto wallet address
+  - intent: blockchain.onchain_analytics
+    do: Get the transaction history of a crypto wallet address
+  - intent: blockchain.onchain_analytics
+    do: Find who owns or controls a crypto wallet address from its entity labels
+  - intent: gov.compliance_screen
+    do: Screen a crypto wallet address against sanctions lists
+    optional: true
+produces: A wallet profile — holdings, flows, likely owner, and any sanctions link. The agent traces and flags risk.

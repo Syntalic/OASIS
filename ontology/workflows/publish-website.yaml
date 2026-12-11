@@ -7,14 +7,15 @@ aliases:
   - create a landing page with content and publish
   - spin up a site with copy and images
   - make me a website
+  - put a simple site for my business online
 steps:
   - intent: ai.web_research
-    do: Research the topic to ground the content
+    do: Research a topic on the web and return an answer with cited sources
     optional: true
   - intent: ai.llm_complete
-    do: Write the site copy and page content
+    do: Generate text with a large language model from a prompt
   - intent: ai.image_generate
-    do: Generate hero and section images
+    do: Generate an image from a text prompt
   - intent: cloud.hosting
-    do: Host and publish the static site
-produces: A published website — copy plus images on a registered domain. The agent runs the pipeline and wires the pieces.
+    do: Host and publish a static website
+produces: A published website — copy plus images, live at a URL. The agent runs the pipeline and wires the pieces.

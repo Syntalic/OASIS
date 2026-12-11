@@ -1,5 +1,5 @@
 id: workflow.domain_security_recon
-goal: Investigate a domain's security posture — DNS/WHOIS, IP intel, and known CVEs
+goal: Investigate a domain's security posture — registration, DNS, hosting IP, and known CVEs
 shape: fanout
 aliases:
   - security recon on a domain
@@ -16,10 +16,12 @@ aliases:
   - I got a phishy email — investigate the domain it came from
 steps:
   - intent: devtools.whois_lookup
-    do: Pull DNS records and WHOIS registration
+    do: Look up a domain's WHOIS registration, including registrar and creation date
+  - intent: devtools.whois_lookup
+    do: Look up a domain's DNS records
   - intent: devtools.ip_lookup
-    do: Look up the resolved IP intelligence
+    do: Look up who owns an IP address and where it is hosted
   - intent: devtools.cve_lookup
-    do: Surface known CVEs for detected software
+    do: Look up known vulnerabilities (CVEs) for a software product
     optional: true
-produces: A security posture report — registration, hosting and IP intel, and known CVEs. The agent flags risks.
+produces: A security posture report — registration, DNS, hosting and IP intel, and known CVEs. The agent flags risks.

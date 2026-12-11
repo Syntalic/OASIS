@@ -1,0 +1,8 @@
+{
+  "type": "boolean",
+  "instructions": "Does `request` ask for what `recipe` delivers? `request` is what a user asked an assistant, in plain words. `recipe` is a multi-step plan: its `goal`, then the `steps` an agent would run for it.",
+  "criteria": {
+    "true": "The user wants the recipe's goal done for them: answering the request well means running most of these steps, for the same kind of person and purpose the goal names.",
+    "false": "The user wants only one of the steps (one lookup, one search or one action), or something else that merely shares the topic or some words; or the recipe serves a different person or purpose (selling to companies that are hiring is not looking for a job; a brand's pricing research is not a shopper's purchase)."
+  }
+}

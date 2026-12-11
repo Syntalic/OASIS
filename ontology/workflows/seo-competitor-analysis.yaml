@@ -1,0 +1,24 @@
+id: workflow.seo_competitor_analysis
+goal: Analyze a competitor's SEO — the keywords they rank for, their traffic, their backlinks, and how the key search results look
+shape: fanout
+aliases:
+  - seo competitor analysis for a domain
+  - how does my competitor get its search traffic
+  - reverse engineer a rival website's seo
+  - compare our seo to a competitor
+  - what keywords and backlinks does this site have
+  - organic search audit of a competitor domain
+  - find the keywords my competitor ranks for that I don't
+steps:
+  - intent: web.seo_data
+    do: List the keywords a domain ranks for in Google, with positions and search volume
+  - intent: web.seo_data
+    do: Estimate a website's monthly traffic
+  - intent: web.seo_data
+    do: List the backlinks pointing to a domain
+  - intent: web.search
+    do: Get the Google search results for a keyword
+  - intent: web.seo_data
+    do: Get the monthly search volume for keywords
+    optional: true
+produces: A competitor SEO brief — their ranking keywords, traffic, link profile, and the search results you are competing in. The agent finds the gaps.

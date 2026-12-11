@@ -1,5 +1,5 @@
 id: workflow.cpg_competitive_research
-goal: Build a full competitive intelligence brief for a consumer product — catalog spread, rival landscape, and price history over time
+goal: Build a competitive intelligence brief for a consumer product — where it sells, how rivals are priced, and how prices moved over time
 shape: fanout
 aliases:
   - full competitive intelligence brief for a consumer product
@@ -7,14 +7,16 @@ aliases:
   - deep competitive analysis report for a product category
   - market positioning research for a consumer packaged good
   - cpg competitor and pricing intelligence report
+  - how is our snack brand priced against competitors across retailers
+  - retail pricing benchmark for a beverage brand versus rivals
 steps:
   - intent: commerce.product_catalog
-    do: Find the product and its variants across retailers
+    do: Search a product across online retailers and get its listings, variants and prices
   - intent: commerce.competitive_landscape
-    do: Map the competitive pricing landscape for the category
+    do: List competing products in a category with their prices across retailers
   - intent: commerce.track_price_history
-    do: Pull historical price trends over time
-  - intent: commerce.compare_price
-    do: Compare the product price across stores
+    do: Get the price history of a product over time
+  - intent: commerce.product_reviews
+    do: Read customer reviews and ratings of a product
     optional: true
-produces: A competitive intelligence brief — catalog spread, rival landscape, and price movement over time. The agent writes the analysis.
+produces: A competitive intelligence brief — retail spread, rival pricing, price movement over time, and how customers rate it. The agent writes the analysis.

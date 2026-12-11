@@ -1,0 +1,21 @@
+id: workflow.used_car_check
+goal: Check a used car before buying it — decode the VIN, look up safety recalls, get its market value, and compare similar listings nearby
+shape: fanout
+aliases:
+  - should I buy this used car
+  - check a used car before I buy it
+  - is this car a good deal, here is the VIN
+  - vet a second hand car listing
+  - used car buying checklist for a specific car
+  - is the asking price fair for this used truck and does it have recalls
+  - research a used car before going to the dealer
+steps:
+  - intent: commerce.vehicle_listings
+    do: Decode a vehicle VIN into its make, model, year and specs
+  - intent: gov.product_recalls
+    do: Look up the safety recalls for a vehicle
+  - intent: commerce.vehicle_listings
+    do: Get the market value of a used car from its make, model, year and mileage
+  - intent: commerce.vehicle_listings
+    do: Search used car listings for a make and model near a ZIP code
+produces: A buy / negotiate / walk-away call on the car — what it is, open recalls, fair value, and comparable listings. The agent weighs them.

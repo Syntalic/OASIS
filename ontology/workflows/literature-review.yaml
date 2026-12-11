@@ -1,0 +1,19 @@
+id: workflow.literature_review
+goal: Do a literature review on a research topic — find the key papers, read their full text, and follow the citations
+shape: chain
+aliases:
+  - literature review on a topic
+  - find and summarize the key research papers on a subject
+  - what does the research say about a question, with sources
+  - survey the academic literature on a topic
+  - systematic review of studies on a treatment
+  - collect the main papers and who cites them
+steps:
+  - intent: science.literature_search
+    do: Search academic papers on a topic
+  - intent: science.literature_search
+    do: Get the full text of a research paper
+  - intent: science.literature_search
+    do: List the papers that cite a given paper
+    optional: true
+produces: A literature review — the key papers, what each found, and how they connect. The agent synthesizes with citations.

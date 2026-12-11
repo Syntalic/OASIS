@@ -1,0 +1,22 @@
+id: workflow.local_business_leads
+goal: Build a lead list of local businesses — find businesses of a type in an area, then their contact emails, and their reviews
+shape: chain
+aliases:
+  - build a list of dentists in austin with emails
+  - find local businesses to sell to and their contact info
+  - lead list of restaurants in a city with emails
+  - scrape google maps for plumbers and get their emails
+  - prospect small businesses in my area
+  - find gyms near a city and how to contact the owners
+steps:
+  - intent: maps.places
+    do: Find local businesses of a type in an area from Google Maps, with websites and phone numbers
+  - intent: identity.person_search
+    do: Find the contact emails for a business from its website or domain
+  - intent: utility.email_validate
+    do: Check that an email address is deliverable
+    optional: true
+  - intent: travel.place_reviews
+    do: Read the Google reviews of a local business
+    optional: true
+produces: A lead list of local businesses with websites, phones, verified emails and review signals. The agent dedupes and ranks.

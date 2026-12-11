@@ -1,21 +1,27 @@
 id: workflow.b2b_outbound
-goal: Find companies hiring for a role, reach a decision-maker, and send a tailored pitch
+goal: Find companies hiring for a role, reach a decision-maker there, and send them a tailored sales pitch
 shape: chain
 aliases:
   - cold outreach to companies that are hiring
   - find hiring companies and email a decision maker
   - lead-gen pipeline from job postings to outreach
   - b2b prospecting from job listings
+  - sell to companies that just posted a job for a role
+  - find startups hiring engineers and pitch their CTO
+  - use hiring signals to find prospects and email the buyer
+  - companies hiring a head of sales, then cold email their founder
 steps:
   - intent: data.job_search
-    do: Find postings for the role — yields the hiring companies
+    do: Search open job postings for a role across job boards and company career pages, to get the companies hiring
   - intent: identity.company_enrich
-    do: Enrich each company's firmographics and domain
+    do: Enrich a company from its name or domain with industry, size, location and website
   - intent: identity.person_search
-    do: Find a decision-maker at the company
+    do: Find people at a company by job title, such as the founder or the head of the hiring team
+  - intent: identity.person_search
+    do: Find a person's work email from their name and company domain
   - intent: utility.email_validate
-    do: Confirm the contact's email is deliverable
+    do: Check that an email address is deliverable
   - intent: comms.send_email
-    do: Send the tailored pitch
+    do: Send an email to a person
     gate: require human confirmation before sending (terminal action with a real side effect)
-produces: A validated, sent outbound pitch to a named decision-maker — a completed action, not a report. The agent runs it.
+produces: A validated, sent outbound pitch to a named decision-maker at each hiring company. The agent runs it.

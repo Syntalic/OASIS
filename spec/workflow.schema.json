@@ -47,7 +47,7 @@
           },
           "do": {
             "type": "string",
-            "description": "What this step accomplishes toward the goal (human-facing)."
+            "description": "What this step does, as a self-contained task a single API call could do (\"Search open job postings by title, location and remote\"). Shown to the agent, and the text the index resolves the step from: the build runs discovery on it and keeps the calls judged to do it."
           },
           "optional": {
             "type": "boolean",

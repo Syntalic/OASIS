@@ -1,0 +1,21 @@
+id: workflow.podcast_repurpose
+goal: Turn a podcast episode or audio recording into content — transcribe it, write show notes and social posts, and make cover art
+shape: chain
+aliases:
+  - turn my podcast episode into show notes and social posts
+  - repurpose an audio recording into blog content
+  - transcribe this episode and write a summary and tweets
+  - make content from a recorded interview
+  - podcast to newsletter and cover image
+  - turn a webinar recording into a blog post with an image
+steps:
+  - intent: ai.speech_to_text
+    do: Transcribe an audio file to text
+  - intent: ai.llm_complete
+    do: Generate text with a large language model from a prompt
+  - intent: ai.image_generate
+    do: Generate an image from a text prompt
+  - intent: ai.text_to_speech
+    do: Turn text into speech audio
+    optional: true
+produces: Ready-to-post content from the recording — transcript, show notes, social posts, and cover art. The agent writes and assembles.

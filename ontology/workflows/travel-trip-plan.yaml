@@ -19,14 +19,14 @@ aliases:
   - vacation to a city — how do we get there, where do we stay, what do we do
 steps:
   - intent: travel.aviation
-    do: Find flights to the destination
+    do: Search flights between two cities on given dates, with prices
   - intent: travel.lodging
-    do: Find hotels or short-term stays
+    do: Search hotels or short-term rentals in a city for given dates, with prices
   - intent: data.weather_forecast
-    do: Check the forecast for the travel dates
+    do: Get the weather forecast for a city
   - intent: maps.places
-    do: Find points of interest and things to do
+    do: Find things to do and attractions in a city
   - intent: travel.place_reviews
-    do: Vet hotels and spots by traveler reviews
+    do: Read traveler reviews of a hotel, restaurant or attraction
     optional: true
 produces: A trip plan — flight options, lodging, weather outlook, and a shortlist of things to do. The agent assembles the itinerary.

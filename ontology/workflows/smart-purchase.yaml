@@ -1,0 +1,22 @@
+id: workflow.smart_purchase
+goal: Decide where and when to buy a product — compare prices across stores, read reviews, check the price history, and find coupon codes
+shape: fanout
+aliases:
+  - where is the cheapest place to buy this
+  - should I buy this now or wait for a sale
+  - find the best deal on a product
+  - compare prices and reviews before I buy
+  - is this a good price for headphones and any coupons
+  - help me buy a vacuum at the best price
+steps:
+  - intent: commerce.compare_price
+    do: Compare a product's current price across online stores
+  - intent: commerce.product_reviews
+    do: Read customer reviews of a product
+  - intent: commerce.track_price_history
+    do: Get the price history of a product over time
+    optional: true
+  - intent: commerce.find_deals
+    do: Find coupon codes for an online store
+    optional: true
+produces: A buy-here-now / wait verdict — the best current price, what buyers say, how the price has moved, and any codes. The agent decides.

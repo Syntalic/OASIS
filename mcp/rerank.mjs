@@ -8,9 +8,10 @@ import { createHash } from "node:crypto";
 
 const GATEWAY = "https://ai-gateway.vercel.sh/v4/ai/evaluation-model";
 const QUESTION = JSON.parse(readFileSync(new URL("./jev-does-task.json", import.meta.url), "utf8"));
+const RECIPE_QUESTION = JSON.parse(readFileSync(new URL("./jev-fits-recipe.json", import.meta.url), "utf8"));
 const CACHE_MAX = 20000;
 const MAX_TASK_CHARS = 500; // a longer query is not reranked: every character is paid for once per call
-const cache = new Map(); // sha1(task) + call_id -> probability; the hash keeps each entry small
+const cache = new Map(); // sha1(task) + call_id (or recipe id) -> probability; the hash keeps each entry small
 let spent = 0;
 // Spend cap per clock hour (OASIS_RERANK_MAX_USD_HOUR, default $1, about 1,600 queries): past it, discover
 // keeps the vector order until the hour turns, so a flood of queries cannot run up the gateway bill.
@@ -54,7 +55,7 @@ export function buildCallTexts(endpoints) {
   return calls;
 }
 
-async function ask(task, call, signal) {
+async function ask(state, question, signal) {
   const res = await fetch(GATEWAY, {
     method: "POST",
     signal,
@@ -65,26 +66,43 @@ async function ask(task, call, signal) {
       "ai-evaluation-model-specification-version": "4",
       "ai-model-id": process.env.OASIS_RERANK_MODEL ?? "typesafe-ai/jev-1.14.0",
     },
-    body: JSON.stringify({ state: { task, api_call: { vendor: call.vendor, listing: call.text } }, questions: { does_task: QUESTION } }),
+    body: JSON.stringify({ state, questions: { q: question } }),
   });
   if (!res.ok) throw new Error(`gateway HTTP ${res.status}`);
   const j = await res.json();
   const cost = Number(j?.providerMetadata?.gateway?.cost);
   if (Number.isFinite(cost) && cost > 0) { spent += cost; hourSpent += cost - EST_USD; } // settle the estimate
   else spent += EST_USD;
-  const p = j?.answers?.does_task?.probability;
+  const p = j?.answers?.q?.probability;
   if (typeof p !== "number") throw new Error("gateway answer has no probability");
   return p;
 }
 
 // call_id -> probability that the call does `task`, for each call answered within timeoutMs. Calls the gateway
 // failed on are left out; the caller decides what an unjudged call means.
-export async function judgeCalls(task, calls, { timeoutMs = 3000 } = {}) {
+export function judgeCalls(task, calls, { timeoutMs = 3000 } = {}) {
+  return judgeBatch(task, calls.map((c) => ({
+    id: c.call_id,
+    state: { task, api_call: { vendor: c.vendor, listing: c.text } },
+  })), QUESTION, timeoutMs);
+}
+
+// recipe id -> probability that `request` asks for what the recipe delivers (its whole goal, not one step).
+// A recipe is { id, goal, steps: [what each step does] }. Same budget, cache and failure rules as judgeCalls.
+export function judgeRecipes(request, recipes, { timeoutMs = 3000 } = {}) {
+  return judgeBatch(request, recipes.map((r) => ({
+    id: `recipe:${r.id}`,
+    out: r.id,
+    state: { request, recipe: { goal: r.goal, steps: r.steps } },
+  })), RECIPE_QUESTION, timeoutMs);
+}
+
+async function judgeBatch(task, items, question, timeoutMs) {
   const out = new Map();
   const todo = [];
-  for (const c of calls) {
-    const k = cacheKey(task, c.call_id);
-    if (cache.has(k)) out.set(c.call_id, cache.get(k));
+  for (const c of items) {
+    const k = cacheKey(task, c.id);
+    if (cache.has(k)) out.set(c.out ?? c.id, cache.get(k));
     else todo.push(c);
   }
   if (!todo.length) return out;
@@ -97,7 +115,7 @@ export async function judgeCalls(task, calls, { timeoutMs = 3000 } = {}) {
   const timer = setTimeout(() => ctl.abort(), timeoutMs);
   let answers;
   try {
-    answers = await Promise.allSettled(todo.map((c) => ask(task, c, ctl.signal)));
+    answers = await Promise.allSettled(todo.map((c) => ask(c.state, question, ctl.signal)));
   } finally {
     clearTimeout(timer);
     inFlight -= todo.length;
@@ -107,10 +125,10 @@ export async function judgeCalls(task, calls, { timeoutMs = 3000 } = {}) {
   } else failedBatches = 0;
   answers.forEach((a, i) => {
     if (a.status !== "fulfilled") return;
-    const k = cacheKey(task, todo[i].call_id);
+    const k = cacheKey(task, todo[i].id);
     cache.set(k, a.value);
     if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
-    out.set(todo[i].call_id, a.value);
+    out.set(todo[i].out ?? todo[i].id, a.value);
   });
   return out;
 }

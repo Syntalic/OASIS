@@ -19,9 +19,9 @@ import { getTaxonomy } from "../dist/ontology/taxonomy.js";
 import { validateSourceIntent } from "../dist/ontology/validate-source.js";
 import { validateBinding } from "../dist/bind/binding.js";
 import { resolveEndpointSchemas } from "../dist/ingest/schema-store.js";
-import { providerKeyOf } from "../dist/core/provider-key.js";
+import { providerKeyOf, sourceTextOf } from "../dist/core/provider-key.js";
 import { buildNameIndex } from "../dist/search/named-scope.js";
-import { rerankAvailable, buildCallTexts, judgeCalls } from "./rerank.mjs";
+import { rerankAvailable, buildCallTexts, judgeCalls, judgeRecipes } from "./rerank.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(__dirname, "..", "dist");
@@ -276,7 +276,7 @@ const TOOLS = [
   {
     name: "oasis_discover",
     description:
-      "Find the paid HTTP API endpoints for a task — and what to do next — in ONE call. Returns `endpoints` (a ranked list, one per vendor call, from four curated catalogs of paid APIs: Treg, Orthogonal, Monid, Alexandria). Each gives the vendor, summary, price_usd, the catalog, `how` to place the call (an HTTP URL, the Monid CLI, or Firecrawl's alexandria_library_read tool) and `paid_from` (wallet over x402/MPP, a catalog account, or credits); when several catalogs sell the call, the default is shown and `listings` gives every catalog with its price and call line, and `only_on` names the catalog when only one sells it (`other_presets` counts listings of the same upstream call that do other jobs). Results are ordered by `fit` when present: a model's estimate (0–1) that the call does your task; calls it judges do not are left out, so the list can be shorter than `limit`. When no call clearly does the task, `note` says so and the nearest are shown by description. Also returns `next_steps` — adjacent and cross-domain capabilities to chain into, each with a `why` and, where available, a callable endpoint. When your task matches a known multi-step recipe, `recommended_workflows` also returns an ordered plan — each step's intent resolved to a live endpoint, with prices and any gates — for your agent to run (OASIS suggests; you execute). Start here whenever you're unsure which API to call.\n\nFor a multi-step task, run a loop: (1) call discover with your task as `query`; (2) invoke one of the returned endpoints; (3) call discover again with `finding` set to a plain-text note of what you just learned (e.g. \"registered acme.com for Acme Corp\") — it extracts the entities you now hold and folds cross-domain follow-ups into `next_steps`. Only `query` is needed on the first call; add `finding` on every follow-up.",
+      "Find the paid HTTP API endpoints for a task — and what to do next — in ONE call. Returns `endpoints` (a ranked list, one per vendor call, from four curated catalogs of paid APIs: Treg, Orthogonal, Monid, Alexandria). Each gives the vendor, summary, price_usd, the catalog, `how` to place the call (an HTTP URL, the Monid CLI, or Firecrawl's alexandria_library_read tool) and `paid_from` (wallet over x402/MPP, a catalog account, or credits); when several catalogs sell the call, the default is shown and `listings` gives every catalog with its price and call line, and `only_on` names the catalog when only one sells it (`other_presets` counts listings of the same upstream call that do other jobs). Results are ordered by `fit` when present: a model's estimate (0–1) that the call does your task; calls it judges do not are left out, so the list can be shorter than `limit`. When no call clearly does the task, `note` says so and the nearest are shown by description. Also returns `next_steps` — adjacent and cross-domain capabilities to chain into, each with a `why` and, where available, a callable endpoint. When your task matches a known multi-step recipe, `recommended_workflows` also returns an ordered plan — each step resolved to a live call judged to do it (with its `fit` and up to two `alternatives`; a step no listed API does carries a `note`), with prices and any gates — for your agent to run (OASIS suggests; you execute). Start here whenever you're unsure which API to call.\n\nFor a multi-step task, run a loop: (1) call discover with your task as `query`; (2) invoke one of the returned endpoints; (3) call discover again with `finding` set to a plain-text note of what you just learned (e.g. \"registered acme.com for Acme Corp\") — it extracts the entities you now hold and folds cross-domain follow-ups into `next_steps`. Only `query` is needed on the first call; add `finding` on every follow-up.",
     schema: {
       type: "object",
       properties: {
@@ -518,7 +518,8 @@ function hasPlace(q) {
 const HYBRID_FLOOR = 0.55; // recall bar for precondition-gated recipes — tuning lives in serving, not YAML.
 // Set to 0.55 (not 0.5) to err toward precision: below it, place+source can co-occur without a genuine
 // recommendation intent ("read the top comment on the r/nyc thread"). We'd rather not show than show a
-// low-confidence match — next_steps is the fallback.
+// low-confidence match — next_steps is the fallback. With the gateway, it is also the recall bar for every
+// recipe Jev reads (matchWorkflow).
 const REQUIRE_DETECTORS = { place: hasPlace, community_source: hasSourceLens };
 function workflowGate(w, score, query) {
   const requires = w.requires ?? [];
@@ -546,32 +547,78 @@ const HEALTH_GATE = healthGate.enabled;
 const isDead = (ep) => healthGate.isDead(ep);
 if (HEALTH) console.error(`[oasis] health gate ${HEALTH_GATE ? "ON" : "off"} — ${HEALTH.stats?.hosts_dead} dead hosts, ${HEALTH.stats?.endpoints_on_dead_hosts} endpoints gated`);
 
-// Match the query against contributed workflow recipes. Sharp recipes: goal-embedding cosine vs a
-// (per-recipe or global) threshold. Compositional recipes: a hybrid conjunction (low embedding floor
-// AND required structural signals). For the top passing match, resolve each step's INTENT to its
-// current top endpoint (serve-time — the recipe names intents, the index fills endpoints fresh).
-// Additive to next_steps: OASIS suggests the route, the agent decides whether to run it.
-function buildRecommendedWorkflows(queryVec, query) {
+// Which recipe, if any, the request asks for. Recall: recipes whose goal embedding is near the query (at least
+// HYBRID_FLOOR) and whose declared `requires` hold, nearest first. Precision: Jev reads the request against the
+// nearest few recipes' goals and steps and says whether the user wants the whole plan rather than one step of
+// it or something that only shares words. Without the gateway, or when it gives no answer, the cosine gate
+// decides as before (workflowGate).
+const WF_JUDGE_TOP = 3;
+export async function matchWorkflow(queryVec, query) {
+  const scored = workflows.map((w) => ({ w, score: cosine(queryVec, w.vector) })).sort((a, b) => b.score - a.score);
+  const rr = rerankCfg();
+  if (rr.on(query)) {
+    const cands = scored
+      .filter((x) => x.score >= HYBRID_FLOOR && (x.w.requires ?? []).every((sig) => REQUIRE_DETECTORS[sig]?.(query)))
+      .slice(0, WF_JUDGE_TOP);
+    if (!cands.length) return null;
+    const judged = await judgeRecipes(query, cands.map((x) => ({ id: x.w.id, goal: x.w.goal, steps: x.w.steps.map((st) => st.do) })), { timeoutMs: rr.timeoutMs });
+    if (judged.size) {
+      const best = cands.map((x) => ({ ...x, fit: judged.get(x.w.id) ?? -1 })).sort((a, b) => b.fit - a.fit)[0];
+      return best.fit >= rr.yes ? best : null;
+    }
+  }
+  return scored.find((x) => workflowGate(x.w, x.score, query)) ?? null;
+}
+
+// A step vetted when the recipes were built (scripts/build-workflows.mjs) carries `candidates`: the calls
+// discover returned for the step's own `do` text, each with Jev's fit for it. Pick among them for THIS request:
+// fit, plus closeness to the request (it names a role, a city, a platform), plus the platform the user named.
+function rankVettedStep(step, queryVec, srcTokens) {
+  const sem = (ep) => (endpointArm.ready ? Math.max(0, endpointArm.cosineToEndpoint(queryVec, endpointKey(ep)) ?? 0) : 0);
+  const named = (ep) => (srcTokens.some((t) => sourceTextOf(ep).includes(t)) ? 1 : 0);
+  return step.candidates
+    .map((c) => ({ ep: recordById.get(c.id), fit: c.fit }))
+    .filter((x) => x.ep)
+    .map((x) => ({ ...x, score: (x.fit ?? 0) + sem(x.ep) + named(x.ep) }))
+    .sort((a, b) => b.score - a.score);
+}
+
+const stepCall = (e, fit) => {
+  if (!e.catalog) return { method: e.method, url: `${e.origin}${e.path}`, summary: e.summary, price_usd: e.payment?.price_usd, rails: (e.payment?.rails ?? []).map((r) => r.protocol), endpoint_id: e.id };
+  const p = presentEndpoint(e, "workflow");
+  return fit == null ? p : { ...p, fit: +fit.toFixed(2) };
+};
+
+// The matched recipe with each step resolved to a live call. Additive to next_steps: OASIS suggests the
+// route, the agent decides whether to run it.
+async function buildRecommendedWorkflows(queryVec, query) {
   if (!workflows.length || !queryVec) return [];
-  const top = workflows
-    .map((w) => ({ w, score: cosine(queryVec, w.vector) }))
-    .filter((x) => workflowGate(x.w, x.score, query))
-    .sort((a, b) => b.score - a.score)[0];
+  const top = await matchWorkflow(queryVec, query);
   if (!top) return [];
   const { w, score } = top;
   let total = 0;
   // Source-aware: extract the platform the user named (empty when none) once for all steps.
   const srcTokens = WF_SOURCE_AWARE ? extractSource(query, isPlatform) : [];
-  // Plan-level diversity: a host/endpoint isn't reused across steps unless it's the named source. Set
+  // Plan-level diversity: a provider isn't reused across steps unless it's the named source. Set
   // OASIS_WF_NO_DEDUP=1 to disable.
   const usedIds = new Set(), usedHosts = new Set();
   const steps = w.steps.map((s, i) => {
     const intent = capById.get(s.intent);
-    // Resolve the step's intent to a live endpoint FROM THE USER'S QUERY. Source-aware path: full binding
-    // + semantic lead + source bonus (so "…according to reddit" pins a reddit endpoint, not the do-text's
-    // example), then dedup for plan diversity. Legacy path: rank the capped satisfies pool by the `do` text.
-    let e;
-    if (intent && WF_SOURCE_AWARE) {
+    let e, fit, alternatives = [], unresolved = false;
+    if (Array.isArray(s.candidates)) {
+      // Vetted at build time: only calls judged to do the step are eligible. None → say so, never guess.
+      let ranked = rankVettedStep(s, queryVec, srcTokens);
+      if (HEALTH_GATE) { const live = ranked.filter((x) => !isDead(x.ep)); if (live.length) ranked = live; }
+      e = WF_DEDUP ? pickDiverseStepEndpoint(ranked.map((x) => x.ep), usedIds, usedHosts, srcTokens) : ranked[0]?.ep;
+      fit = ranked.find((x) => x.ep === e)?.fit;
+      alternatives = ranked.filter((x) => x.ep !== e).slice(0, 2).map((x) => ({
+        vendor: x.ep.catalog?.vendor ?? x.ep.origin, price_usd: x.ep.catalog ? stepCall(x.ep).price_usd : x.ep.payment?.price_usd,
+        ...(x.fit != null ? { fit: +x.fit.toFixed(2) } : {}), endpoint_id: x.ep.id,
+      }));
+      unresolved = !e;
+    } else if (intent && WF_SOURCE_AWARE) {
+      // Resolve the step's intent to a live endpoint FROM THE USER'S QUERY (a workflows.json built before
+      // step vetting): full binding + semantic lead + source bonus, then dedup for plan diversity.
       let ranked = resolveWorkflowStep(intent, bundle.endpoints, query, {
         semanticOf: endpointArm.ready ? (ep) => endpointArm.cosineToEndpoint(queryVec, endpointKey(ep)) : undefined,
         sourceTokens: srcTokens,
@@ -585,18 +632,17 @@ function buildRecommendedWorkflows(queryVec, query) {
       e = (live.length ? live : legacy)[0];
     }
     if (e) { usedIds.add(e.id); usedHosts.add(providerKeyOf(e)); }
-    if (e?.payment?.price_usd != null) total += e.payment.price_usd;
+    const call = e ? stepCall(e, fit) : null;
+    if (call?.price_usd != null) total += call.price_usd;
     return {
       n: i + 1,
       intent_id: s.intent,
       do: s.do,
       ...(s.optional ? { optional: true } : {}),
       ...(s.gate ? { gate: s.gate } : {}),
-      endpoint: e
-        ? (e.catalog
-          ? presentListing(primaryListing(e))
-          : { method: e.method, url: `${e.origin}${e.path}`, price_usd: e.payment?.price_usd, rails: (e.payment?.rails ?? []).map((r) => r.protocol), endpoint_id: e.id })
-        : null,
+      endpoint: call,
+      ...(alternatives.length ? { alternatives } : {}),
+      ...(unresolved ? { note: "No listed API clearly does this step; the agent has to cover it another way." } : {}),
     };
   });
   return [{
@@ -604,6 +650,7 @@ function buildRecommendedWorkflows(queryVec, query) {
     goal: w.goal,
     shape: w.shape,
     match_score: Number(score.toFixed(4)),
+    ...(top.fit != null ? { fit: +top.fit.toFixed(2) } : {}),
     source: "community",
     steps,
     total_price_usd: Number(total.toFixed(6)),
@@ -631,6 +678,8 @@ async function oasisDiscover({ query, finding, entities, limit = 12, include_sch
     const sv = await getQueryVec();
     semanticOf = (ep) => endpointArm.cosineToEndpoint(sv, endpointKey(ep)) ?? 0;
   }
+  // The recipe match runs beside the endpoint ranking: it embeds nothing new and its Jev calls overlap the rerank's.
+  const wfPromise = getQueryVec().then((qv) => buildRecommendedWorkflows(qv, query)).catch(() => []);
   const out = [];
   const seen = new Set();
   // One slot per vendor call (catalog listings) or per address (crawl records); see presentEndpoint.
@@ -759,7 +808,7 @@ async function oasisDiscover({ query, finding, entities, limit = 12, include_sch
   const next_steps = await buildNextSteps(routedCaps, query, held);
   // recommended_workflows: a contributed recipe matching this goal, with each step resolved to a live
   // endpoint. Additive — the agent picks: run the workflow, hit one endpoint, or explore next_steps.
-  const recommended_workflows = buildRecommendedWorkflows(await getQueryVec(), query);
+  const recommended_workflows = await wfPromise;
   // matched_capabilities: the capabilities the RETURNED endpoints actually serve — a summary of what
   // discover found, NOT a parallel intent guess. The hybrid classifier pads its tail with homonym noise
   // (a real-estate query pulls in commerce.find_deals / commerce.compare_price on "$400K"/"deal"/"price" tokens);

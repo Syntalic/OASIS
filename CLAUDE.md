@@ -32,6 +32,9 @@ GOOGLE_API_KEY=... PORT=8899 node mcp/http-server.mjs   # Streamable HTTP at /mc
 With `AI_GATEWAY_API_KEY` set, `oasis_discover` has Jev (TypeSafe, through the Vercel AI Gateway) judge its 25
 nearest calls and orders by that (`mcp/rerank.mjs`; `OASIS_RERANK=0` turns it off). Without the key it keeps
 the vector order. Measure ranking changes with `scripts/eval-catalog.mjs` (see `eval/catalog/README.md`).
+The same key lets Jev decide which workflow recipe (`ontology/workflows/`) a request wants, and lets
+`pnpm run build:workflows` vet each recipe step's calls; score recipe matching with `scripts/eval-workflows.mjs`
+(see `eval/workflows/README.md`).
 
 Tools: **`oasis_discover`** (start here — endpoints + next_steps in one call), `oasis_search`
 (classify-only utility), `oasis_taxonomy`, `oasis_validate`. (`oasis_find` / `oasis_next` /

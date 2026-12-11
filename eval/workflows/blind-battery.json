@@ -1,0 +1,1147 @@
+[
+ {
+  "query": "find saas companies that are hiring SDRs right now, get me the VP of sales at each and draft + send them a cold email pitching our sales coaching platform",
+  "expect": "workflow.b2b_outbound",
+  "kind": "positive"
+ },
+ {
+  "query": "We sell a Kubernetes cost-optimization tool. Find companies currently posting DevOps engineer jobs, find the head of infrastructure there, and email them an intro about us",
+  "expect": "workflow.b2b_outbound",
+  "kind": "positive"
+ },
+ {
+  "query": "companies hiring data engineers = they need our ETL product. can you find 20 of them, the CTO's email, and send a personalized outreach email to each",
+  "expect": "workflow.b2b_outbound",
+  "kind": "positive"
+ },
+ {
+  "query": "Use job postings as a buying signal: anyone hiring a Head of Content probably needs our AI writing tool. Find those companies, the marketing decision maker, and shoot them a pitch",
+  "expect": "workflow.b2b_outbound",
+  "kind": "positive"
+ },
+ {
+  "query": "Build me an outbound campaign: startups trying to bring on a fractional CFO are our ICP. Locate who runs finance at each one and get our bookkeeping service into their inbox",
+  "expect": "workflow.b2b_outbound",
+  "kind": "positive"
+ },
+ {
+  "query": "our startup sells an applicant tracking system. track down orgs with open recruiter reqs on linkedin, figure out who leads talent acquisition, and get a short note about switching to us in front of each of them",
+  "expect": "workflow.b2b_outbound",
+  "kind": "positive"
+ },
+ {
+  "query": "best tacos in san diego acording to reddit",
+  "expect": "workflow.community_local_recommendations",
+  "kind": "positive"
+ },
+ {
+  "query": "what do locals actually recommend for brunch in Lisbon? pull from reddit and google reviews and rank them",
+  "expect": "workflow.community_local_recommendations",
+  "kind": "positive"
+ },
+ {
+  "query": "top rated bars on the east side of Austin based on yelp reviews",
+  "expect": "workflow.community_local_recommendations",
+  "kind": "positive"
+ },
+ {
+  "query": "where do people on r/chicago say to get deep dish thats not a tourist trap",
+  "expect": "workflow.community_local_recommendations",
+  "kind": "positive"
+ },
+ {
+  "query": "im in kyoto rn, which ramen shops do the people who live there swear by? go dig through threads and give me a ranked shortlist",
+  "expect": "workflow.community_local_recommendations",
+  "kind": "positive"
+ },
+ {
+  "query": "coffee shops in Portland ME that people rave about online, ranked",
+  "expect": "workflow.community_local_recommendations",
+  "kind": "positive"
+ },
+ {
+  "query": "I'm the brand manager for Olipop. Give me a competitive brief: where we're listed across Target, Walmart, Kroger, how Poppi and Culture Pop price against us, and price history over the last 6 months",
+  "expect": "workflow.cpg_competitive_research",
+  "kind": "positive"
+ },
+ {
+  "query": "competitive intel on Liquid Death sparkling water: retailer assortment, rival pricing, price trends",
+  "expect": "workflow.cpg_competitive_research",
+  "kind": "positive"
+ },
+ {
+  "query": "We make a protein bar (RXBAR competitor). Map the shelf: who sells what at which retailers, competitor price points, how prices have moved this year",
+  "expect": "workflow.cpg_competitive_research",
+  "kind": "positive"
+ },
+ {
+  "query": "as an analyst covering Celsius Holdings, I need to see how the SKU lineup shows up at Walmart/Costco/Amazon vs Monster and Red Bull, what each charges per can, and whether that's been creeping up",
+  "expect": "workflow.cpg_competitive_research",
+  "kind": "positive"
+ },
+ {
+  "query": "landscape of the dry shampoo category ahead of our brand launch: who are the incumbents (Batiste, Klorane, Amika), what they charge at Ulta/Sephora/Target, and any discounting trends",
+  "expect": "workflow.cpg_competitive_research",
+  "kind": "positive"
+ },
+ {
+  "query": "our cereal startup is meeting Whole Foods buyers next month. show me the shelf set for high protein cereal (Magic Spoon, Catalina Crunch, Three Wishes) across stores, per-ounce costs, and how those numbers shifted since spring",
+  "expect": "workflow.cpg_competitive_research",
+  "kind": "positive"
+ },
+ {
+  "query": "should I buy PEPE? check if it's a rug, fundamentals, sentiment and price",
+  "expect": "workflow.crypto_token_due_diligence",
+  "kind": "positive"
+ },
+ {
+  "query": "thinking of aping into this new token on base 0x4ed4e862860bed51a9570b96d89af5e1b0efefed, is it safe? holders, liquidity locked, what's twitter saying",
+  "expect": "workflow.crypto_token_due_diligence",
+  "kind": "positive"
+ },
+ {
+  "query": "DD on the $JUP token before i put 2k in",
+  "expect": "workflow.crypto_token_due_diligence",
+  "kind": "positive"
+ },
+ {
+  "query": "is WIF worth getting into right now or am I late? want a honeypot/contract check, tokenomics, social buzz and the chart",
+  "expect": "workflow.crypto_token_due_diligence",
+  "kind": "positive"
+ },
+ {
+  "query": "new solana memecoin BONKER just launched. mint authority revoked? LP burned? vibes on CT? price action? tell me if I should ape",
+  "expect": "workflow.crypto_token_due_diligence",
+  "kind": "positive"
+ },
+ {
+  "query": "full due diligence on the ONDO token before I invest: contract risk, team/tokenomics, sentiment, current price",
+  "expect": "workflow.crypto_token_due_diligence",
+  "kind": "positive"
+ },
+ {
+  "query": "run a security recon on paypa1-login.com: whois, dns, hosting ip reputation, is it phishing",
+  "expect": "workflow.domain_security_recon",
+  "kind": "positive"
+ },
+ {
+  "query": "assess the security posture of acme-corp.io: DNS records, WHOIS, what's running on their IPs, any known CVEs",
+  "expect": "workflow.domain_security_recon",
+  "kind": "positive"
+ },
+ {
+  "query": "got a weird email from support@micros0ft-verify.net, investigate the domain for me fully",
+  "expect": "workflow.domain_security_recon",
+  "kind": "positive"
+ },
+ {
+  "query": "pen test prep: map out the external attack surface of shopwidgets.co. nameservers, registrar info, open ports on the hosting box, vulnerabilities in the exposed software",
+  "expect": "workflow.domain_security_recon",
+  "kind": "positive"
+ },
+ {
+  "query": "threat intel on secure-chase-alerts.com: who registered it, when, where it's hosted, whether it's flagged as malicious",
+  "expect": "workflow.domain_security_recon",
+  "kind": "positive"
+ },
+ {
+  "query": "can you do an osint security check on our own site northwind-traders.com before our SOC2 audit? dns hygiene, exposed services, cve exposure",
+  "expect": "workflow.domain_security_recon",
+  "kind": "positive"
+ },
+ {
+  "query": "research NVDA for me before I buy: fundamentals, price, analyst ratings, recent news and macro backdrop",
+  "expect": "workflow.equity_research",
+  "kind": "positive"
+ },
+ {
+  "query": "is $PLTR a buy at these levels? full breakdown pls",
+  "expect": "workflow.equity_research",
+  "kind": "positive"
+ },
+ {
+  "query": "Thinking of adding Costco (COST) to my Roth IRA. Can you do a proper deep dive: valuation, earnings trends, what analysts say, news, and how rates/inflation might affect it",
+  "expect": "workflow.equity_research",
+  "kind": "positive"
+ },
+ {
+  "query": "should i put money into duolingo shares? give me the bull and bear case with numbers, street targets, latest headlines",
+  "expect": "workflow.equity_research",
+  "kind": "positive"
+ },
+ {
+  "query": "write me an investment memo on ASML: financials, where the share price is, consensus, recent developments, macro risks",
+  "expect": "workflow.equity_research",
+  "kind": "positive"
+ },
+ {
+  "query": "eli5 whether SoFi is worth owning. revenue growth, margins, price chart, what wall st thinks, anything in the news, fed impact",
+  "expect": "workflow.equity_research",
+  "kind": "positive"
+ },
+ {
+  "query": "make me a website for my dog grooming business in Tampa and put it live",
+  "expect": "workflow.publish_website",
+  "kind": "positive"
+ },
+ {
+  "query": "create and publish a landing page for my new app 'Plantpal': write the copy, generate some hero images, and host it",
+  "expect": "workflow.publish_website",
+  "kind": "positive"
+ },
+ {
+  "query": "I need a portfolio site for my wedding photography, write the text, make a couple images and get it hosted on a URL I can share",
+  "expect": "workflow.publish_website",
+  "kind": "positive"
+ },
+ {
+  "query": "spin up a one-pager for our bakery Crumb & Co with a menu section and some pretty pics, and get it online today",
+  "expect": "workflow.publish_website",
+  "kind": "positive"
+ },
+ {
+  "query": "build a simple site for my band The Velvet Owls: bio, tour dates, artwork, deployed somewhere with a link",
+  "expect": "workflow.publish_website",
+  "kind": "positive"
+ },
+ {
+  "query": "can u put together a personal homepage for me (software engineer, Berlin), write it, make a header graphic, and launch it",
+  "expect": "workflow.publish_website",
+  "kind": "positive"
+ },
+ {
+  "query": "plan a 5 day trip to Tokyo from SFO in March: flights, hotel, weather, things to do",
+  "expect": "workflow.travel_trip_plan",
+  "kind": "positive"
+ },
+ {
+  "query": "help me plan a long weekend in Mexico City from Chicago, need flights + airbnb + what to do + weather",
+  "expect": "workflow.travel_trip_plan",
+  "kind": "positive"
+ },
+ {
+  "query": "honeymoon in Santorini late june. find flights from JFK, a nice hotel, the forecast and activities",
+  "expect": "workflow.travel_trip_plan",
+  "kind": "positive"
+ },
+ {
+  "query": "me and 3 friends want to go to Barcelona for a week in October from Dublin. sort out how we get there, where we sleep, what the temps are like, and an itinerary",
+  "expect": "workflow.travel_trip_plan",
+  "kind": "positive"
+ },
+ {
+  "query": "putting together a family vacation to Orlando over spring break from Toronto: airfare, a place near the parks, climate, attractions",
+  "expect": "workflow.travel_trip_plan",
+  "kind": "positive"
+ },
+ {
+  "query": "itinerary for 10 days in iceland in september flying out of boston, include where to stay each night and what to pack for the conditions",
+  "expect": "workflow.travel_trip_plan",
+  "kind": "positive"
+ },
+ {
+  "query": "help me find a job as a senior product manager in NYC: search postings, salary ranges, what the companies are like on glassdoor, and who the hiring manager is",
+  "expect": "workflow.job_search",
+  "kind": "positive"
+ },
+ {
+  "query": "I'm a data analyst looking for remote roles. Find openings, check pay, research each company and its reviews",
+  "expect": "workflow.job_search",
+  "kind": "positive"
+ },
+ {
+  "query": "laid off last week (frontend dev, react, 6 yrs). can you find me good openings in Austin, tell me what they pay, whether the companies are any good to work for, and who I should reach out to",
+  "expect": "workflow.job_search",
+  "kind": "positive"
+ },
+ {
+  "query": "I want to switch careers into UX research. Hunt down open positions in Seattle, compare comp, dig into each employer's culture, and find the person I'd report to so I can DM them",
+  "expect": "workflow.job_search",
+  "kind": "positive"
+ },
+ {
+  "query": "job hunting for nurse practitioner positions in Denver. pull listings, salary, employer reviews, and recruiter/manager contacts",
+  "expect": "workflow.job_search",
+  "kind": "positive"
+ },
+ {
+  "query": "new grad CS, need help landing an SWE role at a fintech. find listings, read them, pay bands, company glassdoor ratings, hiring managers on linkedin",
+  "expect": "workflow.job_search",
+  "kind": "positive"
+ },
+ {
+  "query": "vet Acme Logistics LLC before we sign a contract with them: registration, sanctions, reviews, news, lawsuits",
+  "expect": "workflow.company_due_diligence",
+  "kind": "positive"
+ },
+ {
+  "query": "due diligence on a supplier, Shenzhen Brightway Electronics Co. are they legit, on any sanctions lists, any court cases?",
+  "expect": "workflow.company_due_diligence",
+  "kind": "positive"
+ },
+ {
+  "query": "We're about to onboard a vendor called Northstar Payments Ltd (UK). KYB check please: companies house record, OFAC/UN sanctions, size/firmographics, trustpilot, press, litigation",
+  "expect": "workflow.company_due_diligence",
+  "kind": "positive"
+ },
+ {
+  "query": "is Blue Ridge Roofing Inc. in Charlotte trustworthy enough to hire for a $40k job? are they properly licensed and registered, any complaints, have they been sued",
+  "expect": "workflow.company_due_diligence",
+  "kind": "positive"
+ },
+ {
+  "query": "background check on a potential distributor: Andes Trading SA in Lima. who are they, registered?, flagged by any watchlists?, reputation, legal disputes",
+  "expect": "workflow.company_due_diligence",
+  "kind": "positive"
+ },
+ {
+  "query": "before wiring a deposit to Meridian Freight Solutions, can you confirm they're a real comapny in good standing and not on a blocked list, and check what customers and the press say",
+  "expect": "workflow.company_due_diligence",
+  "kind": "positive"
+ },
+ {
+  "query": "I'm looking at a used 2017 Honda Accord, VIN 1HGCR2F53HA123456. decode it, check recalls, fair market value, and similar listings near 60614",
+  "expect": "workflow.used_car_check",
+  "kind": "positive"
+ },
+ {
+  "query": "check this used car before i buy: VIN 5YJ3E1EA7JF012345, price is 28k in Phoenix",
+  "expect": "workflow.used_car_check",
+  "kind": "positive"
+ },
+ {
+  "query": "is $14,500 a good price for a 2015 Toyota Tacoma with 98k miles in Dallas? VIN 5TFAZ5CN5FX012345. any open recalls? what are comparable trucks going for nearby?",
+  "expect": "workflow.used_car_check",
+  "kind": "positive"
+ },
+ {
+  "query": "buying a 2019 Subaru Outback from a private seller tomorrow, VIN 4S4BSAFC5K3312345. what exactly is this car, any outstanding safety campaigns, what's it worth, and what else is for sale around Denver",
+  "expect": "workflow.used_car_check",
+  "kind": "positive"
+ },
+ {
+  "query": "pre-purchase research on a 2016 BMW 328i (WBA8E9G51GNT12345) listed at a dealer in Atlanta: specs, recalls, value, comps",
+  "expect": "workflow.used_car_check",
+  "kind": "positive"
+ },
+ {
+  "query": "craigslist F-150, vin 1FTEW1EF3GFA12345, guy wants 22k. sanity check it for me",
+  "expect": "workflow.used_car_check",
+  "kind": "positive"
+ },
+ {
+  "query": "what are people saying about Stanley cups lately? reddit, tiktok, x, news, overall sentiment",
+  "expect": "workflow.brand_monitoring",
+  "kind": "positive"
+ },
+ {
+  "query": "monitor mentions of our brand Glossier across social and news this week and summarize sentiment",
+  "expect": "workflow.brand_monitoring",
+  "kind": "positive"
+ },
+ {
+  "query": "social listening report for Chipotle: reddit threads, twitter, tiktok, press coverage",
+  "expect": "workflow.brand_monitoring",
+  "kind": "positive"
+ },
+ {
+  "query": "how is the internet reacting to Peloton's new subscription price hike? what's the chatter on social and in the press, positive or negative",
+  "expect": "workflow.brand_monitoring",
+  "kind": "positive"
+ },
+ {
+  "query": "We're the marketing team at Allbirds. Pull together the online buzz about us over the last 30 days (posts, threads, articles) and give me the overall mood",
+  "expect": "workflow.brand_monitoring",
+  "kind": "positive"
+ },
+ {
+  "query": "has public opinion on Tesla soured? scan tiktok, x, reddit and headlines and tell me the vibe",
+  "expect": "workflow.brand_monitoring",
+  "kind": "positive"
+ },
+ {
+  "query": "do an SEO competitor analysis on notion.so: what keywords they rank for, traffic, backlinks",
+  "expect": "workflow.seo_competitor_analysis",
+  "kind": "positive"
+ },
+ {
+  "query": "what keywords is hubspot.com ranking for that we aren't? need their traffic, backlink profile, and search volumes",
+  "expect": "workflow.seo_competitor_analysis",
+  "kind": "positive"
+ },
+ {
+  "query": "competitor seo breakdown for allbirds.com vs us (rothys.com)",
+  "expect": "workflow.seo_competitor_analysis",
+  "kind": "positive"
+ },
+ {
+  "query": "how does canva.com get so much google traffic? show me their top organic terms, how many visits, who links to them, and monthly volume for those terms",
+  "expect": "workflow.seo_competitor_analysis",
+  "kind": "positive"
+ },
+ {
+  "query": "spy on our rival's organic search strategy: clickup.com. ranking terms, estimated visits, referring domains, SERP positions",
+  "expect": "workflow.seo_competitor_analysis",
+  "kind": "positive"
+ },
+ {
+  "query": "I run a meal kit startup. analyze hellofresh.com's search presence: ranking keywords + volume, traffic estimate, backlinks, who shows up on page 1 for 'meal kit delivery'",
+  "expect": "workflow.seo_competitor_analysis",
+  "kind": "positive"
+ },
+ {
+  "query": "vet this influencer before we sponsor her: @emmachamberlain on instagram. stats, engagement, fake followers, contact email",
+  "expect": "workflow.creator_vetting",
+  "kind": "positive"
+ },
+ {
+  "query": "is @fitwithjules legit enough for a paid partnership? check follower quality, recent post engagement and find her business email",
+  "expect": "workflow.creator_vetting",
+  "kind": "positive"
+ },
+ {
+  "query": "we want to sponsor a tiktok creator @cookingwithkat. pull her profile stats, engagement on her last 20 posts, audience authenticity, and how to reach her",
+  "expect": "workflow.creator_vetting",
+  "kind": "positive"
+ },
+ {
+  "query": "before I pay tech youtuber @techwithtyler $5k for an integration, tell me if his subscribers are real, how his recent uploads perform, and how to reach his management",
+  "expect": "workflow.creator_vetting",
+  "kind": "positive"
+ },
+ {
+  "query": "audit the instagram account @wanderlust.amy for a brand deal: bots? avg likes/comments, follower count, contact",
+  "expect": "workflow.creator_vetting",
+  "kind": "positive"
+ },
+ {
+  "query": "doing influencr due diligence for a skincare campaign: @glowbyjess on TikTok and IG. numbers, engagement rate, audience quality, email",
+  "expect": "workflow.creator_vetting",
+  "kind": "positive"
+ },
+ {
+  "query": "turn my latest podcast episode into content: transcribe it, write show notes, social posts, and make cover art",
+  "expect": "workflow.podcast_repurpose",
+  "kind": "positive"
+ },
+ {
+  "query": "here's the mp3 of episode 42 of The Founder Hour. transcribe it, write show notes + a twitter thread + linkedin post, and generate an episode thumbnail",
+  "expect": "workflow.podcast_repurpose",
+  "kind": "positive"
+ },
+ {
+  "query": "repurpose this audio recording of my keynote into a blog post, captions for social clips and a cover image",
+  "expect": "workflow.podcast_repurpose",
+  "kind": "positive"
+ },
+ {
+  "query": "i just recorded a 50 min interview with a chef (dropbox.com/s/abc123/ep17.wav). can you get the words out of it, draft the episode description, a few instagram captions and a square artwork",
+  "expect": "workflow.podcast_repurpose",
+  "kind": "positive"
+ },
+ {
+  "query": "podcast workflow for episode 8 of Cozy Crimes: transcript, show notes, 5 tweets, cover art, and a 30-sec voiceover teaser",
+  "expect": "workflow.podcast_repurpose",
+  "kind": "positive"
+ },
+ {
+  "query": "make the most of this webinar recording: get a text version, boil it down into notes, write promo posts and design a graphic",
+  "expect": "workflow.podcast_repurpose",
+  "kind": "positive"
+ },
+ {
+  "query": "is the name 'Brightloop' available for my startup? check domains, trademarks and company registrations",
+  "expect": "workflow.name_availability",
+  "kind": "positive"
+ },
+ {
+  "query": "can I use the name Nomadly for my travel app? is the .com free? any trademark conflicts? anyone registered a company with it?",
+  "expect": "workflow.name_availability",
+  "kind": "positive"
+ },
+ {
+  "query": "check if 'Kettle & Pine' is free as a business name in Oregon: domain, USPTO trademark, state LLC name search",
+  "expect": "workflow.name_availability",
+  "kind": "positive"
+ },
+ {
+  "query": "we're thinking of calling our oat milk brand 'Oatopia'. is anyone already using it? web address, registered marks, existing companies",
+  "expect": "workflow.name_availability",
+  "kind": "positive"
+ },
+ {
+  "query": "name clearance for 'Lumora' (skincare line, US + UK): domains, trademarks, companies house",
+  "expect": "workflow.name_availability",
+  "kind": "positive"
+ },
+ {
+  "query": "before i file my LLC as Driftwood Analytics, make sure nobody else has it: website url, trademark, secretary of state",
+  "expect": "workflow.name_availability",
+  "kind": "positive"
+ },
+ {
+  "query": "map the competitive landscape for Ramp: competitors, their funding, traffic, news",
+  "expect": "workflow.startup_market_map",
+  "kind": "positive"
+ },
+ {
+  "query": "who competes with Linear (the issue tracker), how much has each raised, how much traffic do they get, and any recent news",
+  "expect": "workflow.startup_market_map",
+  "kind": "positive"
+ },
+ {
+  "query": "market map of AI notetaker startups like Otter, Fireflies, Granola: funding, web traffic, latest news",
+  "expect": "workflow.startup_market_map",
+  "kind": "positive"
+ },
+ {
+  "query": "I'm pitching investors for my vertical SaaS for dental clinics. Who else is playing in this space, how well-capitalized are they, how big are their audiences, what've they been up to lately?",
+  "expect": "workflow.startup_market_map",
+  "kind": "positive"
+ },
+ {
+  "query": "competitive landscape for a seed-stage startup doing AI code review: list rivals, funding rounds, monthly visits, recent press",
+  "expect": "workflow.startup_market_map",
+  "kind": "positive"
+ },
+ {
+  "query": "build me a matrix of everyone going after Deel: rivals, total raised, site visits, headlines",
+  "expect": "workflow.startup_market_map",
+  "kind": "positive"
+ },
+ {
+  "query": "investigate this wallet: 0x742d35Cc6634C0532925a3b844Bc454e4438f44e. holdings, tx history, who owns it, sanctions exposure",
+  "expect": "workflow.wallet_investigation",
+  "kind": "positive"
+ },
+ {
+  "query": "who is behind bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh? what does it hold and trace the transactions",
+  "expect": "workflow.wallet_investigation",
+  "kind": "positive"
+ },
+ {
+  "query": "check if this ETH address has interacted with Tornado Cash or any OFAC-sanctioned addresses, what it holds, and who it belongs to: 0x8589427373D6D84E98730D7795D8f6f8731FDA16",
+  "expect": "workflow.wallet_investigation",
+  "kind": "positive"
+ },
+ {
+  "query": "someone sent me 40k USDC from 0xab5801a7d398351b8be11c439e05c5b3259aec9b and I want to know who they are before I accept. what's in that account, where has money moved, any blacklisted links",
+  "expect": "workflow.wallet_investigation",
+  "kind": "positive"
+ },
+ {
+  "query": "on-chain forensics on solana address 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM: balances, flow of funds, entity attribution, risk score",
+  "expect": "workflow.wallet_investigation",
+  "kind": "positive"
+ },
+ {
+  "query": "got scammed, scammer's wallet is 0x3f5ce5fbfe3e9af3971dd833d26ba9b5c936f0be. what's in it, where did my funds go, is it tied to an exchange?",
+  "expect": "workflow.wallet_investigation",
+  "kind": "positive"
+ },
+ {
+  "query": "build a lead list of dentists in Austin with their websites, emails and google reviews",
+  "expect": "workflow.local_business_leads",
+  "kind": "positive"
+ },
+ {
+  "query": "find all the HVAC companies in Phoenix, get their phone, website, email and rating into a spreadsheet",
+  "expect": "workflow.local_business_leads",
+  "kind": "positive"
+ },
+ {
+  "query": "I sell a booking app for salons. give me a list of hair salons in Brooklyn with contact emails and review counts",
+  "expect": "workflow.local_business_leads",
+  "kind": "positive"
+ },
+ {
+  "query": "pull together every independent coffee roaster within 30 miles of Seattle: who they are, their sites, how to email them, and how customers rate them",
+  "expect": "workflow.local_business_leads",
+  "kind": "positive"
+ },
+ {
+  "query": "need prospects: chiropracters in Miami-Dade, include web url, owner email if possible, star rating",
+  "expect": "workflow.local_business_leads",
+  "kind": "positive"
+ },
+ {
+  "query": "compile a CSV of yoga studios in Denver for outreach: name, address, site, email, reviews",
+  "expect": "workflow.local_business_leads",
+  "kind": "positive"
+ },
+ {
+  "query": "do a literature review on GLP-1 agonists and muscle loss: key papers, full text, citations",
+  "expect": "workflow.literature_review",
+  "kind": "positive"
+ },
+ {
+  "query": "what does the research say on microplastics in human blood? find the main papers, summarize them, and follow up on what they cite",
+  "expect": "workflow.literature_review",
+  "kind": "positive"
+ },
+ {
+  "query": "I'm writing my thesis on retrieval-augmented generation. Can you pull together the seminal papers, read them, and trace the citation graph",
+  "expect": "workflow.literature_review",
+  "kind": "positive"
+ },
+ {
+  "query": "survey the academic work on sleep deprivation and adolescent depression: the landmark studies, what they found, and the work they build on",
+  "expect": "workflow.literature_review",
+  "kind": "positive"
+ },
+ {
+  "query": "lit reveiw: effect of intermittent fasting on longevity in humans, 2015-2025",
+  "expect": "workflow.literature_review",
+  "kind": "positive"
+ },
+ {
+  "query": "need an annotated bibliography on mixture-of-experts LLMs, starting from the Switch Transformer paper and following references and later work that builds on it",
+  "expect": "workflow.literature_review",
+  "kind": "positive"
+ },
+ {
+  "query": "I want to buy a Dyson V15. where's it cheapest right now, is it a good time to buy, any coupon codes?",
+  "expect": "workflow.smart_purchase",
+  "kind": "positive"
+ },
+ {
+  "query": "compare prices for Sony WH-1000XM5 across Amazon, Best Buy, Walmart; reviews; price history; promo codes",
+  "expect": "workflow.smart_purchase",
+  "kind": "positive"
+ },
+ {
+  "query": "should I buy the Ninja Creami now or wait for a sale? check the price trend, reviews, and where it's cheapest",
+  "expect": "workflow.smart_purchase",
+  "kind": "positive"
+ },
+ {
+  "query": "getting my wife a KitchenAid stand mixer for xmas. where can I get the best deal, is it worth it per owners, has it been lower before, any discount codes floating around",
+  "expect": "workflow.smart_purchase",
+  "kind": "positive"
+ },
+ {
+  "query": "best place to buy an ipad air m2 13 inch rn + any promo codes + is this price normal",
+  "expect": "workflow.smart_purchase",
+  "kind": "positive"
+ },
+ {
+  "query": "shopping for a Garmin Forerunner 265: cheapest retailer, what owners say, price history, coupons",
+  "expect": "workflow.smart_purchase",
+  "kind": "positive"
+ },
+ {
+  "query": "flights from boston to lisbon on may 3",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "NVDA price",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "decode VIN 1HGCM82633A004352",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "transcribe this mp3",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "whois for acme.io",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "search remote product designer jobs",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "weather in paris next week",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "hotels in rome near the trevi fountain under 200 a night",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "AAPL pe ratio",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "what are analysts' price targets for TSLA",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "10 year treasury yield today",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "average salary for a data scientist in seattle",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "glassdoor reviews for Stripe",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "is Huawei on the OFAC sanctions list",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "look up the Delaware registration for Acme Holdings Inc",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "any recalls on a 2018 honda cr-v?",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "kbb value of a 2014 mazda3 with 80k miles",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "latest news about Nike",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "search reddit for posts mentioning Notion this week",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "monthly search volume for 'best running shoes'",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "how many backlinks does vercel.com have",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "how many followers does @khaby.lame have on tiktok",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "find the business email for youtuber @veritasium",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "generate cover art for my podcast called Midnight Signals",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "turn this paragraph into a voiceover with a calm british male voice",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "is brightloop.com available",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "trademark search for 'Zappix'",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "how much funding has Ramp raised",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "monthly traffic for perplexity.ai",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "ETH balance of 0x742d35Cc6634C0532925a3b844Bc454e4438f44e",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "is 0x8589427373D6D84E98730D7795D8f6f8731FDA16 on the OFAC SDN list",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "phone number for Smile Dental on South Congress in Austin",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "summarize this paper: arxiv.org/abs/1706.03762",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "find papers by yann lecun from 2023",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "price of airpods pro 2 at best buy",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "coupon code for wayfair",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "roborock s8 reviews",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "find the email of the VP of sales at Gong",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "yelp rating for Joe's Pizza on Carmine St",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "DNS records for stripe.com",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "what is CVE-2024-3094",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "SOL price",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "is this contract a honeypot? 0x2a3bff78b79a009976eea096a51a948a3dc00e34",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "price of a 12 pack of lacroix at target",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "generate a hero image of a cozy bakery interior for my website",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "who is the hiring manager for the senior PM role at Airbnb",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "show me listings for used toyota rav4 under 20k near 30318",
+  "expect": null,
+  "kind": "single_step"
+ },
+ {
+  "query": "ive been applying everywhere. find companies hiring account executives in Boston, what they pay, what it's like to work there, and who the hiring manager is so I can reach out",
+  "expect": "workflow.job_search",
+  "kind": "confusable"
+ },
+ {
+  "query": "find companies hiring account executives right now and get their sales leaders' emails so we can pitch our sales enablement software",
+  "expect": "workflow.b2b_outbound",
+  "kind": "confusable"
+ },
+ {
+  "query": "list of plumbers in Tulsa with their websites, emails and google ratings. we sell scheduling software to trades",
+  "expect": "workflow.local_business_leads",
+  "kind": "confusable"
+ },
+ {
+  "query": "I run a staffing agency. find restaurant groups in Chicago currently posting line cook jobs, find the GM or owner, and email them about our temp staffing",
+  "expect": "workflow.b2b_outbound",
+  "kind": "confusable"
+ },
+ {
+  "query": "I'm applying to Figma's growth marketing role. find the posting, what it pays, glassdoor reviews, and the hiring manager so I can email them",
+  "expect": "workflow.job_search",
+  "kind": "confusable"
+ },
+ {
+  "query": "get me every gym in Salt Lake City with owner emails and their yelp ratings in a sheet",
+  "expect": "workflow.local_business_leads",
+  "kind": "confusable"
+ },
+ {
+  "query": "is stripe-payments-support.com a real Stripe site or phishing? check who registered it and where it's hosted",
+  "expect": "workflow.domain_security_recon",
+  "kind": "confusable"
+ },
+ {
+  "query": "before we partner with Rippling, check they're properly registered, not on any sanctions lists, and whether they've been sued",
+  "expect": "workflow.company_due_diligence",
+  "kind": "confusable"
+ },
+ {
+  "query": "who are Rippling's main competitors, how much has each raised, and how much traffic do they get",
+  "expect": "workflow.startup_market_map",
+  "kind": "confusable"
+ },
+ {
+  "query": "vet the vendor Zentrix Solutions (zentrix.io) before we sign: registered business?, sanctions, customer reviews, any lawsuits",
+  "expect": "workflow.company_due_diligence",
+  "kind": "confusable"
+ },
+ {
+  "query": "audit zentrix.io before we integrate their API: dns records, ssl, exposed ports, known CVEs on their stack",
+  "expect": "workflow.domain_security_recon",
+  "kind": "confusable"
+ },
+ {
+  "query": "our board wants to understand the landscape around Glean: rivals, their funding, web traffic and recent press",
+  "expect": "workflow.startup_market_map",
+  "kind": "confusable"
+ },
+ {
+  "query": "where can I buy Olipop the cheapest and are there any coupons",
+  "expect": "workflow.smart_purchase",
+  "kind": "confusable"
+ },
+ {
+  "query": "I'm on the Olipop brand team. how are our 12-packs priced across Target, Walmart and Amazon vs Poppi, and how has that moved this year",
+  "expect": "workflow.cpg_competitive_research",
+  "kind": "confusable"
+ },
+ {
+  "query": "compare Liquid IV vs LMNT prices at Amazon, Target, Costco + reviews, just want to stock up for marathon training",
+  "expect": "workflow.smart_purchase",
+  "kind": "confusable"
+ },
+ {
+  "query": "we're launching an electrolyte drink mix; benchmark Liquid IV and LMNT on retailer coverage, price per serving, and price trends",
+  "expect": "workflow.cpg_competitive_research",
+  "kind": "confusable"
+ },
+ {
+  "query": "price history of Tide Pods 81ct at Walmart",
+  "expect": null,
+  "kind": "confusable"
+ },
+ {
+  "query": "what are people saying about Feastables lately on reddit, tiktok and in the news",
+  "expect": "workflow.brand_monitoring",
+  "kind": "confusable"
+ },
+ {
+  "query": "we want to sponsor a reaction creator @jimmyreacts. is his audience real, what's his engagement, and how do we contact him",
+  "expect": "workflow.creator_vetting",
+  "kind": "confusable"
+ },
+ {
+  "query": "track sentiment around the Rhode skincare brand across tiktok, x, reddit and press",
+  "expect": "workflow.brand_monitoring",
+  "kind": "confusable"
+ },
+ {
+  "query": "Rhode wants to pay @beautybyelise for a sponsored post. check her follower quality, recent post engagement and find her email",
+  "expect": "workflow.creator_vetting",
+  "kind": "confusable"
+ },
+ {
+  "query": "is the token at 0x6982508145454ce325ddbe47a25d4ec3d2311933 a rug? holders, liquidity, sentiment, price. thinking of buying",
+  "expect": "workflow.crypto_token_due_diligence",
+  "kind": "confusable"
+ },
+ {
+  "query": "who owns 0x28c6c06298d514db089934071355e5743bf21d60, what does it hold, and has it touched sanctioned addresses",
+  "expect": "workflow.wallet_investigation",
+  "kind": "confusable"
+ },
+ {
+  "query": "the deployer wallet of a memecoin I hold just dumped. trace where 0x9a1bC3eD27F0e7dA8b3cA57A1f2B0E9D4c6Fe44f sent the funds, what it still holds, and who it might be",
+  "expect": "workflow.wallet_investigation",
+  "kind": "confusable"
+ },
+ {
+  "query": "going to Tokyo next month. which ramen shops do locals swear by?",
+  "expect": "workflow.community_local_recommendations",
+  "kind": "confusable"
+ },
+ {
+  "query": "plan my Tokyo trip from LAX in april: flights, a hotel in Shinjuku, weather and what to do",
+  "expect": "workflow.travel_trip_plan",
+  "kind": "confusable"
+ },
+ {
+  "query": "what should I do in Nashville this weekend? I live here, want spots people actually recommend on reddit",
+  "expect": "workflow.community_local_recommendations",
+  "kind": "confusable"
+ },
+ {
+  "query": "weekend getaway to Nashville from Atlanta: flights, where to stay, forecast, fun stuff to do",
+  "expect": "workflow.travel_trip_plan",
+  "kind": "confusable"
+ },
+ {
+  "query": "found a used 2020 Civic EX, 40k miles, $19,900 in Columbus. fair price? anything better nearby? any recalls?",
+  "expect": "workflow.used_car_check",
+  "kind": "confusable"
+ },
+ {
+  "query": "is 'Quillon' taken as a company name? need the .com, trademark and incorporation check",
+  "expect": "workflow.name_availability",
+  "kind": "confusable"
+ },
+ {
+  "query": "run whois and dns on quillon.com and check if it's serving malware",
+  "expect": "workflow.domain_security_recon",
+  "kind": "confusable"
+ },
+ {
+  "query": "analyze corepoweryoga.com's keywords, traffic and backlinks so our studio site can compete",
+  "expect": "workflow.seo_competitor_analysis",
+  "kind": "confusable"
+ },
+ {
+  "query": "deep dive on MicroStrategy (MSTR) stock before i buy: financials, analyst targets, news, macro",
+  "expect": "workflow.equity_research",
+  "kind": "confusable"
+ },
+ {
+  "query": "how do i tell if a crypto token is a rug pull",
+  "expect": null,
+  "kind": "confusable"
+ },
+ {
+  "query": "write a poem about autumn in Vermont",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "fix my python error: TypeError: 'NoneType' object is not subscriptable",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "convert 5 km to miles",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "what time is it in Tokyo",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "my job is boring, how do I stay motivated",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "write a privacy policy for my website",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "explain how a 401k works",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "translate 'where is the bathroom' into Portuguese",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "help me write a wedding toast for my brother",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "what's a good name for a golden retriever puppy",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "how do I center a div in css",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "summarize the plot of Dune",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "recipe for chicken tikka masala",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "how do I tell my landlord the heater is broken",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "what's the capital of Australia",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "make a workout plan for a beginner, 3 days a week",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "how do podcasts make money",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "teach me how blockchain works like I'm 12",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "draft a resignation letter",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "what does SEO stand for",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "should i learn rust or go",
+  "expect": null,
+  "kind": "out_of_scope"
+ },
+ {
+  "query": "my car makes a clicking noise when I turn left, what could it be",
+  "expect": null,
+  "kind": "out_of_scope"
+ }
+]

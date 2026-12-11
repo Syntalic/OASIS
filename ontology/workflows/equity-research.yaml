@@ -17,14 +17,14 @@ aliases:
   - equity research report for a ticker
 steps:
   - intent: finance.company_fundamentals
-    do: Pull financials, SEC filings, and corporate data
+    do: Get a public company's income statement, balance sheet and cash flow by ticker
   - intent: finance.stock_quote
-    do: Get the current price quote
+    do: Get a stock's current price quote by ticker
   - intent: finance.equity_research
-    do: Add analyst / investment research on the stock
+    do: Get analyst ratings and price targets for a stock
   - intent: media.news_headlines
-    do: Surface recent news on the company
+    do: Get recent news articles about a public company
   - intent: finance.economic_data
-    do: Add macro context relevant to the sector
+    do: Get macroeconomic indicators such as interest rates and inflation
     optional: true
 produces: A synthesized investment view — fundamentals, price, analyst consensus, news, and macro context. The agent forms the thesis.
