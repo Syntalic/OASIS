@@ -14,14 +14,21 @@ const cache = new Map(); // sha1(task) + call_id -> probability; the hash keeps 
 let spent = 0;
 // Spend cap per clock hour (OASIS_RERANK_MAX_USD_HOUR, default $1, about 1,600 queries): past it, discover
 // keeps the vector order until the hour turns, so a flood of queries cannot run up the gateway bill.
-let hour = -1, hourSpent = 0;
+// Each request is charged an estimate when it is sent (more than a call has cost so far) and settled to the
+// reported cost when one arrives, so concurrent queries and failed or aborted calls count against the cap.
+const EST_USD = 0.00006;
+const MAX_IN_FLIGHT = 200; // gateway requests open at once, across all queries
+const PAUSE_MS = 60e3; // after three batches in a row with no answer, skip the rerank for a minute
+let hour = -1, hourSpent = 0, inFlight = 0, failedBatches = 0, pausedUntil = 0;
 const hourBudget = () => Number(process.env.OASIS_RERANK_MAX_USD_HOUR ?? "1");
 const thisHour = () => Math.floor(Date.now() / 3600e3);
+const rollHour = () => { if (thisHour() !== hour) { hour = thisHour(); hourSpent = 0; } };
 
 export function rerankAvailable(task) {
   if (!process.env.AI_GATEWAY_API_KEY || process.env.OASIS_RERANK === "0") return false;
   if (task != null && String(task).length > MAX_TASK_CHARS) return false;
-  if (thisHour() !== hour) { hour = thisHour(); hourSpent = 0; }
+  if (Date.now() < pausedUntil) return false;
+  rollHour();
   return hourSpent < hourBudget();
 }
 export const rerankSpend = () => spent;
@@ -62,11 +69,11 @@ async function ask(task, call, signal) {
   });
   if (!res.ok) throw new Error(`gateway HTTP ${res.status}`);
   const j = await res.json();
+  const cost = Number(j?.providerMetadata?.gateway?.cost);
+  if (Number.isFinite(cost) && cost > 0) { spent += cost; hourSpent += cost - EST_USD; } // settle the estimate
+  else spent += EST_USD;
   const p = j?.answers?.does_task?.probability;
   if (typeof p !== "number") throw new Error("gateway answer has no probability");
-  const cost = Number(j?.providerMetadata?.gateway?.cost ?? 0);
-  spent += cost;
-  hourSpent += cost;
   return p;
 }
 
@@ -81,10 +88,23 @@ export async function judgeCalls(task, calls, { timeoutMs = 3000 } = {}) {
     else todo.push(c);
   }
   if (!todo.length) return out;
+  rollHour();
+  // Reserve before sending: refuse (the caller keeps the vector order) when the batch would pass the cap.
+  if (hourSpent + todo.length * EST_USD > hourBudget() || inFlight + todo.length > MAX_IN_FLIGHT) return out;
+  hourSpent += todo.length * EST_USD;
+  inFlight += todo.length;
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), timeoutMs);
-  const answers = await Promise.allSettled(todo.map((c) => ask(task, c, ctl.signal)));
-  clearTimeout(timer);
+  let answers;
+  try {
+    answers = await Promise.allSettled(todo.map((c) => ask(task, c, ctl.signal)));
+  } finally {
+    clearTimeout(timer);
+    inFlight -= todo.length;
+  }
+  if (answers.every((a) => a.status !== "fulfilled")) {
+    if (++failedBatches >= 3) { pausedUntil = Date.now() + PAUSE_MS; failedBatches = 0; }
+  } else failedBatches = 0;
   answers.forEach((a, i) => {
     if (a.status !== "fulfilled") return;
     const k = cacheKey(task, todo[i].call_id);

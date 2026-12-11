@@ -81,7 +81,8 @@ that does not use Jev is `rerank-check.md`. On the 78 test tasks whose first res
 check found the new first result does the task 55 times against 41 before: about 14 more right answers in
 145 tasks, not the 29 the key credits.
 
-The rerank costs about $0.0006 a query and adds about 0.3 s (25 requests in parallel; the "rerank" rows
+Discover caps rerank spend at $1 an hour per process (`OASIS_RERANK_MAX_USD_HOUR`); raise it for a long sweep,
+or later settings silently fall back to the vector order. The rerank costs about $0.0006 a query and adds about 0.3 s (25 requests in parallel; the "rerank" rows
 above reused cached query embeddings, so add about 0.25 s for a new query). When no call reaches 0.5,
 discover keeps the vector order and returns a `note`; that happened on 22 of the 23 test tasks the key
 has no answer for, and on 3 others (scanned invoices and receipts, a meeting decline), which no listed
