@@ -1,0 +1,3206 @@
+[
+ {
+  "id": "show-01",
+  "query": "enrich a company from its domain",
+  "source": "showcase",
+  "group": "Companies and people",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-02",
+  "query": "find the work email of a person at a company",
+  "source": "showcase",
+  "group": "Companies and people",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-03",
+  "query": "is this company registered in the UK companies house",
+  "source": "showcase",
+  "group": "Companies and people",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-04",
+  "query": "screen a person against sanctions lists",
+  "source": "showcase",
+  "group": "Companies and people",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-05",
+  "query": "get the latest TikTok videos from a creator",
+  "source": "showcase",
+  "group": "Social and marketing",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-06",
+  "query": "ads a competitor is running on meta",
+  "source": "showcase",
+  "group": "Social and marketing",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-07",
+  "query": "keyword search volume and backlinks for a website",
+  "source": "showcase",
+  "group": "Social and marketing",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-08",
+  "query": "find instagram influencers in fitness",
+  "source": "showcase",
+  "group": "Social and marketing",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-09",
+  "query": "scrape a web page to markdown",
+  "source": "showcase",
+  "group": "Web",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-10",
+  "query": "take a screenshot of a website",
+  "source": "showcase",
+  "group": "Web",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-11",
+  "query": "search the web for recent news on a topic",
+  "source": "showcase",
+  "group": "Web",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-12",
+  "query": "current EUR to USD exchange rate",
+  "source": "showcase",
+  "group": "Money and markets",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-13",
+  "query": "latest stock price for AAPL",
+  "source": "showcase",
+  "group": "Money and markets",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-14",
+  "query": "bitcoin price right now",
+  "source": "showcase",
+  "group": "Money and markets",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-15",
+  "query": "odds on polymarket for the next election",
+  "source": "showcase",
+  "group": "Money and markets",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-16",
+  "query": "SEC 10-K filings and financials for a public company",
+  "source": "showcase",
+  "group": "Money and markets",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-17",
+  "query": "find clinical trials for type 2 diabetes",
+  "source": "showcase",
+  "group": "Science and health",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-18",
+  "query": "FDA drug label and side effects for metformin",
+  "source": "showcase",
+  "group": "Science and health",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-19",
+  "query": "search academic papers on CRISPR",
+  "source": "showcase",
+  "group": "Science and health",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-20",
+  "query": "recalls for my car model",
+  "source": "showcase",
+  "group": "Government and legal",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-21",
+  "query": "federal court cases involving a company",
+  "source": "showcase",
+  "group": "Government and legal",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-22",
+  "query": "US government contracts awarded to a vendor",
+  "source": "showcase",
+  "group": "Government and legal",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-23",
+  "query": "restaurants near me with good reviews",
+  "source": "showcase",
+  "group": "Places, travel and real estate",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-24",
+  "query": "hotel prices in Lisbon next weekend",
+  "source": "showcase",
+  "group": "Places, travel and real estate",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-25",
+  "query": "flight status for a flight number",
+  "source": "showcase",
+  "group": "Places, travel and real estate",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-26",
+  "query": "property value and sale history for an address",
+  "source": "showcase",
+  "group": "Places, travel and real estate",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-27",
+  "query": "weather forecast for tomorrow in Chicago",
+  "source": "showcase",
+  "group": "Places, travel and real estate",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-28",
+  "query": "cheapest price for airpods pro across retailers",
+  "source": "showcase",
+  "group": "Shopping",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-29",
+  "query": "product reviews for a amazon product",
+  "source": "showcase",
+  "group": "Shopping",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-30",
+  "query": "used cars for sale near me",
+  "source": "showcase",
+  "group": "Shopping",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-31",
+  "query": "generate an image from a text prompt",
+  "source": "showcase",
+  "group": "AI and media",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-32",
+  "query": "generate a short video from a prompt",
+  "source": "showcase",
+  "group": "AI and media",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-33",
+  "query": "transcribe an audio file to text",
+  "source": "showcase",
+  "group": "AI and media",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-34",
+  "query": "turn text into natural sounding speech",
+  "source": "showcase",
+  "group": "AI and media",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-35",
+  "query": "extract tables from a PDF invoice",
+  "source": "showcase",
+  "group": "AI and media",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-36",
+  "query": "known vulnerabilities for a npm package",
+  "source": "showcase",
+  "group": "Developers",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-37",
+  "query": "whois and dns records for a domain",
+  "source": "showcase",
+  "group": "Developers",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-38",
+  "query": "run a python snippet in a sandbox",
+  "source": "showcase",
+  "group": "Developers",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-39",
+  "query": "send an SMS text message",
+  "source": "showcase",
+  "group": "Messaging",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-40",
+  "query": "validate an email address before sending",
+  "source": "showcase",
+  "group": "Messaging",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-41",
+  "query": "live NBA scores today",
+  "source": "showcase",
+  "group": "Sports and entertainment",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "show-42",
+  "query": "find job postings for data engineers in Berlin",
+  "source": "showcase",
+  "group": "Sports and entertainment",
+  "expect_intents": [],
+  "split": "dev"
+ },
+ {
+  "id": "shop-compare-1",
+  "query": "cheapest airpods pro across retailers",
+  "source": "queries",
+  "expect_intents": [
+   "commerce.compare_price"
+  ],
+  "old_intent": "commerce.compare_price",
+  "split": "test"
+ },
+ {
+  "id": "shop-compare-2",
+  "query": "find the best price for a product",
+  "source": "queries",
+  "expect_intents": [
+   "commerce.compare_price"
+  ],
+  "old_intent": "commerce.compare_price",
+  "split": "test"
+ },
+ {
+  "id": "shop-deals-1",
+  "query": "find discounted electronics deals",
+  "source": "queries",
+  "expect_intents": [
+   "commerce.find_deals"
+  ],
+  "old_intent": "commerce.find_deals",
+  "split": "test"
+ },
+ {
+  "id": "shop-history-1",
+  "query": "price history trend for a product",
+  "source": "queries",
+  "expect_intents": [
+   "commerce.track_price_history"
+  ],
+  "old_intent": "commerce.track_price_history",
+  "split": "dev"
+ },
+ {
+  "id": "marketing-landscape-1",
+  "query": "competitive pricing landscape for a category",
+  "source": "queries",
+  "expect_intents": [
+   "commerce.competitive_landscape"
+  ],
+  "old_intent": "commerce.competitive_landscape",
+  "split": "dev"
+ },
+ {
+  "id": "comms-email-1",
+  "query": "send an outbound email without api keys",
+  "source": "queries",
+  "expect_intents": [
+   "comms.send_email"
+  ],
+  "old_intent": "comms.send_email",
+  "split": "dev"
+ },
+ {
+  "id": "comms-email-2",
+  "query": "email delivery micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "comms.send_email"
+  ],
+  "old_intent": "comms.send_email",
+  "split": "test"
+ },
+ {
+  "id": "comms-voice-1",
+  "query": "place an ai phone call outbound",
+  "source": "queries",
+  "expect_intents": [
+   "comms.voice_call"
+  ],
+  "old_intent": "comms.voice_call",
+  "split": "test"
+ },
+ {
+  "id": "finance-crypto-1",
+  "query": "bitcoin spot price usd",
+  "source": "queries",
+  "expect_intents": [
+   "blockchain.spot_price"
+  ],
+  "old_intent": "blockchain.spot_price",
+  "split": "dev"
+ },
+ {
+  "id": "mpp-agentmail-1",
+  "query": "ai agent email inbox",
+  "source": "queries",
+  "expect_intents": [
+   "comms.agent_inbox"
+  ],
+  "old_intent": "comms.agent_inbox",
+  "split": "dev"
+ },
+ {
+  "id": "shop-compare-3",
+  "query": "lowest price on sony wh-1000xm5 headphones",
+  "source": "queries",
+  "expect_intents": [
+   "commerce.compare_price"
+  ],
+  "old_intent": "commerce.compare_price",
+  "split": "dev"
+ },
+ {
+  "id": "shop-deals-2",
+  "query": "show me on sale kitchen appliances",
+  "source": "queries",
+  "expect_intents": [
+   "commerce.find_deals"
+  ],
+  "old_intent": "commerce.find_deals",
+  "split": "dev"
+ },
+ {
+  "id": "comms-voice-2",
+  "query": "call a customer to confirm their appointment",
+  "source": "queries",
+  "expect_intents": [
+   "comms.voice_call"
+  ],
+  "old_intent": "comms.voice_call",
+  "split": "dev"
+ },
+ {
+  "id": "finance-crypto-2",
+  "query": "what is the current eth price",
+  "source": "queries",
+  "expect_intents": [
+   "blockchain.spot_price"
+  ],
+  "old_intent": "blockchain.spot_price",
+  "split": "dev"
+ },
+ {
+  "id": "data-enrich-1",
+  "query": "enrich a company from its domain name",
+  "source": "queries",
+  "expect_intents": [
+   "identity.company_enrich"
+  ],
+  "old_intent": "identity.company_enrich",
+  "split": "dev"
+ },
+ {
+  "id": "data-scrape-1",
+  "query": "scrape a webpage and extract content",
+  "source": "queries",
+  "expect_intents": [
+   "web.scrape"
+  ],
+  "old_intent": "web.scrape",
+  "split": "test"
+ },
+ {
+  "id": "ai-llm-1",
+  "query": "ask perplexity a research question with citations",
+  "source": "queries",
+  "expect_intents": [
+   "ai.llm_complete"
+  ],
+  "old_intent": "ai.llm_complete",
+  "split": "dev"
+ },
+ {
+  "id": "web-screenshot-1",
+  "query": "take a screenshot of a website url",
+  "source": "queries",
+  "expect_intents": [
+   "web.screenshot"
+  ],
+  "old_intent": "web.screenshot",
+  "split": "test"
+ },
+ {
+  "id": "realestate-1",
+  "query": "find homes for sale in austin texas",
+  "source": "queries",
+  "expect_intents": [
+   "realestate.property_lookup"
+  ],
+  "old_intent": "realestate.property_lookup",
+  "split": "test"
+ },
+ {
+  "id": "social-influencer-1",
+  "query": "find instagram influencers in fitness niche",
+  "source": "queries",
+  "expect_intents": [
+   "social.influencer_search"
+  ],
+  "old_intent": "social.influencer_search",
+  "split": "dev"
+ },
+ {
+  "id": "storage-host-1",
+  "query": "host a static website file upload",
+  "source": "queries",
+  "expect_intents": [
+   "cloud.hosting"
+  ],
+  "old_intent": "cloud.hosting",
+  "split": "test"
+ },
+ {
+  "id": "ai-image-generate-2",
+  "query": "Generate an image from a text prompt via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "ai.image_generate"
+  ],
+  "old_intent": "ai.image_generate",
+  "split": "test"
+ },
+ {
+  "id": "ai-image-generate-3",
+  "query": "I need to Generate an image from a text prompt",
+  "source": "queries",
+  "expect_intents": [
+   "ai.image_generate"
+  ],
+  "old_intent": "ai.image_generate",
+  "split": "test"
+ },
+ {
+  "id": "comms-agent-inbox-1",
+  "query": "Create an AI agent email inbox",
+  "source": "queries",
+  "expect_intents": [
+   "comms.agent_inbox"
+  ],
+  "old_intent": "comms.agent_inbox",
+  "split": "dev"
+ },
+ {
+  "id": "comms-agent-inbox-2",
+  "query": "Create an AI agent email inbox via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "comms.agent_inbox"
+  ],
+  "old_intent": "comms.agent_inbox",
+  "split": "dev"
+ },
+ {
+  "id": "comms-send-email-1",
+  "query": "Send an outbound email",
+  "source": "queries",
+  "expect_intents": [
+   "comms.send_email"
+  ],
+  "old_intent": "comms.send_email",
+  "split": "test"
+ },
+ {
+  "id": "comms-voice-call-1",
+  "query": "Place an AI-powered phone call",
+  "source": "queries",
+  "expect_intents": [
+   "comms.voice_call"
+  ],
+  "old_intent": "comms.voice_call",
+  "split": "test"
+ },
+ {
+  "id": "data-company-enrich-1",
+  "query": "Enrich company data from a domain",
+  "source": "queries",
+  "expect_intents": [
+   "identity.company_enrich"
+  ],
+  "old_intent": "identity.company_enrich",
+  "split": "test"
+ },
+ {
+  "id": "data-company-enrich-2",
+  "query": "Enrich company data from a domain via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "identity.company_enrich"
+  ],
+  "old_intent": "identity.company_enrich",
+  "split": "dev"
+ },
+ {
+  "id": "finance-crypto-spot-price-1",
+  "query": "Get cryptocurrency spot price",
+  "source": "queries",
+  "expect_intents": [
+   "blockchain.spot_price"
+  ],
+  "old_intent": "blockchain.spot_price",
+  "split": "test"
+ },
+ {
+  "id": "marketing-competitive-landscape-2",
+  "query": "Competitive pricing landscape for a category via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "commerce.competitive_landscape"
+  ],
+  "old_intent": "commerce.competitive_landscape",
+  "split": "dev"
+ },
+ {
+  "id": "marketing-competitive-landscape-3",
+  "query": "I need to Competitive pricing landscape for a category",
+  "source": "queries",
+  "expect_intents": [
+   "commerce.competitive_landscape"
+  ],
+  "old_intent": "commerce.competitive_landscape",
+  "split": "dev"
+ },
+ {
+  "id": "realestate-property-lookup-1",
+  "query": "Search homes and rentals for sale",
+  "source": "queries",
+  "expect_intents": [
+   "realestate.property_lookup"
+  ],
+  "old_intent": "realestate.property_lookup",
+  "split": "dev"
+ },
+ {
+  "id": "realestate-property-lookup-2",
+  "query": "Search homes and rentals for sale via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "realestate.property_lookup"
+  ],
+  "old_intent": "realestate.property_lookup",
+  "split": "dev"
+ },
+ {
+  "id": "social-influencer-search-1",
+  "query": "Find Instagram influencers by niche",
+  "source": "queries",
+  "expect_intents": [
+   "social.influencer_search"
+  ],
+  "old_intent": "social.influencer_search",
+  "split": "test"
+ },
+ {
+  "id": "social-influencer-search-2",
+  "query": "Find Instagram influencers by niche via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "social.influencer_search"
+  ],
+  "old_intent": "social.influencer_search",
+  "split": "dev"
+ },
+ {
+  "id": "storage-hosting-1",
+  "query": "Host files and static websites",
+  "source": "queries",
+  "expect_intents": [
+   "cloud.hosting"
+  ],
+  "old_intent": "cloud.hosting",
+  "split": "test"
+ },
+ {
+  "id": "storage-hosting-2",
+  "query": "Host files and static websites via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "cloud.hosting"
+  ],
+  "old_intent": "cloud.hosting",
+  "split": "test"
+ },
+ {
+  "id": "web-screenshot-1",
+  "query": "Capture a website screenshot",
+  "source": "queries",
+  "expect_intents": [
+   "web.screenshot"
+  ],
+  "old_intent": "web.screenshot",
+  "split": "test"
+ },
+ {
+  "id": "web-screenshot-2",
+  "query": "Capture a website screenshot via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "web.screenshot"
+  ],
+  "old_intent": "web.screenshot",
+  "split": "test"
+ },
+ {
+  "id": "data-enrichment-1",
+  "query": "use for contact enrichment",
+  "source": "queries",
+  "expect_intents": [
+   "identity.person_search"
+  ],
+  "old_intent": "identity.person_search",
+  "split": "test"
+ },
+ {
+  "id": "data-enrichment-2",
+  "query": "use for contact enrichment via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "identity.person_search"
+  ],
+  "old_intent": "identity.person_search",
+  "split": "dev"
+ },
+ {
+  "id": "data-enrichment-3",
+  "query": "I need to use for contact enrichment",
+  "source": "queries",
+  "expect_intents": [
+   "identity.person_search"
+  ],
+  "old_intent": "identity.person_search",
+  "split": "test"
+ },
+ {
+  "id": "shopping-merchandise-1",
+  "query": "use for creating and shipping custom shirts or mugs",
+  "source": "queries",
+  "expect_intents": [],
+  "old_intent": "shopping.merchandise",
+  "split": "test"
+ },
+ {
+  "id": "media-social-data-1",
+  "query": "use for social profile lookup",
+  "source": "queries",
+  "expect_intents": [
+   "social.social_data"
+  ],
+  "old_intent": "social.social_data",
+  "split": "dev"
+ },
+ {
+  "id": "media-social-data-2",
+  "query": "use for social profile lookup via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "social.social_data"
+  ],
+  "old_intent": "social.social_data",
+  "split": "dev"
+ },
+ {
+  "id": "media-social-data-3",
+  "query": "I need to use for social profile lookup",
+  "source": "queries",
+  "expect_intents": [
+   "social.social_data"
+  ],
+  "old_intent": "social.social_data",
+  "split": "test"
+ },
+ {
+  "id": "finance-nansen-api-1",
+  "query": "use for smart money tracking",
+  "source": "queries",
+  "expect_intents": [
+   "blockchain.onchain_analytics"
+  ],
+  "old_intent": "blockchain.onchain_analytics",
+  "split": "dev"
+ },
+ {
+  "id": "finance-nansen-api-2",
+  "query": "use for smart money tracking via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "blockchain.onchain_analytics"
+  ],
+  "old_intent": "blockchain.onchain_analytics",
+  "split": "test"
+ },
+ {
+  "id": "finance-nansen-api-3",
+  "query": "I need to use for smart money tracking",
+  "source": "queries",
+  "expect_intents": [
+   "blockchain.onchain_analytics"
+  ],
+  "old_intent": "blockchain.onchain_analytics",
+  "split": "dev"
+ },
+ {
+  "id": "ai-ml-perplexity-1",
+  "query": "use for cited web answers",
+  "source": "queries",
+  "expect_intents": [
+   "ai.web_research"
+  ],
+  "old_intent": "ai.web_research",
+  "split": "test"
+ },
+ {
+  "id": "ai-ml-perplexity-2",
+  "query": "use for cited web answers via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "ai.web_research"
+  ],
+  "old_intent": "ai.web_research",
+  "split": "test"
+ },
+ {
+  "id": "ai-ml-perplexity-3",
+  "query": "I need to use for cited web answers",
+  "source": "queries",
+  "expect_intents": [
+   "ai.web_research"
+  ],
+  "old_intent": "ai.web_research",
+  "split": "dev"
+ },
+ {
+  "id": "ai-ml-reducto-1",
+  "query": "use for document ocr",
+  "source": "queries",
+  "expect_intents": [
+   "ai.document_extract"
+  ],
+  "old_intent": "ai.document_extract",
+  "split": "dev"
+ },
+ {
+  "id": "ai-ml-reducto-2",
+  "query": "use for document ocr via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "ai.document_extract"
+  ],
+  "old_intent": "ai.document_extract",
+  "split": "dev"
+ },
+ {
+  "id": "ai-ml-reducto-3",
+  "query": "I need to use for document ocr",
+  "source": "queries",
+  "expect_intents": [
+   "ai.document_extract"
+  ],
+  "old_intent": "ai.document_extract",
+  "split": "dev"
+ },
+ {
+  "id": "messaging-textbelt-1",
+  "query": "use for transactional sms",
+  "source": "queries",
+  "expect_intents": [
+   "comms.send_sms"
+  ],
+  "old_intent": "comms.send_sms",
+  "split": "test"
+ },
+ {
+  "id": "messaging-textbelt-2",
+  "query": "use for transactional sms via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "comms.send_sms"
+  ],
+  "old_intent": "comms.send_sms",
+  "split": "test"
+ },
+ {
+  "id": "messaging-textbelt-3",
+  "query": "I need to use for transactional sms",
+  "source": "queries",
+  "expect_intents": [
+   "comms.send_sms"
+  ],
+  "old_intent": "comms.send_sms",
+  "split": "test"
+ },
+ {
+  "id": "maps-tripadvisor-1",
+  "query": "use for hotel and restaurant discovery",
+  "source": "queries",
+  "expect_intents": [
+   "travel.place_reviews"
+  ],
+  "old_intent": "travel.place_reviews",
+  "split": "test"
+ },
+ {
+  "id": "maps-tripadvisor-2",
+  "query": "use for hotel and restaurant discovery via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "travel.place_reviews"
+  ],
+  "old_intent": "travel.place_reviews",
+  "split": "test"
+ },
+ {
+  "id": "maps-tripadvisor-3",
+  "query": "I need to use for hotel and restaurant discovery",
+  "source": "queries",
+  "expect_intents": [
+   "travel.place_reviews"
+  ],
+  "old_intent": "travel.place_reviews",
+  "split": "test"
+ },
+ {
+  "id": "translation-anytrans-1",
+  "query": "use for text translation",
+  "source": "queries",
+  "expect_intents": [
+   "ai.translate_text"
+  ],
+  "old_intent": "ai.translate_text",
+  "split": "test"
+ },
+ {
+  "id": "translation-anytrans-2",
+  "query": "use for text translation via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "ai.translate_text"
+  ],
+  "old_intent": "ai.translate_text",
+  "split": "dev"
+ },
+ {
+  "id": "translation-anytrans-3",
+  "query": "I need to use for text translation",
+  "source": "queries",
+  "expect_intents": [
+   "ai.translate_text"
+  ],
+  "old_intent": "ai.translate_text",
+  "split": "dev"
+ },
+ {
+  "id": "ai-ml-embeddings-1",
+  "query": "Alibaba Cloud Model Studio Embeddings",
+  "source": "queries",
+  "expect_intents": [
+   "ai.embeddings"
+  ],
+  "old_intent": "ai.embeddings",
+  "split": "dev"
+ },
+ {
+  "id": "ai-ml-embeddings-2",
+  "query": "Alibaba Cloud Model Studio Embeddings via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "ai.embeddings"
+  ],
+  "old_intent": "ai.embeddings",
+  "split": "dev"
+ },
+ {
+  "id": "ai-ml-embeddings-3",
+  "query": "I need to Alibaba Cloud Model Studio Embeddings",
+  "source": "queries",
+  "expect_intents": [
+   "ai.embeddings"
+  ],
+  "old_intent": "ai.embeddings",
+  "split": "test"
+ },
+ {
+  "id": "ai-ml-intelligentspeechinteraction-1",
+  "query": "Alibaba Cloud Intelligent Speech Interaction",
+  "source": "queries",
+  "expect_intents": [
+   "ai.speech_to_text"
+  ],
+  "old_intent": "ai.speech_to_text",
+  "split": "test"
+ },
+ {
+  "id": "ai-ml-intelligentspeechinteraction-2",
+  "query": "Alibaba Cloud Intelligent Speech Interaction via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "ai.speech_to_text"
+  ],
+  "old_intent": "ai.speech_to_text",
+  "split": "dev"
+ },
+ {
+  "id": "ai-ml-intelligentspeechinteraction-3",
+  "query": "I need to Alibaba Cloud Intelligent Speech Interaction",
+  "source": "queries",
+  "expect_intents": [
+   "ai.speech_to_text"
+  ],
+  "old_intent": "ai.speech_to_text",
+  "split": "test"
+ },
+ {
+  "id": "search-iqs-1",
+  "query": "Alibaba Cloud Information Query Service",
+  "source": "queries",
+  "expect_intents": [
+   "web.search"
+  ],
+  "old_intent": "web.search",
+  "split": "dev"
+ },
+ {
+  "id": "search-iqs-2",
+  "query": "Alibaba Cloud Information Query Service via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "web.search"
+  ],
+  "old_intent": "web.search",
+  "split": "test"
+ },
+ {
+  "id": "search-iqs-3",
+  "query": "I need to Alibaba Cloud Information Query Service",
+  "source": "queries",
+  "expect_intents": [
+   "web.search"
+  ],
+  "old_intent": "web.search",
+  "split": "test"
+ },
+ {
+  "id": "ai-ml-ivpd-1",
+  "query": "use for resize image",
+  "source": "queries",
+  "expect_intents": [],
+  "old_intent": "ai_ml.ivpd",
+  "split": "test"
+ },
+ {
+  "id": "ai-ml-paimodelgallery-1",
+  "query": "Alibaba Cloud PAI Model Gallery",
+  "source": "queries",
+  "expect_intents": [
+   "ai.llm_complete"
+  ],
+  "old_intent": "ai.llm_complete",
+  "split": "test"
+ },
+ {
+  "id": "ai-ml-paimodelgallery-2",
+  "query": "Alibaba Cloud PAI Model Gallery via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "ai.llm_complete"
+  ],
+  "old_intent": "ai.llm_complete",
+  "split": "test"
+ },
+ {
+  "id": "ai-ml-texttospeech-1",
+  "query": "Alibaba Cloud Model Studio Text-to-Speech",
+  "source": "queries",
+  "expect_intents": [
+   "ai.text_to_speech"
+  ],
+  "old_intent": "ai.text_to_speech",
+  "split": "dev"
+ },
+ {
+  "id": "ai-ml-texttospeech-2",
+  "query": "Alibaba Cloud Model Studio Text-to-Speech via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "ai.text_to_speech"
+  ],
+  "old_intent": "ai.text_to_speech",
+  "split": "dev"
+ },
+ {
+  "id": "ai-ml-texttospeech-3",
+  "query": "I need to Alibaba Cloud Model Studio Text-to-Speech",
+  "source": "queries",
+  "expect_intents": [
+   "ai.text_to_speech"
+  ],
+  "old_intent": "ai.text_to_speech",
+  "split": "test"
+ },
+ {
+  "id": "search-civicinfo-1",
+  "query": "Google Civic Information API",
+  "source": "queries",
+  "expect_intents": [
+   "gov.civic"
+  ],
+  "old_intent": "gov.civic",
+  "split": "dev"
+ },
+ {
+  "id": "search-civicinfo-2",
+  "query": "Google Civic Information API via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "gov.civic"
+  ],
+  "old_intent": "gov.civic",
+  "split": "dev"
+ },
+ {
+  "id": "search-civicinfo-3",
+  "query": "I need to Google Civic Information API",
+  "source": "queries",
+  "expect_intents": [
+   "gov.civic"
+  ],
+  "old_intent": "gov.civic",
+  "split": "test"
+ },
+ {
+  "id": "maps-places-1",
+  "query": "use for restaurant and business search",
+  "source": "queries",
+  "expect_intents": [
+   "maps.places"
+  ],
+  "old_intent": "maps.places",
+  "split": "dev"
+ },
+ {
+  "id": "maps-places-2",
+  "query": "use for restaurant and business search via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "maps.places"
+  ],
+  "old_intent": "maps.places",
+  "split": "test"
+ },
+ {
+  "id": "maps-places-3",
+  "query": "I need to use for restaurant and business search",
+  "source": "queries",
+  "expect_intents": [
+   "maps.places"
+  ],
+  "old_intent": "maps.places",
+  "split": "dev"
+ },
+ {
+  "id": "ai-ml-vision-1",
+  "query": "object and face detection",
+  "source": "queries",
+  "expect_intents": [],
+  "old_intent": "ai_ml.vision",
+  "split": "test"
+ },
+ {
+  "id": "data-abstract-email-reputation-1",
+  "query": "Email Reputation",
+  "source": "queries",
+  "expect_intents": [
+   "utility.email_validate"
+  ],
+  "old_intent": "utility.email_validate",
+  "split": "dev"
+ },
+ {
+  "id": "data-abstract-email-reputation-2",
+  "query": "Email Reputation via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "utility.email_validate"
+  ],
+  "old_intent": "utility.email_validate",
+  "split": "test"
+ },
+ {
+  "id": "data-abstract-email-reputation-3",
+  "query": "I need to Email Reputation",
+  "source": "queries",
+  "expect_intents": [
+   "utility.email_validate"
+  ],
+  "old_intent": "utility.email_validate",
+  "split": "dev"
+ },
+ {
+  "id": "data-abstract-exchange-rates-1",
+  "query": "convert exchange rates abstract exchange rates data",
+  "source": "queries",
+  "expect_intents": [
+   "finance.exchange_rates"
+  ],
+  "old_intent": "finance.exchange_rates",
+  "split": "dev"
+ },
+ {
+  "id": "data-abstract-exchange-rates-2",
+  "query": "convert exchange rates abstract exchange rates data via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "finance.exchange_rates"
+  ],
+  "old_intent": "finance.exchange_rates",
+  "split": "dev"
+ },
+ {
+  "id": "data-abstract-exchange-rates-3",
+  "query": "I need to convert exchange rates abstract exchange rates data",
+  "source": "queries",
+  "expect_intents": [
+   "finance.exchange_rates"
+  ],
+  "old_intent": "finance.exchange_rates",
+  "split": "dev"
+ },
+ {
+  "id": "data-abstract-holidays-1",
+  "query": "lookup holidays abstract holidays data",
+  "source": "queries",
+  "expect_intents": [
+   "data.holidays_lookup"
+  ],
+  "old_intent": "data.holidays_lookup",
+  "split": "test"
+ },
+ {
+  "id": "data-abstract-holidays-2",
+  "query": "lookup holidays abstract holidays data via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "data.holidays_lookup"
+  ],
+  "old_intent": "data.holidays_lookup",
+  "split": "dev"
+ },
+ {
+  "id": "data-abstract-holidays-3",
+  "query": "I need to lookup holidays abstract holidays data",
+  "source": "queries",
+  "expect_intents": [
+   "data.holidays_lookup"
+  ],
+  "old_intent": "data.holidays_lookup",
+  "split": "test"
+ },
+ {
+  "id": "data-abstract-iban-validation-1",
+  "query": "validate iban validation abstract iban validation data",
+  "source": "queries",
+  "expect_intents": [
+   "utility.iban_validate"
+  ],
+  "old_intent": "utility.iban_validate",
+  "split": "dev"
+ },
+ {
+  "id": "data-abstract-iban-validation-2",
+  "query": "validate iban validation abstract iban validation data via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "utility.iban_validate"
+  ],
+  "old_intent": "utility.iban_validate",
+  "split": "dev"
+ },
+ {
+  "id": "data-abstract-iban-validation-3",
+  "query": "I need to validate iban validation abstract iban validation data",
+  "source": "queries",
+  "expect_intents": [
+   "utility.iban_validate"
+  ],
+  "old_intent": "utility.iban_validate",
+  "split": "dev"
+ },
+ {
+  "id": "data-abstract-ip-intelligence-1",
+  "query": "lookup ip intelligence abstract ip intelligence data",
+  "source": "queries",
+  "expect_intents": [
+   "devtools.ip_lookup"
+  ],
+  "old_intent": "devtools.ip_lookup",
+  "split": "dev"
+ },
+ {
+  "id": "data-abstract-ip-intelligence-2",
+  "query": "lookup ip intelligence abstract ip intelligence data via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "devtools.ip_lookup"
+  ],
+  "old_intent": "devtools.ip_lookup",
+  "split": "test"
+ },
+ {
+  "id": "data-abstract-ip-intelligence-3",
+  "query": "I need to lookup ip intelligence abstract ip intelligence data",
+  "source": "queries",
+  "expect_intents": [
+   "devtools.ip_lookup"
+  ],
+  "old_intent": "devtools.ip_lookup",
+  "split": "dev"
+ },
+ {
+  "id": "data-abstract-phone-intelligence-1",
+  "query": "lookup phone intelligence abstract phone intelligence data",
+  "source": "queries",
+  "expect_intents": [
+   "utility.phone_validate"
+  ],
+  "old_intent": "utility.phone_validate",
+  "split": "dev"
+ },
+ {
+  "id": "data-abstract-phone-intelligence-2",
+  "query": "lookup phone intelligence abstract phone intelligence data via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "utility.phone_validate"
+  ],
+  "old_intent": "utility.phone_validate",
+  "split": "dev"
+ },
+ {
+  "id": "data-abstract-phone-intelligence-3",
+  "query": "I need to lookup phone intelligence abstract phone intelligence data",
+  "source": "queries",
+  "expect_intents": [
+   "utility.phone_validate"
+  ],
+  "old_intent": "utility.phone_validate",
+  "split": "dev"
+ },
+ {
+  "id": "data-abstract-timezone-1",
+  "query": "Convert Time",
+  "source": "queries",
+  "expect_intents": [
+   "compute.convert_units"
+  ],
+  "old_intent": "compute.convert_units",
+  "split": "test"
+ },
+ {
+  "id": "data-abstract-timezone-2",
+  "query": "Convert Time via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "compute.convert_units"
+  ],
+  "old_intent": "compute.convert_units",
+  "split": "dev"
+ },
+ {
+  "id": "data-abstract-timezone-3",
+  "query": "I need to Convert Time",
+  "source": "queries",
+  "expect_intents": [
+   "compute.convert_units"
+  ],
+  "old_intent": "compute.convert_units",
+  "split": "test"
+ },
+ {
+  "id": "data-abstract-vat-1",
+  "query": "calculate vat abstract vat data",
+  "source": "queries",
+  "expect_intents": [
+   "utility.vat_validate"
+  ],
+  "old_intent": "utility.vat_validate",
+  "split": "dev"
+ },
+ {
+  "id": "data-abstract-vat-2",
+  "query": "calculate vat abstract vat data via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "utility.vat_validate"
+  ],
+  "old_intent": "utility.vat_validate",
+  "split": "test"
+ },
+ {
+  "id": "data-abstract-vat-3",
+  "query": "I need to calculate vat abstract vat data",
+  "source": "queries",
+  "expect_intents": [
+   "utility.vat_validate"
+  ],
+  "old_intent": "utility.vat_validate",
+  "split": "test"
+ },
+ {
+  "id": "web-abstract-web-scraping-1",
+  "query": "scrape web scraping abstract web scraping web",
+  "source": "queries",
+  "expect_intents": [
+   "web.scrape"
+  ],
+  "old_intent": "web.scrape",
+  "split": "dev"
+ },
+ {
+  "id": "web-abstract-web-scraping-2",
+  "query": "scrape web scraping abstract web scraping web via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "web.scrape"
+  ],
+  "old_intent": "web.scrape",
+  "split": "dev"
+ },
+ {
+  "id": "data-alphavantage-1",
+  "query": "balance sheet alpha vantage alphavantage data",
+  "source": "queries",
+  "expect_intents": [
+   "finance.stock_quote"
+  ],
+  "old_intent": "finance.stock_quote",
+  "split": "dev"
+ },
+ {
+  "id": "data-alphavantage-2",
+  "query": "balance sheet alpha vantage alphavantage data via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "finance.stock_quote"
+  ],
+  "old_intent": "finance.stock_quote",
+  "split": "dev"
+ },
+ {
+  "id": "data-alphavantage-3",
+  "query": "I need to balance sheet alpha vantage alphavantage data",
+  "source": "queries",
+  "expect_intents": [
+   "finance.stock_quote"
+  ],
+  "old_intent": "finance.stock_quote",
+  "split": "dev"
+ },
+ {
+  "id": "ai-moltycash-1",
+  "query": "Tip or hire an X user with USDC",
+  "source": "queries",
+  "expect_intents": [],
+  "old_intent": "ai.moltycash",
+  "split": "test"
+ },
+ {
+  "id": "data-aviationstack-1",
+  "query": "Aircraft types lookup",
+  "source": "queries",
+  "expect_intents": [
+   "travel.aviation"
+  ],
+  "old_intent": "travel.aviation",
+  "split": "dev"
+ },
+ {
+  "id": "data-aviationstack-2",
+  "query": "Aircraft types lookup via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "travel.aviation"
+  ],
+  "old_intent": "travel.aviation",
+  "split": "test"
+ },
+ {
+  "id": "data-aviationstack-3",
+  "query": "I need to Aircraft types lookup",
+  "source": "queries",
+  "expect_intents": [
+   "travel.aviation"
+  ],
+  "old_intent": "travel.aviation",
+  "split": "dev"
+ },
+ {
+  "id": "storage-codestorage-1",
+  "query": "Create a Git repository",
+  "source": "queries",
+  "expect_intents": [
+   "devtools.code_repository"
+  ],
+  "old_intent": "devtools.code_repository",
+  "split": "test"
+ },
+ {
+  "id": "storage-codestorage-2",
+  "query": "Create a Git repository via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "devtools.code_repository"
+  ],
+  "old_intent": "devtools.code_repository",
+  "split": "test"
+ },
+ {
+  "id": "storage-codestorage-3",
+  "query": "I need to Create a Git repository",
+  "source": "queries",
+  "expect_intents": [
+   "devtools.code_repository"
+  ],
+  "old_intent": "devtools.code_repository",
+  "split": "dev"
+ },
+ {
+  "id": "data-edgar-search-1",
+  "query": "EDGAR Full-Text Search",
+  "source": "queries",
+  "expect_intents": [
+   "finance.economic_data"
+  ],
+  "old_intent": "finance.economic_data",
+  "split": "dev"
+ },
+ {
+  "id": "data-edgar-search-2",
+  "query": "EDGAR Full-Text Search via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "finance.economic_data"
+  ],
+  "old_intent": "finance.economic_data",
+  "split": "dev"
+ },
+ {
+  "id": "data-edgar-search-3",
+  "query": "I need to EDGAR Full-Text Search",
+  "source": "queries",
+  "expect_intents": [
+   "finance.economic_data"
+  ],
+  "old_intent": "finance.economic_data",
+  "split": "dev"
+ },
+ {
+  "id": "data-kicksdb-1",
+  "query": "daily csv snapshot kicksdb kicksdb data",
+  "source": "queries",
+  "expect_intents": [
+   "commerce.track_price_history"
+  ],
+  "old_intent": "commerce.track_price_history",
+  "split": "dev"
+ },
+ {
+  "id": "data-kicksdb-2",
+  "query": "daily csv snapshot kicksdb kicksdb data via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "commerce.track_price_history"
+  ],
+  "old_intent": "commerce.track_price_history",
+  "split": "test"
+ },
+ {
+  "id": "data-mapbox-1",
+  "query": "directions mapbox mapbox data",
+  "source": "queries",
+  "expect_intents": [
+   "maps.geocode"
+  ],
+  "old_intent": "maps.geocode",
+  "split": "dev"
+ },
+ {
+  "id": "data-mapbox-2",
+  "query": "directions mapbox mapbox data via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "maps.geocode"
+  ],
+  "old_intent": "maps.geocode",
+  "split": "test"
+ },
+ {
+  "id": "data-mapbox-3",
+  "query": "I need to directions mapbox mapbox data",
+  "source": "queries",
+  "expect_intents": [
+   "maps.geocode"
+  ],
+  "old_intent": "maps.geocode",
+  "split": "test"
+ },
+ {
+  "id": "compute-modal-1",
+  "query": "Create a sandbox for code execution",
+  "source": "queries",
+  "expect_intents": [],
+  "old_intent": "compute.modal",
+  "split": "dev"
+ },
+ {
+  "id": "compute-buildwithlocus-1",
+  "query": "Create Postgres or Redis addon",
+  "source": "queries",
+  "expect_intents": [],
+  "old_intent": "compute.buildwithlocus",
+  "split": "test"
+ },
+ {
+  "id": "data-orth-didit-1",
+  "query": "The AML Screening API allows you to screen individuals or companies against global watchlists and high-risk databases",
+  "source": "queries",
+  "expect_intents": [
+   "gov.records"
+  ],
+  "old_intent": "gov.records",
+  "split": "dev"
+ },
+ {
+  "id": "data-orth-fantastic-jobs-1",
+  "query": "Returns new jobs from 54 ATS platforms (company career pages). Refreshed hourly. Supports 30+ filters including title",
+  "source": "queries",
+  "expect_intents": [
+   "data.job_search"
+  ],
+  "old_intent": "data.job_search",
+  "split": "dev"
+ },
+ {
+  "id": "data-orth-fantastic-jobs-2",
+  "query": "returns new jobs from 54 ats platforms (company career pages)",
+  "source": "queries",
+  "expect_intents": [
+   "data.job_search"
+  ],
+  "old_intent": "data.job_search",
+  "split": "test"
+ },
+ {
+  "id": "data-orth-fantastic-jobs-3",
+  "query": "returns new jobs from 54 ats platforms (company career pages) via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "data.job_search"
+  ],
+  "old_intent": "data.job_search",
+  "split": "dev"
+ },
+ {
+  "id": "data-orth-precip-1",
+  "query": "Precip AI - Hyperlocal Weather Data API",
+  "source": "queries",
+  "expect_intents": [
+   "data.weather_forecast"
+  ],
+  "old_intent": "data.weather_forecast",
+  "split": "test"
+ },
+ {
+  "id": "data-orth-precip-2",
+  "query": "Precip AI - Hyperlocal Weather Data API via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "data.weather_forecast"
+  ],
+  "old_intent": "data.weather_forecast",
+  "split": "dev"
+ },
+ {
+  "id": "data-orth-precip-3",
+  "query": "I need to Precip AI - Hyperlocal Weather Data API",
+  "source": "queries",
+  "expect_intents": [
+   "data.weather_forecast"
+  ],
+  "old_intent": "data.weather_forecast",
+  "split": "dev"
+ },
+ {
+  "id": "ai-papercut-1",
+  "query": "Write and send an agent-penned postcard",
+  "source": "queries",
+  "expect_intents": [],
+  "old_intent": "ai.papercut",
+  "split": "test"
+ },
+ {
+  "id": "ai-suno-1",
+  "query": "Generate Lyrics",
+  "source": "queries",
+  "expect_intents": [],
+  "old_intent": "ai.suno",
+  "split": "test"
+ },
+ {
+  "id": "finance-token-balance-1",
+  "query": "Look up wallet token balances",
+  "source": "queries",
+  "expect_intents": [
+   "blockchain.token_balance"
+  ],
+  "old_intent": "blockchain.token_balance",
+  "split": "dev"
+ },
+ {
+  "id": "finance-token-balance-2",
+  "query": "Look up wallet token balances via micropayment",
+  "source": "queries",
+  "expect_intents": [
+   "blockchain.token_balance"
+  ],
+  "old_intent": "blockchain.token_balance",
+  "split": "dev"
+ },
+ {
+  "id": "finance-token-balance-3",
+  "query": "I need to Look up wallet token balances",
+  "source": "queries",
+  "expect_intents": [
+   "blockchain.token_balance"
+  ],
+  "old_intent": "blockchain.token_balance",
+  "split": "dev"
+ },
+ {
+  "id": "messy-screenshot-1",
+  "query": "grab a PNG of the nike.com homepage for my report",
+  "source": "messy-queries",
+  "expect_intents": [
+   "web.screenshot"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-screenshot-2",
+  "query": "I need a visual snapshot of a live webpage URL",
+  "source": "messy-queries",
+  "expect_intents": [
+   "web.screenshot"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-company-1",
+  "query": "who runs stripe.com — industry, size, firmographics",
+  "source": "messy-queries",
+  "expect_intents": [
+   "identity.company_enrich"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-company-2",
+  "query": "turn a corporate domain into structured company metadata",
+  "source": "messy-queries",
+  "expect_intents": [
+   "identity.company_enrich"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-crypto-price-1",
+  "query": "what is ETH trading at right now in USD",
+  "source": "messy-queries",
+  "expect_intents": [
+   "blockchain.spot_price"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-crypto-price-2",
+  "query": "spot quote for bitcoin without an exchange API key",
+  "source": "messy-queries",
+  "expect_intents": [
+   "blockchain.spot_price"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-influencer-1",
+  "query": "find fitness creators on instagram with around 50k followers",
+  "source": "messy-queries",
+  "expect_intents": [
+   "social.influencer_search"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-influencer-2",
+  "query": "discover micro-influencers in the skincare niche",
+  "source": "messy-queries",
+  "expect_intents": [
+   "social.influencer_search"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-realestate-1",
+  "query": "show me houses currently listed for sale in Austin TX",
+  "source": "messy-queries",
+  "expect_intents": [
+   "realestate.property_lookup"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-realestate-2",
+  "query": "MLS-style residential listings near a zip code",
+  "source": "messy-queries",
+  "expect_intents": [
+   "realestate.property_lookup"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-image-1",
+  "query": "render a quick SDXL picture of a mountain sunset",
+  "source": "messy-queries",
+  "expect_intents": [
+   "ai.image_generate"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-image-2",
+  "query": "text-to-image generation paid per request",
+  "source": "messy-queries",
+  "expect_intents": [
+   "ai.image_generate"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-email-1",
+  "query": "fire off a transactional email without wiring up SendGrid",
+  "source": "messy-queries",
+  "expect_intents": [
+   "comms.send_email"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-email-2",
+  "query": "send a one-off outbound message to a user inbox",
+  "source": "messy-queries",
+  "expect_intents": [
+   "comms.send_email"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-voice-1",
+  "query": "have an AI dial my customer and confirm their appointment",
+  "source": "messy-queries",
+  "expect_intents": [
+   "comms.voice_call"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-voice-2",
+  "query": "outbound robocall style conversation via API",
+  "source": "messy-queries",
+  "expect_intents": [
+   "comms.voice_call"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-inbox-1",
+  "query": "provision a dedicated email inbox for my autonomous agent",
+  "source": "messy-queries",
+  "expect_intents": [
+   "comms.agent_inbox"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-inbox-2",
+  "query": "create a mailbox my bot can poll for inbound mail",
+  "source": "messy-queries",
+  "expect_intents": [
+   "comms.agent_inbox"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-compare-price-1",
+  "query": "is this SKU cheaper at Amazon or Walmart right now",
+  "source": "messy-queries",
+  "expect_intents": [
+   "commerce.compare_price"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-compare-price-2",
+  "query": "cross-store retail price comparison for a product link",
+  "source": "messy-queries",
+  "expect_intents": [
+   "commerce.compare_price"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-hosting-1",
+  "query": "upload static assets and host a tiny landing page",
+  "source": "messy-queries",
+  "expect_intents": [
+   "cloud.hosting"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-hosting-2",
+  "query": "cheap file hosting for a side-project README site",
+  "source": "messy-queries",
+  "expect_intents": [
+   "cloud.hosting"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-reducto-1",
+  "query": "pull structured fields out of a scanned PDF invoice",
+  "source": "messy-queries",
+  "expect_intents": [
+   "ai.document_extract"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-reducto-2",
+  "query": "document OCR and table extraction from uploaded files",
+  "source": "messy-queries",
+  "expect_intents": [
+   "ai.document_extract"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-nansen-1",
+  "query": "track what smart-money wallets are accumulating on chain",
+  "source": "messy-queries",
+  "expect_intents": [
+   "blockchain.onchain_analytics"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-nansen-2",
+  "query": "on-chain fund flow analytics for labeled wallets",
+  "source": "messy-queries",
+  "expect_intents": [
+   "blockchain.onchain_analytics"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-competitive-1",
+  "query": "map competitor pricing across brands in running shoes",
+  "source": "messy-queries",
+  "expect_intents": [
+   "commerce.competitive_landscape"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-deals-1",
+  "query": "surface discounted electronics under a budget cap",
+  "source": "messy-queries",
+  "expect_intents": [
+   "commerce.find_deals"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-price-history-1",
+  "query": "chart how this item's price moved over the last 90 days",
+  "source": "messy-queries",
+  "expect_intents": [
+   "commerce.track_price_history"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-perplexity-1",
+  "query": "web-grounded research answer with citations",
+  "source": "messy-queries",
+  "expect_intents": [
+   "ai.web_research"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-embeddings-1",
+  "query": "turn a batch of sentences into dense vectors for retrieval",
+  "source": "messy-queries",
+  "expect_intents": [
+   "ai.embeddings"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-sms-1",
+  "query": "send a one-time SMS verification code to a phone number",
+  "source": "messy-queries",
+  "expect_intents": [
+   "comms.send_sms"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-person-search-1",
+  "query": "lookup public profiles for a person by name and city",
+  "source": "messy-queries",
+  "expect_intents": [
+   "identity.person_search"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-social-comments-1",
+  "query": "fetch comments on a Facebook post for sentiment review",
+  "source": "messy-queries",
+  "expect_intents": [
+   "social.social_data"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-token-balance-1",
+  "query": "how many ERC-1155 tokens does this wallet hold",
+  "source": "messy-queries",
+  "expect_intents": [
+   "blockchain.token_balance"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-scrape-1",
+  "query": "pull the HTML from a competitor's pricing page",
+  "source": "messy-queries",
+  "expect_intents": [
+   "web.scrape"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-markdown-1",
+  "query": "turn this blog post URL into clean markdown for my RAG index",
+  "source": "messy-queries",
+  "expect_intents": [
+   "web.markdown_extract"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-llm-1",
+  "query": "run a paid Claude chat completion without my own Anthropic key",
+  "source": "messy-queries",
+  "expect_intents": [
+   "ai.llm_complete"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-stt-1",
+  "query": "transcribe this customer voicemail into searchable text",
+  "source": "messy-queries",
+  "expect_intents": [
+   "ai.speech_to_text"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-tts-1",
+  "query": "generate spoken audio from this support script for IVR",
+  "source": "messy-queries",
+  "expect_intents": [
+   "ai.text_to_speech"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-travel-1",
+  "query": "find highly rated sushi restaurants near Shibuya with reviews",
+  "source": "messy-queries",
+  "expect_intents": [
+   "travel.place_reviews"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-translate-1",
+  "query": "translate this product description from German to English",
+  "source": "messy-queries",
+  "expect_intents": [
+   "ai.translate_text"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-jobs-1",
+  "query": "show me new backend engineer roles posted in the last day",
+  "source": "messy-queries",
+  "expect_intents": [
+   "data.job_search"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-weather-1",
+  "query": "what's the current temperature and forecast in Chicago",
+  "source": "messy-queries",
+  "expect_intents": [
+   "data.weather_forecast"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-ip-1",
+  "query": "where is this login IP address located and who hosts it",
+  "source": "messy-queries",
+  "expect_intents": [
+   "devtools.ip_lookup"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-fx-1",
+  "query": "convert 50000 JPY to USD at today's rate",
+  "source": "messy-queries",
+  "expect_intents": [
+   "finance.exchange_rates"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-email-validate-1",
+  "query": "is this signup email real or a disposable throwaway",
+  "source": "messy-queries",
+  "expect_intents": [
+   "utility.email_validate"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-whois-1",
+  "query": "look up WHOIS and MX records for a domain before we onboard them",
+  "source": "messy-queries",
+  "expect_intents": [
+   "devtools.whois_lookup"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-phone-validate-1",
+  "query": "is this US mobile number real before we send OTP texts",
+  "source": "messy-queries",
+  "expect_intents": [
+   "utility.phone_validate"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-places-1",
+  "query": "find highly rated coffee shops open now near downtown Seattle",
+  "source": "messy-queries",
+  "expect_intents": [
+   "maps.places"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-web-search-1",
+  "query": "google-style web results for recent OpenAI product announcements",
+  "source": "messy-queries",
+  "expect_intents": [
+   "web.search"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-stock-1",
+  "query": "what is NVDA trading at right now on the market",
+  "source": "messy-queries",
+  "expect_intents": [
+   "finance.stock_quote"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-chainmetrics-1",
+  "query": "what's gas running at on base right now",
+  "source": "messy-queries",
+  "expect_intents": [
+   "blockchain.network_metrics"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "messy-chainmetrics-2",
+  "query": "how busy is the base network right now, whats the tps and block time",
+  "source": "messy-queries",
+  "expect_intents": [
+   "blockchain.network_metrics"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "messy-chainmetrics-3",
+  "query": "estimate the current eip-1559 priority fee before I broadcast a tx",
+  "source": "messy-queries",
+  "expect_intents": [
+   "blockchain.network_metrics"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-compare",
+  "query": "I'm about to buy a Dyson V15 — is anywhere selling it for less than the shop I'm looking at?",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "commerce.compare_price"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-history",
+  "query": "has this laptop been getting more or less expensive over the last few months?",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "commerce.track_price_history"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-deals",
+  "query": "what kitchen gadgets are marked down at the moment?",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "commerce.find_deals"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "ho-shot",
+  "query": "I need an image of how the nytimes homepage renders in a browser for a slide",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "web.screenshot"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-enrich",
+  "query": "given just a website, what industry is the business in and roughly how many employees",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "identity.company_enrich"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-crypto",
+  "query": "how many dollars is one ether right now",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "blockchain.spot_price"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-research",
+  "query": "give me a well-sourced rundown of recent fusion energy milestones with links backing each claim",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "ai.web_research"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-ocr",
+  "query": "there's handwriting in this jpeg, give me the characters as a string",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "ai.document_extract"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "ho-embed",
+  "query": "turn these product blurbs into numeric representations I can run similarity search over",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "ai.embeddings"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-translate",
+  "query": "rewrite this paragraph so a Spanish reader understands it",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "ai.translate_text"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-places",
+  "query": "find a ramen spot within a short walk of my hotel in Shibuya",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "maps.places",
+   "travel.place_reviews"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "ho-imagegen",
+  "query": "make me a picture of a corgi wearing a tiny astronaut helmet",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "ai.image_generate"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-stt",
+  "query": "I recorded a meeting — give me the words that were spoken as text",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "ai.speech_to_text"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-emailval",
+  "query": "before I email this list, flag the addresses that are fake or will fail",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "utility.email_validate"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-websearch",
+  "query": "what's being said online about the new iPhone today — just give me the source links",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "web.search"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-scrape",
+  "query": "grab the full contents of this product page so I can parse it myself",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "web.scrape",
+   "web.markdown_extract"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "ho-markdown",
+  "query": "give me this long article as plain text for an LLM, with the nav and ads stripped out",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "web.markdown_extract",
+   "web.scrape"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "ho-stock",
+  "query": "what's Nvidia doing on the market today",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "finance.stock_quote"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-fx",
+  "query": "how many yen do I get for a hundred US dollars",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "finance.exchange_rates"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "ho-sms",
+  "query": "ping this mobile with a confirmation text",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "comms.send_sms"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "ho-voice",
+  "query": "have a bot ring this person and read them their appointment reminder",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "comms.voice_call"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "ho-phoneval",
+  "query": "is this cell a real working line or a burner",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "utility.phone_validate"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-realestate",
+  "query": "show me three-bedroom homes I could buy in Denver under 600k",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "realestate.property_lookup"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-tokenbal",
+  "query": "what's sitting in this wallet address",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "blockchain.token_balance"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-docextract",
+  "query": "I have scanned invoices — turn each into structured rows with totals",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "ai.document_extract"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "ho-reviews",
+  "query": "what do travelers think of the Ritz in Paris, with photos",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "travel.place_reviews"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-whois",
+  "query": "who registered example.com and where is it hosted",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "devtools.whois_lookup"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-llm",
+  "query": "boil this contract down to three bullet points",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "ai.llm_complete"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-influencer",
+  "query": "find beauty creators on instagram with at least 50k followers",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "social.influencer_search"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-hosting",
+  "query": "I need a permanent public web address for this asset that won't expire",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "cloud.hosting"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "ho-ip",
+  "query": "what city is the visitor behind 8.8.8.8 in",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "devtools.ip_lookup"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "ho-jobs",
+  "query": "find open backend engineering roles hiring in Austin",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "data.job_search"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-person",
+  "query": "dig up the public profile and work email for a Jane Doe at Acme",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "identity.person_search"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "ho-social",
+  "query": "pull the comment thread under this instagram post",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "social.social_data"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "ho-tts",
+  "query": "read this announcement aloud in a natural voice and give me the audio",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "ai.text_to_speech"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "ho-weather",
+  "query": "should I pack an umbrella for Berlin on Thursday",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "data.weather_forecast"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "ho-email",
+  "query": "fire off a message straight to a customer's inbox from my app",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "comms.send_email"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ho-onchain",
+  "query": "are big wallets buying into this token lately — show me the flows",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "blockchain.onchain_analytics"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-compare",
+  "query": "same blender, who sells it for less",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "commerce.compare_price"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-history",
+  "query": "show me how this gpu's cost moved this year",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "commerce.track_price_history"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-deals",
+  "query": "any good markdowns on running shoes today",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "commerce.find_deals"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "t-shot",
+  "query": "grab a visual of my landing page as it renders",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "web.screenshot"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "t-enrich",
+  "query": "tell me about the firm at stripe.com — size and sector",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "identity.company_enrich"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "t-crypto",
+  "query": "usd value of one solana this second",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "blockchain.spot_price"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-research",
+  "query": "summarize the latest on the mars sample return mission and cite your sources",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "ai.web_research"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "t-ocr",
+  "query": "lift the letters off this photo of a street sign",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "ai.document_extract"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-embed",
+  "query": "encode these reviews as numbers for nearest-neighbor lookup",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "ai.embeddings"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-translate",
+  "query": "put this blurb into German",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "ai.translate_text"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-places",
+  "query": "any tacos open near the convention center",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "maps.places"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "t-imagegen",
+  "query": "render a watercolor of a fox in a forest",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "ai.image_generate"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-stt",
+  "query": "type out what's said in this mp3",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "ai.speech_to_text"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-emailval",
+  "query": "which of these addresses are junk before I send",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "utility.email_validate"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "t-websearch",
+  "query": "links to what's trending about the election today",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "web.search"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "t-scrape",
+  "query": "rip the raw html off this listing page",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "web.scrape",
+   "web.markdown_extract"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "t-markdown",
+  "query": "this blog post as clean reading text for my notes",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "web.markdown_extract",
+   "web.scrape"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "t-stock",
+  "query": "where's TSLA at",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "finance.stock_quote"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-fx",
+  "query": "euros to pounds rate",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "finance.exchange_rates"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-sms",
+  "query": "text this number a one-time code",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "comms.send_sms"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "t-voice",
+  "query": "auto-dial this lead and pitch the demo",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "comms.voice_call"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "t-phoneval",
+  "query": "is +1 555 0100 a live number",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "utility.phone_validate"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-realestate",
+  "query": "condos for sale near the beach in San Diego",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "realestate.property_lookup"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "t-tokenbal",
+  "query": "how much usdc does this address hold",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "blockchain.token_balance"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-docextract",
+  "query": "pull totals and dates out of these receipts as json",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "ai.document_extract"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "t-reviews",
+  "query": "is the Bellagio any good, show ratings and photos",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "travel.place_reviews"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-whois",
+  "query": "registration details for openai.com",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "devtools.whois_lookup"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-llm",
+  "query": "draft a polite decline to this meeting invite",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "ai.llm_complete"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-influencer",
+  "query": "fitness creators on tiktok over 100k subscribers",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "social.influencer_search"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-hosting",
+  "query": "park this logo somewhere with a stable link",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "cloud.hosting"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-ip",
+  "query": "geo for 1.1.1.1",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "devtools.ip_lookup"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-jobs",
+  "query": "who's hiring remote rust developers",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "data.job_search"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-person",
+  "query": "contact details for a John Smith who works at OpenAI",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "identity.person_search"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-social",
+  "query": "fetch the replies under this tweet",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "social.social_data"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "t-tts",
+  "query": "voice this sentence and hand me an mp3",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "ai.text_to_speech"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-weather",
+  "query": "rain in seattle tomorrow?",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "data.weather_forecast"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-email",
+  "query": "shoot an email to this address from my service",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "comms.send_email"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "t-onchain",
+  "query": "which big holders are moving this token recently",
+  "source": "heldout-queries",
+  "expect_intents": [
+   "blockchain.onchain_analytics"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "ml-url-content",
+  "query": "pull the readable content from this URL",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "web.markdown_extract",
+   "web.scrape"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ml-places",
+  "query": "restaurants near me with ratings and reviews",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "maps.places",
+   "travel.place_reviews"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "ml-ocr-doc",
+  "query": "extract the text from this scanned receipt image",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "ai.document_extract"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "ml-domain",
+  "query": "look up information about this domain name",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "devtools.whois_lookup",
+   "identity.company_enrich"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ml-message",
+  "query": "send a message to a customer",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "comms.send_email",
+   "comms.send_sms",
+   "comms.voice_call"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "ml-asset-price",
+  "query": "get a current price quote for an asset",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "blockchain.spot_price",
+   "finance.stock_quote"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "hn-research-google",
+  "query": "research the Google antitrust ruling and cite the sources",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "ai.web_research"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "hn-serp-announce",
+  "query": "google-style organic web results for recent OpenAI announcements",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "web.search"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "hn-markdown",
+  "query": "convert this web page into clean readable markdown",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "web.markdown_extract"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "hn-screenshot",
+  "query": "take a full-page PNG screenshot of nike.com",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "web.screenshot"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "hn-stock",
+  "query": "current stock price of AAPL",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "finance.stock_quote"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "pp-embed",
+  "query": "I need a numeric vector representation of this sentence for semantic search",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "ai.embeddings"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "pp-voice",
+  "query": "place an automated phone call where an AI speaks to the person",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "comms.voice_call"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "pp-email-validate",
+  "query": "check whether this email address will bounce before I send to it",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "utility.email_validate"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "pp-stt",
+  "query": "turn this voice memo recording into written text",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "ai.speech_to_text"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "pp-weather",
+  "query": "what is the forecast for Tokyo this weekend",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "data.weather_forecast"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "pp-realestate",
+  "query": "houses for sale in Austin under 500k",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "realestate.property_lookup"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "rel-compare-price",
+  "query": "compare airpods prices across stores",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "commerce.compare_price"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "rel-send-email",
+  "query": "send an outbound email to a lead",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "comms.send_email"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "rel-crypto",
+  "query": "what is ethereum trading at right now",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "blockchain.spot_price"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "rel-stt",
+  "query": "transcribe this audio recording to text",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "ai.speech_to_text"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "rel-places",
+  "query": "find a place to eat near downtown Seattle",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "maps.places"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "rel-websearch",
+  "query": "search the web for organic result links",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "web.search"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "chain-stt-translate",
+  "query": "transcribe this call recording then translate the transcript",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "ai.speech_to_text"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "chain-search-scrape",
+  "query": "search the web and then fetch the content of the result pages",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "web.search"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "chain-ocr-translate",
+  "query": "read the text off this scanned page then translate it",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "ai.document_extract",
+   "ai.translate_text"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "chain-translate-tts",
+  "query": "translate this text and then read it aloud as audio",
+  "source": "multi-label-queries",
+  "expect_intents": [
+   "ai.translate_text"
+  ],
+  "split": "test"
+ }
+]
