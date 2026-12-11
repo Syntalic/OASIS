@@ -41,6 +41,9 @@ charges per item, input or credit), `how` to place the call and `paid_from`:
   only one sells it. Pick by what you can pay with (`paid_from`), then price. When one upstream
   endpoint serves several presets (say, a search API with crypto, trials and papers modes), only
   the listings for your job are shown; `other_presets` counts the rest.
+- The list can be shorter than you asked for: results far weaker than the first are left out
+  rather than padded in. A short list is not proof that the first result fits: read what came
+  back, and say so if none does.
 - Then **call it yourself** (below) — OASIS does not proxy the call.
 
 ## The loop — chain a multi-step task
