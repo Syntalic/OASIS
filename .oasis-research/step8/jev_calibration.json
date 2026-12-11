@@ -1,0 +1,2005 @@
+{
+ "n_with_intent": 112,
+ "n_none": 60,
+ "designs": {
+  "A": {
+   "asked": 172,
+   "cost_usd": 0.16035,
+   "cost_per_call": 0.000932,
+   "orders_agree": 163,
+   "top_pick_right_with_intent": 88,
+   "grid": [
+    {
+     "p_min": 0.0,
+     "noul_min": 0.0,
+     "with_intent_right": 84,
+     "with_intent_wrong": 6,
+     "with_intent_left_out": 22,
+     "none_given_an_intent": 10,
+     "precision": 0.84
+    },
+    {
+     "p_min": 0.4,
+     "noul_min": 0.0,
+     "with_intent_right": 83,
+     "with_intent_wrong": 6,
+     "with_intent_left_out": 23,
+     "none_given_an_intent": 10,
+     "precision": 0.838
+    },
+    {
+     "p_min": 0.5,
+     "noul_min": 0.0,
+     "with_intent_right": 82,
+     "with_intent_wrong": 5,
+     "with_intent_left_out": 25,
+     "none_given_an_intent": 10,
+     "precision": 0.845
+    },
+    {
+     "p_min": 0.6,
+     "noul_min": 0.0,
+     "with_intent_right": 80,
+     "with_intent_wrong": 5,
+     "with_intent_left_out": 27,
+     "none_given_an_intent": 7,
+     "precision": 0.87
+    },
+    {
+     "p_min": 0.7,
+     "noul_min": 0.0,
+     "with_intent_right": 70,
+     "with_intent_wrong": 4,
+     "with_intent_left_out": 38,
+     "none_given_an_intent": 3,
+     "precision": 0.909
+    },
+    {
+     "p_min": 0.8,
+     "noul_min": 0.0,
+     "with_intent_right": 63,
+     "with_intent_wrong": 4,
+     "with_intent_left_out": 45,
+     "none_given_an_intent": 1,
+     "precision": 0.926
+    }
+   ],
+   "misses": [
+    {
+     "call_id": "openrouter.ai|POST /../alpha/decisions",
+     "rules": "ai.llm_complete",
+     "jev": "none",
+     "p": 0.725,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "fish.audio|GET /model",
+     "rules": "ai.text_to_speech",
+     "jev": "none",
+     "p": 0.5,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "minimax.io|POST /get_voice",
+     "rules": "ai.text_to_speech",
+     "jev": "none",
+     "p": 0.62,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "tiingo.com|GET /tiingo/crypto/prices",
+     "rules": "blockchain.spot_price",
+     "jev": "none",
+     "p": 0.53,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "coingecko.com|GET /coins/{}/market_chart",
+     "rules": "blockchain.spot_price",
+     "jev": "commerce.track_price_history",
+     "p": 0.395,
+     "agree": false,
+     "any_fits": null
+    },
+    {
+     "call_id": "coingecko.com|GET /simple/supported_vs_currencies",
+     "rules": "blockchain.spot_price",
+     "jev": "none",
+     "p": 0.66,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "coingecko.com|GET /search",
+     "rules": "blockchain.token_research",
+     "jev": "none",
+     "p": 0.745,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "financialdatasets.ai|GET /prices/tickers",
+     "rules": "finance.stock_quote",
+     "jev": "none",
+     "p": 0.775,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "eodhd.com|alexandria symbols/search",
+     "rules": "finance.stock_quote",
+     "jev": "none",
+     "p": 0.545,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "tiingo.com|alexandria symbols/search",
+     "rules": "finance.stock_quote",
+     "jev": "none",
+     "p": 0.79,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "wiza.co|GET /meta/location_autocomplete",
+     "rules": "identity.company_enrich",
+     "jev": "none",
+     "p": 0.835,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "findymail.com|GET /intellimatch/status",
+     "rules": "identity.company_enrich",
+     "jev": "none",
+     "p": 0.885,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "corpoapi.com|POST /verify",
+     "rules": "identity.company_enrich",
+     "jev": "gov.records",
+     "p": 0.985,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "aviato.co|GET /company/employees",
+     "rules": "identity.person_search",
+     "jev": "none",
+     "p": 0.67,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/yelp-business",
+     "rules": "maps.places",
+     "jev": "web.scrape",
+     "p": 0.36,
+     "agree": false,
+     "any_fits": null
+    },
+    {
+     "call_id": "predictleads.com|GET /news_events/{}",
+     "rules": "media.news_headlines",
+     "jev": "none",
+     "p": 0.695,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "justoneapi.com|GET /xiaohongshu-pgy/api/pgy/content_square/search_note_v2/v1",
+     "rules": "social.influencer_search",
+     "jev": "social.social_data",
+     "p": 0.895,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "justoneapi.com|GET /qq-huxuan/cgi-bin/advertiser/mp_publisher/search/v1",
+     "rules": "social.influencer_search",
+     "jev": "none",
+     "p": 0.505,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "justoneapi.com|GET /xiaohongshu-pgy/api/solar/kol/get_similar_kol/v1",
+     "rules": "social.influencer_search",
+     "jev": "social.social_data",
+     "p": 0.45,
+     "agree": false,
+     "any_fits": null
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/airbnb-listing",
+     "rules": "travel.lodging",
+     "jev": "web.scrape",
+     "p": 0.6,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/booking-hotel",
+     "rules": "travel.lodging",
+     "jev": "web.scrape",
+     "p": 0.47,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "contactout.com|GET /people/linkedin/phone_status",
+     "rules": "utility.phone_validate",
+     "jev": "none",
+     "p": 0.4,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "diffbot.com|POST /crawl",
+     "rules": "web.scrape",
+     "jev": "web.crawl",
+     "p": 1.0,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "serper.dev|POST /scholar",
+     "rules": "web.search",
+     "jev": "science.literature_search",
+     "p": 0.995,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "moltsets.com|POST /business_email_to_sha256",
+     "rules": null,
+     "jev": "compute.convert_units",
+     "p": 0.645,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "litescrape.com|GET /google/play/movies",
+     "rules": null,
+     "jev": "media.movie_lookup",
+     "p": 0.7,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "adyntel.com|POST /facebook",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.58,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "limadata.com|POST /find/audience_identifiers",
+     "rules": null,
+     "jev": "compute.convert_units",
+     "p": 0.625,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/producthunt-today-detailed",
+     "rules": null,
+     "jev": "web.crawl",
+     "p": 0.305,
+     "agree": false,
+     "any_fits": null
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/wikipedia-search",
+     "rules": null,
+     "jev": "web.search",
+     "p": 0.555,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/stackoverflow-questions",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.655,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "amazoncom|alexandria products/reviews",
+     "rules": null,
+     "jev": "commerce.product_catalog",
+     "p": 0.625,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "apify.com|POST /actors/s-r~tiktok-ads-library/run-sync-get-dataset-items",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.575,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "x.com|GET /2/users/{}/bookmarks/folders/{}",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.76,
+     "agree": true,
+     "any_fits": null
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/producthunt-today",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.925,
+     "agree": true,
+     "any_fits": null
+    }
+   ]
+  },
+  "B": {
+   "asked": 172,
+   "cost_usd": 0.08438,
+   "cost_per_call": 0.000491,
+   "orders_agree": 159,
+   "top_pick_right_with_intent": 98,
+   "grid": [
+    {
+     "p_min": 0.0,
+     "noul_min": 0.0,
+     "with_intent_right": 94,
+     "with_intent_wrong": 11,
+     "with_intent_left_out": 7,
+     "none_given_an_intent": 54,
+     "precision": 0.591
+    },
+    {
+     "p_min": 0.0,
+     "noul_min": 0.3,
+     "with_intent_right": 86,
+     "with_intent_wrong": 9,
+     "with_intent_left_out": 17,
+     "none_given_an_intent": 20,
+     "precision": 0.748
+    },
+    {
+     "p_min": 0.0,
+     "noul_min": 0.5,
+     "with_intent_right": 73,
+     "with_intent_wrong": 6,
+     "with_intent_left_out": 33,
+     "none_given_an_intent": 7,
+     "precision": 0.849
+    },
+    {
+     "p_min": 0.0,
+     "noul_min": 0.7,
+     "with_intent_right": 52,
+     "with_intent_wrong": 3,
+     "with_intent_left_out": 57,
+     "none_given_an_intent": 2,
+     "precision": 0.912
+    },
+    {
+     "p_min": 0.4,
+     "noul_min": 0.0,
+     "with_intent_right": 94,
+     "with_intent_wrong": 11,
+     "with_intent_left_out": 7,
+     "none_given_an_intent": 47,
+     "precision": 0.618
+    },
+    {
+     "p_min": 0.4,
+     "noul_min": 0.3,
+     "with_intent_right": 86,
+     "with_intent_wrong": 9,
+     "with_intent_left_out": 17,
+     "none_given_an_intent": 20,
+     "precision": 0.748
+    },
+    {
+     "p_min": 0.4,
+     "noul_min": 0.5,
+     "with_intent_right": 73,
+     "with_intent_wrong": 6,
+     "with_intent_left_out": 33,
+     "none_given_an_intent": 7,
+     "precision": 0.849
+    },
+    {
+     "p_min": 0.4,
+     "noul_min": 0.7,
+     "with_intent_right": 52,
+     "with_intent_wrong": 3,
+     "with_intent_left_out": 57,
+     "none_given_an_intent": 2,
+     "precision": 0.912
+    },
+    {
+     "p_min": 0.5,
+     "noul_min": 0.0,
+     "with_intent_right": 94,
+     "with_intent_wrong": 8,
+     "with_intent_left_out": 10,
+     "none_given_an_intent": 37,
+     "precision": 0.676
+    },
+    {
+     "p_min": 0.5,
+     "noul_min": 0.3,
+     "with_intent_right": 86,
+     "with_intent_wrong": 7,
+     "with_intent_left_out": 19,
+     "none_given_an_intent": 17,
+     "precision": 0.782
+    },
+    {
+     "p_min": 0.5,
+     "noul_min": 0.5,
+     "with_intent_right": 73,
+     "with_intent_wrong": 5,
+     "with_intent_left_out": 34,
+     "none_given_an_intent": 6,
+     "precision": 0.869
+    },
+    {
+     "p_min": 0.5,
+     "noul_min": 0.7,
+     "with_intent_right": 52,
+     "with_intent_wrong": 3,
+     "with_intent_left_out": 57,
+     "none_given_an_intent": 2,
+     "precision": 0.912
+    },
+    {
+     "p_min": 0.6,
+     "noul_min": 0.0,
+     "with_intent_right": 90,
+     "with_intent_wrong": 7,
+     "with_intent_left_out": 15,
+     "none_given_an_intent": 31,
+     "precision": 0.703
+    },
+    {
+     "p_min": 0.6,
+     "noul_min": 0.3,
+     "with_intent_right": 82,
+     "with_intent_wrong": 7,
+     "with_intent_left_out": 23,
+     "none_given_an_intent": 15,
+     "precision": 0.788
+    },
+    {
+     "p_min": 0.6,
+     "noul_min": 0.5,
+     "with_intent_right": 73,
+     "with_intent_wrong": 5,
+     "with_intent_left_out": 34,
+     "none_given_an_intent": 6,
+     "precision": 0.869
+    },
+    {
+     "p_min": 0.6,
+     "noul_min": 0.7,
+     "with_intent_right": 52,
+     "with_intent_wrong": 3,
+     "with_intent_left_out": 57,
+     "none_given_an_intent": 2,
+     "precision": 0.912
+    },
+    {
+     "p_min": 0.7,
+     "noul_min": 0.0,
+     "with_intent_right": 88,
+     "with_intent_wrong": 6,
+     "with_intent_left_out": 18,
+     "none_given_an_intent": 22,
+     "precision": 0.759
+    },
+    {
+     "p_min": 0.7,
+     "noul_min": 0.3,
+     "with_intent_right": 81,
+     "with_intent_wrong": 6,
+     "with_intent_left_out": 25,
+     "none_given_an_intent": 10,
+     "precision": 0.835
+    },
+    {
+     "p_min": 0.7,
+     "noul_min": 0.5,
+     "with_intent_right": 72,
+     "with_intent_wrong": 5,
+     "with_intent_left_out": 35,
+     "none_given_an_intent": 4,
+     "precision": 0.889
+    },
+    {
+     "p_min": 0.7,
+     "noul_min": 0.7,
+     "with_intent_right": 52,
+     "with_intent_wrong": 3,
+     "with_intent_left_out": 57,
+     "none_given_an_intent": 1,
+     "precision": 0.929
+    },
+    {
+     "p_min": 0.8,
+     "noul_min": 0.0,
+     "with_intent_right": 82,
+     "with_intent_wrong": 5,
+     "with_intent_left_out": 25,
+     "none_given_an_intent": 12,
+     "precision": 0.828
+    },
+    {
+     "p_min": 0.8,
+     "noul_min": 0.3,
+     "with_intent_right": 76,
+     "with_intent_wrong": 5,
+     "with_intent_left_out": 31,
+     "none_given_an_intent": 7,
+     "precision": 0.864
+    },
+    {
+     "p_min": 0.8,
+     "noul_min": 0.5,
+     "with_intent_right": 69,
+     "with_intent_wrong": 5,
+     "with_intent_left_out": 38,
+     "none_given_an_intent": 4,
+     "precision": 0.885
+    },
+    {
+     "p_min": 0.8,
+     "noul_min": 0.7,
+     "with_intent_right": 52,
+     "with_intent_wrong": 3,
+     "with_intent_left_out": 57,
+     "none_given_an_intent": 1,
+     "precision": 0.929
+    }
+   ],
+   "misses": [
+    {
+     "call_id": "coingecko.com|GET /search",
+     "rules": "blockchain.token_research",
+     "jev": "web.search",
+     "p": 0.32,
+     "agree": false,
+     "any_fits": 0.17
+    },
+    {
+     "call_id": "wiza.co|GET /meta/location_autocomplete",
+     "rules": "identity.company_enrich",
+     "jev": "maps.places",
+     "p": 0.4,
+     "agree": true,
+     "any_fits": 0.15
+    },
+    {
+     "call_id": "findymail.com|GET /intellimatch/status",
+     "rules": "identity.company_enrich",
+     "jev": "utility.email_validate",
+     "p": 0.21,
+     "agree": false,
+     "any_fits": 0.08
+    },
+    {
+     "call_id": "corpoapi.com|POST /verify",
+     "rules": "identity.company_enrich",
+     "jev": "gov.records",
+     "p": 0.99,
+     "agree": true,
+     "any_fits": 0.94
+    },
+    {
+     "call_id": "aviato.co|GET /company/employees",
+     "rules": "identity.person_search",
+     "jev": "identity.company_enrich",
+     "p": 0.555,
+     "agree": true,
+     "any_fits": 0.28
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/yelp-business",
+     "rules": "maps.places",
+     "jev": "travel.place_reviews",
+     "p": 0.4,
+     "agree": true,
+     "any_fits": 0.59
+    },
+    {
+     "call_id": "justoneapi.com|GET /xiaohongshu-pgy/api/pgy/content_square/search_note_v2/v1",
+     "rules": "social.influencer_search",
+     "jev": "social.social_data",
+     "p": 0.975,
+     "agree": true,
+     "any_fits": 0.63
+    },
+    {
+     "call_id": "justoneapi.com|GET /qq-huxuan/cgi-bin/advertiser/mp_publisher/search/v1",
+     "rules": "social.influencer_search",
+     "jev": "social.social_data",
+     "p": 0.43,
+     "agree": false,
+     "any_fits": 0.22
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/airbnb-listing",
+     "rules": "travel.lodging",
+     "jev": "web.scrape",
+     "p": 0.4,
+     "agree": true,
+     "any_fits": 0.42
+    },
+    {
+     "call_id": "litescrape.com|GET /google/contributor-reviews",
+     "rules": "travel.place_reviews",
+     "jev": "agent.marketplace",
+     "p": 0.66,
+     "agree": true,
+     "any_fits": 0.43
+    },
+    {
+     "call_id": "crawl4ai.com|POST /scrape/jobs",
+     "rules": "web.scrape",
+     "jev": "web.crawl",
+     "p": 0.88,
+     "agree": true,
+     "any_fits": 0.69
+    },
+    {
+     "call_id": "diffbot.com|POST /crawl",
+     "rules": "web.scrape",
+     "jev": "web.crawl",
+     "p": 1.0,
+     "agree": true,
+     "any_fits": 0.93
+    },
+    {
+     "call_id": "crawl4ai.com|GET /tools/jobs/{}/results",
+     "rules": "web.scrape",
+     "jev": "web.crawl",
+     "p": 0.715,
+     "agree": true,
+     "any_fits": 0.3
+    },
+    {
+     "call_id": "serper.dev|POST /scholar",
+     "rules": "web.search",
+     "jev": "science.literature_search",
+     "p": 0.99,
+     "agree": true,
+     "any_fits": 0.82
+    },
+    {
+     "call_id": "dataforseo.com|POST /backlinks/referring_domains/live",
+     "rules": null,
+     "jev": "web.search",
+     "p": 0.38,
+     "agree": false,
+     "any_fits": 0.15
+    },
+    {
+     "call_id": "scrapecreators.com|GET /spotify/album",
+     "rules": null,
+     "jev": "media.podcast_lookup",
+     "p": 0.36,
+     "agree": true,
+     "any_fits": 0.14
+    },
+    {
+     "call_id": "dataforseo.com|POST /ai_optimization/llm_mentions/target_metrics/live",
+     "rules": null,
+     "jev": "ai.web_research",
+     "p": 0.665,
+     "agree": true,
+     "any_fits": 0.12
+    },
+    {
+     "call_id": "mapsdata.ai|POST /jobs/{}/cancel",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.68,
+     "agree": true,
+     "any_fits": 0.07
+    },
+    {
+     "call_id": "piapi.ai|GET /task/{}",
+     "rules": null,
+     "jev": "compute.code_execute",
+     "p": 0.26,
+     "agree": true,
+     "any_fits": 0.11
+    },
+    {
+     "call_id": "moltsets.com|POST /business_email_to_sha256",
+     "rules": null,
+     "jev": "compute.convert_units",
+     "p": 0.535,
+     "agree": true,
+     "any_fits": 0.43
+    },
+    {
+     "call_id": "dataforseo.com|POST /ai_optimization/llm_mentions/top_mentioned_brand_categories_lite/live",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.71,
+     "agree": true,
+     "any_fits": 0.16
+    },
+    {
+     "call_id": "tinyfish.ai|GET /runs/{}/steps/{}/screenshot",
+     "rules": null,
+     "jev": "web.screenshot",
+     "p": 0.485,
+     "agree": true,
+     "any_fits": 0.14
+    },
+    {
+     "call_id": "dansugc.com|GET /broll/filters",
+     "rules": null,
+     "jev": "commerce.product_catalog",
+     "p": 0.465,
+     "agree": true,
+     "any_fits": 0.2
+    },
+    {
+     "call_id": "tinyfish.ai|POST /runs/{}/cancel",
+     "rules": null,
+     "jev": "compute.code_execute",
+     "p": 0.46,
+     "agree": true,
+     "any_fits": 0.06
+    },
+    {
+     "call_id": "litescrape.com|GET /google/play/movies",
+     "rules": null,
+     "jev": "media.movie_lookup",
+     "p": 0.885,
+     "agree": true,
+     "any_fits": 0.41
+    },
+    {
+     "call_id": "orbisearch.com|POST /content-spam-check",
+     "rules": null,
+     "jev": "ai.moderate_content",
+     "p": 0.755,
+     "agree": true,
+     "any_fits": 0.24
+    },
+    {
+     "call_id": "x.com|POST /2/chat/conversations/group/initialize",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.36,
+     "agree": true,
+     "any_fits": 0.08
+    },
+    {
+     "call_id": "scrapecreators.com|GET /linkedin/ads/search",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.76,
+     "agree": true,
+     "any_fits": 0.4
+    },
+    {
+     "call_id": "dansugc.com|GET /broll/{}",
+     "rules": null,
+     "jev": "commerce.product_catalog",
+     "p": 0.71,
+     "agree": true,
+     "any_fits": 0.16
+    },
+    {
+     "call_id": "hirebase.org|POST /jobs/salary-benchmark",
+     "rules": null,
+     "jev": "data.job_search",
+     "p": 0.775,
+     "agree": true,
+     "any_fits": 0.21
+    },
+    {
+     "call_id": "crawl4ai.com|GET /monitors/agents/{}",
+     "rules": null,
+     "jev": "agent.paid_api_preflight",
+     "p": 0.345,
+     "agree": true,
+     "any_fits": 0.1
+    },
+    {
+     "call_id": "facebook|POST /{}/feed",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 1.0,
+     "agree": true,
+     "any_fits": 0.16
+    },
+    {
+     "call_id": "treg|POST /google.keywords.trends",
+     "rules": null,
+     "jev": "ai.web_research",
+     "p": 0.57,
+     "agree": true,
+     "any_fits": 0.12
+    },
+    {
+     "call_id": "scrapegraphai.com|POST /monitor",
+     "rules": null,
+     "jev": "web.screenshot",
+     "p": 0.735,
+     "agree": true,
+     "any_fits": 0.36
+    },
+    {
+     "call_id": "adyntel.com|POST /facebook",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.97,
+     "agree": true,
+     "any_fits": 0.43
+    },
+    {
+     "call_id": "scrapecreators.com|GET /spotify/track",
+     "rules": null,
+     "jev": "media.podcast_lookup",
+     "p": 0.29,
+     "agree": true,
+     "any_fits": 0.1
+    },
+    {
+     "call_id": "limadata.com|POST /find/audience_identifiers",
+     "rules": null,
+     "jev": "identity.person_search",
+     "p": 0.435,
+     "agree": true,
+     "any_fits": 0.33
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/producthunt-today-detailed",
+     "rules": null,
+     "jev": "ai.web_research",
+     "p": 0.445,
+     "agree": true,
+     "any_fits": 0.59
+    },
+    {
+     "call_id": "x.com|POST /2/articles/{}/publish",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.675,
+     "agree": true,
+     "any_fits": 0.08
+    },
+    {
+     "call_id": "dataforseo.com|POST /backlinks/bulk_ranks/live",
+     "rules": null,
+     "jev": "web.search",
+     "p": 0.595,
+     "agree": true,
+     "any_fits": 0.12
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/wikipedia-search",
+     "rules": null,
+     "jev": "web.search",
+     "p": 0.66,
+     "agree": true,
+     "any_fits": 0.36
+    },
+    {
+     "call_id": "hirebase.org|POST /jobs/insights",
+     "rules": null,
+     "jev": "data.job_search",
+     "p": 0.96,
+     "agree": true,
+     "any_fits": 0.35
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/watch",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.635,
+     "agree": true,
+     "any_fits": 0.5
+    },
+    {
+     "call_id": "dataforseo.com|POST /ai_optimization/llm_mentions/target_metrics_lite/live",
+     "rules": null,
+     "jev": "ai.web_research",
+     "p": 0.435,
+     "agree": true,
+     "any_fits": 0.16
+    },
+    {
+     "call_id": "cloro.dev|POST /monitor/google/goto",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.755,
+     "agree": true,
+     "any_fits": 0.25
+    },
+    {
+     "call_id": "litescrape.com|GET /google/play/product",
+     "rules": null,
+     "jev": "media.movie_lookup",
+     "p": 0.63,
+     "agree": true,
+     "any_fits": 0.34
+    },
+    {
+     "call_id": "perplexity.ai|POST /agent/{}/cancel",
+     "rules": null,
+     "jev": "ai.web_research",
+     "p": 0.595,
+     "agree": true,
+     "any_fits": 0.09
+    },
+    {
+     "call_id": "dataforseo.com|POST /business_data/trustpilot/reviews/task_post",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.515,
+     "agree": true,
+     "any_fits": 0.34
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/stackoverflow-questions",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.65,
+     "agree": true,
+     "any_fits": 0.36
+    },
+    {
+     "call_id": "dansugc.com|GET /broll/purchases",
+     "rules": null,
+     "jev": "commerce.product_catalog",
+     "p": 0.495,
+     "agree": true,
+     "any_fits": 0.15
+    },
+    {
+     "call_id": "upspring.ai|GET /advertisers/{}/similar",
+     "rules": null,
+     "jev": "social.influencer_search",
+     "p": 0.33,
+     "agree": false,
+     "any_fits": 0.16
+    },
+    {
+     "call_id": "seranking.com|GET /domain/overview/db",
+     "rules": null,
+     "jev": "web.search",
+     "p": 0.51,
+     "agree": false,
+     "any_fits": 0.15
+    },
+    {
+     "call_id": "tinyfish.ai|GET /runs/{}/steps/{}/html",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.575,
+     "agree": true,
+     "any_fits": 0.11
+    },
+    {
+     "call_id": "scrapecreators.com|GET /spotify/search",
+     "rules": null,
+     "jev": "media.podcast_lookup",
+     "p": 0.7,
+     "agree": true,
+     "any_fits": 0.14
+    },
+    {
+     "call_id": "tinyfish.ai|GET /runs/{}",
+     "rules": null,
+     "jev": "compute.code_execute",
+     "p": 0.3,
+     "agree": true,
+     "any_fits": 0.07
+    },
+    {
+     "call_id": "instagram|POST /{}/media",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.96,
+     "agree": true,
+     "any_fits": 0.11
+    },
+    {
+     "call_id": "litescrape.com|GET /apple/app-store/product",
+     "rules": null,
+     "jev": "commerce.product_catalog",
+     "p": 0.34,
+     "agree": false,
+     "any_fits": 0.2
+    },
+    {
+     "call_id": "amazoncom|alexandria products/reviews",
+     "rules": null,
+     "jev": "agent.marketplace",
+     "p": 0.86,
+     "agree": true,
+     "any_fits": 0.62
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/producthunt-product",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.495,
+     "agree": true,
+     "any_fits": 0.32
+    },
+    {
+     "call_id": "instagram|GET /{}/insights",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.97,
+     "agree": true,
+     "any_fits": 0.53
+    },
+    {
+     "call_id": "openmart.com|POST /deny-rules/check",
+     "rules": null,
+     "jev": "gov.compliance_screen",
+     "p": 0.62,
+     "agree": true,
+     "any_fits": 0.15
+    },
+    {
+     "call_id": "apify.com|POST /actors/s-r~tiktok-ads-library/run-sync-get-dataset-items",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.675,
+     "agree": true,
+     "any_fits": 0.7
+    },
+    {
+     "call_id": "postiz.com|POST /posts",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.98,
+     "agree": true,
+     "any_fits": 0.14
+    },
+    {
+     "call_id": "googleanalytics|POST /properties/{}/datastreams/{}/measurementprotocolsecrets",
+     "rules": null,
+     "jev": "devtools.generate_secret",
+     "p": 0.95,
+     "agree": true,
+     "any_fits": 0.1
+    },
+    {
+     "call_id": "tinyfish.ai|POST /automation/run-async",
+     "rules": null,
+     "jev": "compute.code_execute",
+     "p": 0.345,
+     "agree": false,
+     "any_fits": 0.19
+    },
+    {
+     "call_id": "googleanalytics|POST /properties/{}/conversionevents",
+     "rules": null,
+     "jev": "devtools.webhook_tools",
+     "p": 0.28,
+     "agree": true,
+     "any_fits": 0.06
+    },
+    {
+     "call_id": "justoneapi.com|GET /douyin-ec/get-item-comments/v1",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.795,
+     "agree": true,
+     "any_fits": 0.4
+    },
+    {
+     "call_id": "dataforseo.com|POST /business_data/trustpilot/search/task_post",
+     "rules": null,
+     "jev": "web.search",
+     "p": 0.465,
+     "agree": true,
+     "any_fits": 0.26
+    },
+    {
+     "call_id": "tikhub.io|GET /tiktok/shop/web/fetch_product_reviews_v2",
+     "rules": null,
+     "jev": "commerce.product_catalog",
+     "p": 0.46,
+     "agree": false,
+     "any_fits": 0.32
+    },
+    {
+     "call_id": "harvestapi.io|GET /linkedin/ad-search",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.855,
+     "agree": true,
+     "any_fits": 0.19
+    },
+    {
+     "call_id": "x.com|GET /2/users/{}/bookmarks/folders/{}",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 1.0,
+     "agree": true,
+     "any_fits": 0.7
+    },
+    {
+     "call_id": "adyntel.com|POST /linkedin-keyword-search",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.76,
+     "agree": true,
+     "any_fits": 0.25
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/producthunt-today",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.81,
+     "agree": true,
+     "any_fits": 0.68
+    },
+    {
+     "call_id": "scrapegraphai.com|POST /monitor/{}/pause",
+     "rules": null,
+     "jev": "web.crawl",
+     "p": 0.445,
+     "agree": true,
+     "any_fits": 0.08
+    }
+   ]
+  },
+  "C": {
+   "asked": 172,
+   "cost_usd": 0.05606,
+   "cost_per_call": 0.000326,
+   "orders_agree": 160,
+   "top_pick_right_with_intent": 96,
+   "grid": [
+    {
+     "p_min": 0.0,
+     "noul_min": 0.0,
+     "with_intent_right": 93,
+     "with_intent_wrong": 14,
+     "with_intent_left_out": 5,
+     "none_given_an_intent": 53,
+     "precision": 0.581
+    },
+    {
+     "p_min": 0.0,
+     "noul_min": 0.3,
+     "with_intent_right": 83,
+     "with_intent_wrong": 9,
+     "with_intent_left_out": 20,
+     "none_given_an_intent": 13,
+     "precision": 0.79
+    },
+    {
+     "p_min": 0.0,
+     "noul_min": 0.5,
+     "with_intent_right": 72,
+     "with_intent_wrong": 6,
+     "with_intent_left_out": 34,
+     "none_given_an_intent": 6,
+     "precision": 0.857
+    },
+    {
+     "p_min": 0.0,
+     "noul_min": 0.7,
+     "with_intent_right": 53,
+     "with_intent_wrong": 4,
+     "with_intent_left_out": 55,
+     "none_given_an_intent": 0,
+     "precision": 0.93
+    },
+    {
+     "p_min": 0.4,
+     "noul_min": 0.0,
+     "with_intent_right": 92,
+     "with_intent_wrong": 13,
+     "with_intent_left_out": 7,
+     "none_given_an_intent": 47,
+     "precision": 0.605
+    },
+    {
+     "p_min": 0.4,
+     "noul_min": 0.3,
+     "with_intent_right": 82,
+     "with_intent_wrong": 9,
+     "with_intent_left_out": 21,
+     "none_given_an_intent": 13,
+     "precision": 0.788
+    },
+    {
+     "p_min": 0.4,
+     "noul_min": 0.5,
+     "with_intent_right": 72,
+     "with_intent_wrong": 6,
+     "with_intent_left_out": 34,
+     "none_given_an_intent": 6,
+     "precision": 0.857
+    },
+    {
+     "p_min": 0.4,
+     "noul_min": 0.7,
+     "with_intent_right": 53,
+     "with_intent_wrong": 4,
+     "with_intent_left_out": 55,
+     "none_given_an_intent": 0,
+     "precision": 0.93
+    },
+    {
+     "p_min": 0.5,
+     "noul_min": 0.0,
+     "with_intent_right": 92,
+     "with_intent_wrong": 12,
+     "with_intent_left_out": 8,
+     "none_given_an_intent": 39,
+     "precision": 0.643
+    },
+    {
+     "p_min": 0.5,
+     "noul_min": 0.3,
+     "with_intent_right": 82,
+     "with_intent_wrong": 8,
+     "with_intent_left_out": 22,
+     "none_given_an_intent": 12,
+     "precision": 0.804
+    },
+    {
+     "p_min": 0.5,
+     "noul_min": 0.5,
+     "with_intent_right": 72,
+     "with_intent_wrong": 5,
+     "with_intent_left_out": 35,
+     "none_given_an_intent": 5,
+     "precision": 0.878
+    },
+    {
+     "p_min": 0.5,
+     "noul_min": 0.7,
+     "with_intent_right": 53,
+     "with_intent_wrong": 4,
+     "with_intent_left_out": 55,
+     "none_given_an_intent": 0,
+     "precision": 0.93
+    },
+    {
+     "p_min": 0.6,
+     "noul_min": 0.0,
+     "with_intent_right": 88,
+     "with_intent_wrong": 7,
+     "with_intent_left_out": 17,
+     "none_given_an_intent": 30,
+     "precision": 0.704
+    },
+    {
+     "p_min": 0.6,
+     "noul_min": 0.3,
+     "with_intent_right": 80,
+     "with_intent_wrong": 6,
+     "with_intent_left_out": 26,
+     "none_given_an_intent": 12,
+     "precision": 0.816
+    },
+    {
+     "p_min": 0.6,
+     "noul_min": 0.5,
+     "with_intent_right": 70,
+     "with_intent_wrong": 4,
+     "with_intent_left_out": 38,
+     "none_given_an_intent": 5,
+     "precision": 0.886
+    },
+    {
+     "p_min": 0.6,
+     "noul_min": 0.7,
+     "with_intent_right": 52,
+     "with_intent_wrong": 4,
+     "with_intent_left_out": 56,
+     "none_given_an_intent": 0,
+     "precision": 0.929
+    },
+    {
+     "p_min": 0.7,
+     "noul_min": 0.0,
+     "with_intent_right": 87,
+     "with_intent_wrong": 6,
+     "with_intent_left_out": 19,
+     "none_given_an_intent": 23,
+     "precision": 0.75
+    },
+    {
+     "p_min": 0.7,
+     "noul_min": 0.3,
+     "with_intent_right": 79,
+     "with_intent_wrong": 5,
+     "with_intent_left_out": 28,
+     "none_given_an_intent": 9,
+     "precision": 0.849
+    },
+    {
+     "p_min": 0.7,
+     "noul_min": 0.5,
+     "with_intent_right": 69,
+     "with_intent_wrong": 4,
+     "with_intent_left_out": 39,
+     "none_given_an_intent": 4,
+     "precision": 0.896
+    },
+    {
+     "p_min": 0.7,
+     "noul_min": 0.7,
+     "with_intent_right": 52,
+     "with_intent_wrong": 4,
+     "with_intent_left_out": 56,
+     "none_given_an_intent": 0,
+     "precision": 0.929
+    },
+    {
+     "p_min": 0.8,
+     "noul_min": 0.0,
+     "with_intent_right": 82,
+     "with_intent_wrong": 5,
+     "with_intent_left_out": 25,
+     "none_given_an_intent": 17,
+     "precision": 0.788
+    },
+    {
+     "p_min": 0.8,
+     "noul_min": 0.3,
+     "with_intent_right": 74,
+     "with_intent_wrong": 5,
+     "with_intent_left_out": 33,
+     "none_given_an_intent": 7,
+     "precision": 0.86
+    },
+    {
+     "p_min": 0.8,
+     "noul_min": 0.5,
+     "with_intent_right": 67,
+     "with_intent_wrong": 4,
+     "with_intent_left_out": 41,
+     "none_given_an_intent": 3,
+     "precision": 0.905
+    },
+    {
+     "p_min": 0.8,
+     "noul_min": 0.7,
+     "with_intent_right": 51,
+     "with_intent_wrong": 4,
+     "with_intent_left_out": 57,
+     "none_given_an_intent": 0,
+     "precision": 0.927
+    }
+   ],
+   "misses": [
+    {
+     "call_id": "tiingo.com|GET /tiingo/crypto/prices",
+     "rules": "blockchain.spot_price",
+     "jev": "blockchain.market_intel",
+     "p": 0.565,
+     "agree": true,
+     "any_fits": 0.2
+    },
+    {
+     "call_id": "coingecko.com|GET /coins/{}/market_chart",
+     "rules": "blockchain.spot_price",
+     "jev": "blockchain.market_intel",
+     "p": 0.51,
+     "agree": true,
+     "any_fits": 0.55
+    },
+    {
+     "call_id": "coingecko.com|GET /coins/{}",
+     "rules": "blockchain.token_research",
+     "jev": "blockchain.market_intel",
+     "p": 0.465,
+     "agree": true,
+     "any_fits": 0.6
+    },
+    {
+     "call_id": "coingecko.com|GET /search",
+     "rules": "blockchain.token_research",
+     "jev": "blockchain.market_intel",
+     "p": 0.61,
+     "agree": true,
+     "any_fits": 0.45
+    },
+    {
+     "call_id": "wiza.co|GET /meta/location_autocomplete",
+     "rules": "identity.company_enrich",
+     "jev": "maps.places",
+     "p": 0.505,
+     "agree": true,
+     "any_fits": 0.17
+    },
+    {
+     "call_id": "findymail.com|GET /intellimatch/status",
+     "rules": "identity.company_enrich",
+     "jev": "identity.person_search",
+     "p": 0.265,
+     "agree": true,
+     "any_fits": 0.07
+    },
+    {
+     "call_id": "corpoapi.com|POST /verify",
+     "rules": "identity.company_enrich",
+     "jev": "gov.records",
+     "p": 0.98,
+     "agree": true,
+     "any_fits": 0.89
+    },
+    {
+     "call_id": "aviato.co|GET /company/employees",
+     "rules": "identity.person_search",
+     "jev": "identity.company_enrich",
+     "p": 0.78,
+     "agree": true,
+     "any_fits": 0.22
+    },
+    {
+     "call_id": "justoneapi.com|GET /xiaohongshu-pgy/api/pgy/content_square/search_note_v2/v1",
+     "rules": "social.influencer_search",
+     "jev": "social.social_data",
+     "p": 0.97,
+     "agree": true,
+     "any_fits": 0.47
+    },
+    {
+     "call_id": "justoneapi.com|GET /qq-huxuan/cgi-bin/advertiser/mp_publisher/search/v1",
+     "rules": "social.influencer_search",
+     "jev": "social.social_data",
+     "p": 0.55,
+     "agree": true,
+     "any_fits": 0.18
+    },
+    {
+     "call_id": "justoneapi.com|GET /xiaohongshu-pgy/api/solar/kol/get_similar_kol/v1",
+     "rules": "social.influencer_search",
+     "jev": "social.social_data",
+     "p": 0.575,
+     "agree": false,
+     "any_fits": 0.5
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/airbnb-listing",
+     "rules": "travel.lodging",
+     "jev": "web.scrape",
+     "p": 0.375,
+     "agree": false,
+     "any_fits": 0.52
+    },
+    {
+     "call_id": "crawl4ai.com|POST /scrape/jobs",
+     "rules": "web.scrape",
+     "jev": "web.crawl",
+     "p": 0.86,
+     "agree": true,
+     "any_fits": 0.75
+    },
+    {
+     "call_id": "diffbot.com|POST /crawl",
+     "rules": "web.scrape",
+     "jev": "web.crawl",
+     "p": 0.995,
+     "agree": true,
+     "any_fits": 0.95
+    },
+    {
+     "call_id": "crawl4ai.com|GET /tools/jobs/{}/results",
+     "rules": "web.scrape",
+     "jev": "web.crawl",
+     "p": 0.52,
+     "agree": true,
+     "any_fits": 0.39
+    },
+    {
+     "call_id": "serper.dev|POST /scholar",
+     "rules": "web.search",
+     "jev": "science.literature_search",
+     "p": 0.96,
+     "agree": true,
+     "any_fits": 0.79
+    },
+    {
+     "call_id": "dataforseo.com|POST /backlinks/referring_domains/live",
+     "rules": null,
+     "jev": "web.search",
+     "p": 0.345,
+     "agree": false,
+     "any_fits": 0.11
+    },
+    {
+     "call_id": "scrapecreators.com|GET /spotify/album",
+     "rules": null,
+     "jev": "media.podcast_lookup",
+     "p": 0.29,
+     "agree": false,
+     "any_fits": 0.09
+    },
+    {
+     "call_id": "dataforseo.com|POST /ai_optimization/llm_mentions/target_metrics/live",
+     "rules": null,
+     "jev": "ai.web_research",
+     "p": 0.575,
+     "agree": true,
+     "any_fits": 0.11
+    },
+    {
+     "call_id": "mapsdata.ai|POST /jobs/{}/cancel",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.93,
+     "agree": true,
+     "any_fits": 0.08
+    },
+    {
+     "call_id": "piapi.ai|GET /task/{}",
+     "rules": null,
+     "jev": "compute.code_execute",
+     "p": 0.32,
+     "agree": true,
+     "any_fits": 0.1
+    },
+    {
+     "call_id": "moltsets.com|POST /business_email_to_sha256",
+     "rules": null,
+     "jev": "identity.person_search",
+     "p": 0.315,
+     "agree": false,
+     "any_fits": 0.24
+    },
+    {
+     "call_id": "dataforseo.com|POST /ai_optimization/llm_mentions/top_mentioned_brand_categories_lite/live",
+     "rules": null,
+     "jev": "ai.web_research",
+     "p": 0.475,
+     "agree": true,
+     "any_fits": 0.14
+    },
+    {
+     "call_id": "tinyfish.ai|GET /runs/{}/steps/{}/screenshot",
+     "rules": null,
+     "jev": "web.screenshot",
+     "p": 0.56,
+     "agree": true,
+     "any_fits": 0.11
+    },
+    {
+     "call_id": "dansugc.com|GET /broll/filters",
+     "rules": null,
+     "jev": "commerce.product_catalog",
+     "p": 0.74,
+     "agree": true,
+     "any_fits": 0.22
+    },
+    {
+     "call_id": "tinyfish.ai|POST /runs/{}/cancel",
+     "rules": null,
+     "jev": "compute.code_execute",
+     "p": 0.58,
+     "agree": true,
+     "any_fits": 0.07
+    },
+    {
+     "call_id": "litescrape.com|GET /google/play/movies",
+     "rules": null,
+     "jev": "media.movie_lookup",
+     "p": 0.87,
+     "agree": true,
+     "any_fits": 0.31
+    },
+    {
+     "call_id": "orbisearch.com|POST /content-spam-check",
+     "rules": null,
+     "jev": "ai.moderate_content",
+     "p": 0.72,
+     "agree": true,
+     "any_fits": 0.24
+    },
+    {
+     "call_id": "x.com|POST /2/chat/conversations/group/initialize",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.57,
+     "agree": true,
+     "any_fits": 0.09
+    },
+    {
+     "call_id": "scrapecreators.com|GET /linkedin/ads/search",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.75,
+     "agree": true,
+     "any_fits": 0.35
+    },
+    {
+     "call_id": "dansugc.com|GET /broll/{}",
+     "rules": null,
+     "jev": "commerce.product_catalog",
+     "p": 0.705,
+     "agree": true,
+     "any_fits": 0.16
+    },
+    {
+     "call_id": "hirebase.org|POST /jobs/salary-benchmark",
+     "rules": null,
+     "jev": "data.job_search",
+     "p": 0.855,
+     "agree": true,
+     "any_fits": 0.21
+    },
+    {
+     "call_id": "crawl4ai.com|GET /monitors/agents/{}",
+     "rules": null,
+     "jev": "agent.paid_api_preflight",
+     "p": 0.275,
+     "agree": true,
+     "any_fits": 0.08
+    },
+    {
+     "call_id": "facebook|POST /{}/feed",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 1.0,
+     "agree": true,
+     "any_fits": 0.28
+    },
+    {
+     "call_id": "treg|POST /google.keywords.trends",
+     "rules": null,
+     "jev": "ai.web_research",
+     "p": 0.505,
+     "agree": true,
+     "any_fits": 0.09
+    },
+    {
+     "call_id": "scrapegraphai.com|POST /monitor",
+     "rules": null,
+     "jev": "web.screenshot",
+     "p": 0.49,
+     "agree": true,
+     "any_fits": 0.25
+    },
+    {
+     "call_id": "adyntel.com|POST /facebook",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.97,
+     "agree": true,
+     "any_fits": 0.39
+    },
+    {
+     "call_id": "scrapecreators.com|GET /spotify/track",
+     "rules": null,
+     "jev": "media.podcast_lookup",
+     "p": 0.295,
+     "agree": false,
+     "any_fits": 0.08
+    },
+    {
+     "call_id": "limadata.com|POST /find/audience_identifiers",
+     "rules": null,
+     "jev": "identity.person_search",
+     "p": 0.595,
+     "agree": true,
+     "any_fits": 0.27
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/producthunt-today-detailed",
+     "rules": null,
+     "jev": "web.crawl",
+     "p": 0.415,
+     "agree": true,
+     "any_fits": 0.56
+    },
+    {
+     "call_id": "x.com|POST /2/articles/{}/publish",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.905,
+     "agree": true,
+     "any_fits": 0.08
+    },
+    {
+     "call_id": "dataforseo.com|POST /backlinks/bulk_ranks/live",
+     "rules": null,
+     "jev": "web.search",
+     "p": 0.505,
+     "agree": true,
+     "any_fits": 0.1
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/wikipedia-search",
+     "rules": null,
+     "jev": "web.search",
+     "p": 0.63,
+     "agree": true,
+     "any_fits": 0.37
+    },
+    {
+     "call_id": "hirebase.org|POST /jobs/insights",
+     "rules": null,
+     "jev": "data.job_search",
+     "p": 0.955,
+     "agree": true,
+     "any_fits": 0.23
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/watch",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.51,
+     "agree": false,
+     "any_fits": 0.4
+    },
+    {
+     "call_id": "dataforseo.com|POST /ai_optimization/llm_mentions/target_metrics_lite/live",
+     "rules": null,
+     "jev": "ai.web_research",
+     "p": 0.475,
+     "agree": true,
+     "any_fits": 0.1
+    },
+    {
+     "call_id": "cloro.dev|POST /monitor/google/goto",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.465,
+     "agree": true,
+     "any_fits": 0.21
+    },
+    {
+     "call_id": "litescrape.com|GET /google/play/product",
+     "rules": null,
+     "jev": "media.movie_lookup",
+     "p": 0.625,
+     "agree": true,
+     "any_fits": 0.29
+    },
+    {
+     "call_id": "perplexity.ai|POST /agent/{}/cancel",
+     "rules": null,
+     "jev": "ai.web_research",
+     "p": 0.725,
+     "agree": true,
+     "any_fits": 0.09
+    },
+    {
+     "call_id": "dataforseo.com|POST /business_data/trustpilot/reviews/task_post",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.625,
+     "agree": true,
+     "any_fits": 0.4
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/stackoverflow-questions",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.61,
+     "agree": true,
+     "any_fits": 0.24
+    },
+    {
+     "call_id": "dansugc.com|GET /broll/purchases",
+     "rules": null,
+     "jev": "commerce.product_catalog",
+     "p": 0.34,
+     "agree": true,
+     "any_fits": 0.12
+    },
+    {
+     "call_id": "upspring.ai|GET /advertisers/{}/similar",
+     "rules": null,
+     "jev": "commerce.competitive_landscape",
+     "p": 0.34,
+     "agree": true,
+     "any_fits": 0.14
+    },
+    {
+     "call_id": "seranking.com|GET /domain/overview/db",
+     "rules": null,
+     "jev": "web.search",
+     "p": 0.485,
+     "agree": true,
+     "any_fits": 0.11
+    },
+    {
+     "call_id": "tinyfish.ai|GET /runs/{}/steps/{}/html",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.505,
+     "agree": true,
+     "any_fits": 0.09
+    },
+    {
+     "call_id": "scrapecreators.com|GET /spotify/search",
+     "rules": null,
+     "jev": "media.podcast_lookup",
+     "p": 0.59,
+     "agree": true,
+     "any_fits": 0.09
+    },
+    {
+     "call_id": "tinyfish.ai|GET /runs/{}",
+     "rules": null,
+     "jev": "compute.code_execute",
+     "p": 0.455,
+     "agree": true,
+     "any_fits": 0.07
+    },
+    {
+     "call_id": "instagram|POST /{}/media",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.99,
+     "agree": true,
+     "any_fits": 0.23
+    },
+    {
+     "call_id": "litescrape.com|GET /apple/app-store/product",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.355,
+     "agree": false,
+     "any_fits": 0.14
+    },
+    {
+     "call_id": "amazoncom|alexandria products/reviews",
+     "rules": null,
+     "jev": "agent.marketplace",
+     "p": 0.765,
+     "agree": true,
+     "any_fits": 0.59
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/producthunt-product",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.44,
+     "agree": true,
+     "any_fits": 0.23
+    },
+    {
+     "call_id": "instagram|GET /{}/insights",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.95,
+     "agree": true,
+     "any_fits": 0.49
+    },
+    {
+     "call_id": "openmart.com|POST /deny-rules/check",
+     "rules": null,
+     "jev": "gov.compliance_screen",
+     "p": 0.655,
+     "agree": true,
+     "any_fits": 0.19
+    },
+    {
+     "call_id": "apify.com|POST /actors/s-r~tiktok-ads-library/run-sync-get-dataset-items",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.665,
+     "agree": true,
+     "any_fits": 0.68
+    },
+    {
+     "call_id": "postiz.com|POST /posts",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.99,
+     "agree": true,
+     "any_fits": 0.13
+    },
+    {
+     "call_id": "googleanalytics|POST /properties/{}/datastreams/{}/measurementprotocolsecrets",
+     "rules": null,
+     "jev": "devtools.generate_secret",
+     "p": 0.965,
+     "agree": true,
+     "any_fits": 0.08
+    },
+    {
+     "call_id": "tinyfish.ai|POST /automation/run-async",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.435,
+     "agree": false,
+     "any_fits": 0.23
+    },
+    {
+     "call_id": "googleanalytics|POST /properties/{}/conversionevents",
+     "rules": null,
+     "jev": "devtools.webhook_tools",
+     "p": 0.365,
+     "agree": true,
+     "any_fits": 0.05
+    },
+    {
+     "call_id": "justoneapi.com|GET /douyin-ec/get-item-comments/v1",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.885,
+     "agree": true,
+     "any_fits": 0.62
+    },
+    {
+     "call_id": "dataforseo.com|POST /business_data/trustpilot/search/task_post",
+     "rules": null,
+     "jev": "web.search",
+     "p": 0.35,
+     "agree": true,
+     "any_fits": 0.27
+    },
+    {
+     "call_id": "tikhub.io|GET /tiktok/shop/web/fetch_product_reviews_v2",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.865,
+     "agree": true,
+     "any_fits": 0.35
+    },
+    {
+     "call_id": "harvestapi.io|GET /linkedin/ad-search",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.905,
+     "agree": true,
+     "any_fits": 0.23
+    },
+    {
+     "call_id": "x.com|GET /2/users/{}/bookmarks/folders/{}",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 1.0,
+     "agree": true,
+     "any_fits": 0.54
+    },
+    {
+     "call_id": "adyntel.com|POST /linkedin-keyword-search",
+     "rules": null,
+     "jev": "social.social_data",
+     "p": 0.83,
+     "agree": true,
+     "any_fits": 0.29
+    },
+    {
+     "call_id": "crawl4ai.com|POST /tools/producthunt-today",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.8,
+     "agree": true,
+     "any_fits": 0.67
+    },
+    {
+     "call_id": "scrapegraphai.com|POST /monitor/{}/pause",
+     "rules": null,
+     "jev": "web.scrape",
+     "p": 0.665,
+     "agree": true,
+     "any_fits": 0.1
+    }
+   ]
+  }
+ }
+}
