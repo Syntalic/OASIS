@@ -1,4 +1,5 @@
 import { endpointId } from "../core/id.js";
+import { providerKeyOf, sourceTextOf } from "../core/provider-key.js";
 import { rankEndpointsNeutral, scoreEndpointNeutral } from "./score-endpoint.js";
 import type { CapabilityIntent, EndpointRecord, SatisfiesRef } from "../core/types.js";
 import {
@@ -352,9 +353,10 @@ export function pickDiverseStepEndpoint(
   if (!ranked.length) return undefined;
   const matchesSource = (e: EndpointRecord): boolean =>
     sourceTokens.length > 0 &&
-    sourceTokens.some((s) => `${e.origin} ${e.path ?? ""}`.toLowerCase().includes(s));
-  // 1) fresh endpoint AND (fresh host OR it is the user's named source)
-  for (const e of ranked) if (!usedIds.has(e.id) && (!usedHosts.has(e.origin) || matchesSource(e))) return e;
+    sourceTokens.some((s) => sourceTextOf(e).includes(s));
+  // 1) fresh endpoint AND (fresh provider OR it is the user's named source). A provider is the host, or
+  //    the vendor for a catalog listing (see providerKeyOf); callers add providerKeyOf(e) to usedHosts.
+  for (const e of ranked) if (!usedIds.has(e.id) && (!usedHosts.has(providerKeyOf(e)) || matchesSource(e))) return e;
   // 2) at minimum, never repeat the literal same endpoint
   for (const e of ranked) if (!usedIds.has(e.id)) return e;
   // 3) unavoidable collision — keep the best
@@ -418,7 +420,7 @@ export function resolveWorkflowStep(
         qualityScore(ep, DEFAULT_QUALITY_WEIGHT) +
         priceOutlierGuard(ep, median, DEFAULT_PRICE_OUTLIER_PENALTY);
       const cos = semanticOf ? Math.max(0, semanticOf(ep) ?? 0) : 0;
-      const url = `${ep.origin} ${ep.path ?? ""}`.toLowerCase();
+      const url = sourceTextOf(ep);
       const srcBonus = srcSet.length && srcSet.some((s) => url.includes(s)) ? sourceWeight : 0;
       return { ep, score: baseScale * base + semanticWeight * cos + srcBonus };
     })

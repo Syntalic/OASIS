@@ -196,3 +196,19 @@ test("backward-compat: endpoint without payment_verified field passes unchanged"
   assert.ok(!r.flags.includes("payment-verified"), "should not have payment-verified flag");
   assert.ok(!r.flags.includes("payment-unverified"), "should not have payment-unverified flag");
 });
+
+test("catalog listings: passes a thin listing the structural gate would drop", () => {
+  const thin = {
+    id: "a".repeat(64), origin: "https://treg.to", method: "GET" as const, path: "/call/x", summary: "x",
+    payment: { paid: true, rails: [] }, search_text: "x", built_at: "2026-12-11T00:00:00.000Z",
+  };
+  assert.equal(gradeEndpoint(thin).verdict, "drop");
+  const listing = {
+    ...thin,
+    catalog: {
+      catalog: "treg" as const, listing_id: "x", vendor: "v", call_id: "v|GET /x", catalogs: ["treg" as const],
+      call: { via: "http" as const, how: "GET https://treg.to/call/x", address: { tool: "x" }, paid_from: ["account" as const] },
+    },
+  };
+  assert.equal(gradeEndpoint(listing).verdict, "pass");
+});

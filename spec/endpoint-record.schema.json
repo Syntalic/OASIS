@@ -50,7 +50,7 @@
     "openapi_url": { "type": "string", "format": "uri" },
     "input_schema_ref": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
     "output_schema_ref": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-    "schema_source": { "type": "string", "enum": ["openapi", "bazaar"] },
+    "schema_source": { "type": "string", "enum": ["openapi", "bazaar", "catalog"] },
     "schema_captured_at": { "type": "string", "format": "date-time" },
     "schema_truncated": { "type": "boolean" },
     "payment_verified": { "enum": ["verified", "contradicted", "unknown"] },
@@ -90,9 +90,57 @@
         "pay_tos": { "type": "array", "items": { "type": "string" } }
       }
     },
+    "catalog": { "$ref": "#/$defs/CatalogListing" },
     "built_at": { "type": "string", "format": "date-time" }
   },
   "$defs": {
+    "CatalogListing": {
+      "type": "object",
+      "description": "Set when the record is one catalog's listing (Treg, Orthogonal, Monid, Alexandria): how to call and pay for it, the vendor call it shares with other catalogs, and its default/rank among them. Every listing is kept; a default is a pick, not a filter.",
+      "additionalProperties": false,
+      "required": ["catalog", "listing_id", "vendor", "call_id", "catalogs", "call"],
+      "properties": {
+        "catalog": { "enum": ["treg", "orthogonal", "monid", "alexandria"] },
+        "listing_id": { "type": "string" },
+        "vendor": { "type": "string" },
+        "call_id": { "type": "string" },
+        "catalogs": { "type": "array", "items": { "enum": ["treg", "orthogonal", "monid", "alexandria"] }, "minItems": 1 },
+        "jobs": { "type": "array", "items": { "type": "string" } },
+        "call": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["via", "how", "address", "paid_from"],
+          "properties": {
+            "via": { "enum": ["http", "cli", "mcp"] },
+            "how": { "type": "string" },
+            "also": { "type": "array", "items": { "type": "string" } },
+            "address": { "type": "object", "additionalProperties": { "type": "string" } },
+            "paid_from": { "type": "array", "items": { "enum": ["wallet", "account", "credits"] }, "minItems": 1 },
+            "note": { "type": "string" }
+          }
+        },
+        "catalog_url": { "type": "string" },
+        "unit_class": { "type": "string" },
+        "unit": { "type": "string" },
+        "usd_per_unit": { "type": "number", "minimum": 0 },
+        "usd_min_call": { "type": "number", "minimum": 0 },
+        "is_default": { "type": "boolean" },
+        "rank": { "type": "integer", "minimum": 1 },
+        "score": { "type": "number" },
+        "blocked": { "type": "string" },
+        "intent_seed": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["intents", "from"],
+          "properties": {
+            "intents": { "type": "array", "items": { "type": "string" } },
+            "from": { "enum": ["job", "jev"] },
+            "note": { "type": "string" }
+          }
+        },
+        "intent_candidate": { "type": "string" }
+      }
+    },
     "EndpointFacets": {
       "type": "object",
       "additionalProperties": false,

@@ -65,13 +65,21 @@ export interface IngestOptions {
    *  + writes the bundle WITHOUT any network crawl. Used to re-apply gate/binding changes
    *  to an existing crawl (the gate + binder are post-crawl transforms). */
   snapshotPath?: string;
+  /** Build from the four curated catalogs (the research tables in this dir) instead of crawling.
+   *  The default source since 2026-12-11; see src/ingest/catalogs.ts. */
+  catalogsDir?: string;
   bazaarMaxPages?: number;
   enrichLimit?: number;
   enrichConcurrency?: number;
 }
 
 /** Gate a merged record set → IndexBundle, write index.json + endpoints.json, return it. */
-async function gateAndWrite(merged: EndpointRecord[], outputDir: string, built: string): Promise<IndexBundle> {
+async function gateAndWrite(
+  merged: EndpointRecord[],
+  outputDir: string,
+  built: string,
+  sources: IndexBundle["sources"] = [{ name: "federated-ingest", path: "discover", endpoints: 0 }],
+): Promise<IndexBundle> {
   const passing = merged.filter((e) => gradeEndpoint(e).verdict === "pass");
   const passOrigins = new Set(passing.map((e) => e.origin));
   console.error(`ingest: ${merged.length} records → ${passing.length} PASS`);
@@ -79,7 +87,7 @@ async function gateAndWrite(merged: EndpointRecord[], outputDir: string, built: 
     index_version: INDEX_VERSION,
     spec_version: SPEC_VERSION,
     built_at: built,
-    sources: [{ name: "federated-ingest", path: "discover", endpoints: passing.length }],
+    sources: sources.map((s) => (s.name === "federated-ingest" ? { ...s, endpoints: passing.length } : s)),
     stats: { providers: 0, endpoints: passing.length, capabilities: 0, origins: passOrigins.size },
     endpoints: passing,
     capabilities: [],
@@ -138,6 +146,17 @@ export async function runIngest(opts: IngestOptions): Promise<IndexBundle> {
     // Carry forward the prior schemas.json so the snapshot records' schema refs don't dangle.
     await writeSchemaStore(snap, {}, opts.outputDir);
     return snap;
+  }
+
+  if (opts.catalogsDir) {
+    const { buildCatalogRecords } = await import("./catalogs.js");
+    const cat = await buildCatalogRecords(opts.catalogsDir, built);
+    console.error(`ingest: catalogs ${JSON.stringify(cat.stats)}`);
+    const bundle = await gateAndWrite(cat.records, opts.outputDir, built, [
+      { name: "catalogs", path: opts.catalogsDir, endpoints: cat.records.length },
+    ]);
+    await writeSchemas(assembleSchemaStore(bundle.endpoints, cat.schemas.toObject(), {}), opts.outputDir);
+    return bundle;
   }
 
   const conc = opts.enrichConcurrency ?? 16;

@@ -13,6 +13,8 @@ export interface GateEndpoint {
   id?: string;
   endpoint_id?: string;
   origin?: string;
+  /** Catalog listings are vouched for by their catalog and never probed (scripts/build-health.mjs). */
+  catalog?: unknown;
 }
 
 export interface HealthGate {
@@ -32,7 +34,7 @@ export function makeHealthGate(sidecar: HealthSidecar | null | undefined, opts: 
   return {
     enabled,
     isDead(ep: GateEndpoint): boolean {
-      if (!enabled || !sidecar) return false;
+      if (!enabled || !sidecar || ep.catalog) return false;
       const id = ep.id ?? ep.endpoint_id;
       if (id && deadIds.has(id)) return true;
       return ep.origin != null && sidecar.hosts?.[ep.origin]?.verdict === "dead";

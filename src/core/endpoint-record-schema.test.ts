@@ -37,3 +37,23 @@ describe("endpoint-record schema", () => {
     assert.equal(validator()({ ...base, schema_source: "made-up" }), false);
   });
 });
+
+describe("endpoint-record schema: catalog listings", () => {
+  const listing = {
+    catalog: "treg", listing_id: "adyntel.google.ads.transparency", vendor: "adyntel.com",
+    call_id: "adyntel.com|POST /google-ads", catalogs: ["treg", "alexandria"],
+    call: { via: "http", how: "POST https://treg.to/call/adyntel.google.ads.transparency", address: { tool: "adyntel.google.ads.transparency" }, paid_from: ["account", "wallet"] },
+    usd_min_call: 0.022, unit_class: "call", is_default: true, rank: 1,
+    intent_seed: { intents: ["social.ad_library"], from: "job" },
+  };
+  it("accepts a catalog listing", () => {
+    const v = validator();
+    assert.ok(v({ ...base, schema_source: "catalog", catalog: listing }), JSON.stringify(v.errors));
+  });
+  it("rejects an unknown catalog", () => {
+    assert.equal(validator()({ ...base, catalog: { ...listing, catalog: "nope" } }), false);
+  });
+  it("rejects a listing with no way to pay", () => {
+    assert.equal(validator()({ ...base, catalog: { ...listing, call: { ...listing.call, paid_from: [] } } }), false);
+  });
+});

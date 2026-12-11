@@ -58,6 +58,9 @@ async function probe(url, method) {
 // group by host, pick up to PER_HOST endpoints (param-free first) per host
 const byHost = new Map();
 for (const e of B.endpoints) {
+  // Catalog listings are vouched for by their catalog: Monid and Alexandria addresses are not URLs,
+  // and a probe of treg.to or mono.orthogonal.com says nothing about the vendor behind a listing.
+  if (e.catalog) continue;
   if (!byHost.has(e.origin)) byHost.set(e.origin, []);
   byHost.get(e.origin).push(e);
 }

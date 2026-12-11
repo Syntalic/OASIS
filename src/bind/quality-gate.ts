@@ -186,6 +186,9 @@ export function gradeStructural(ep: EndpointRecord): GateResult {
 }
 
 export function gradeEndpoint(ep: EndpointRecord): GateResult {
+  // A catalog listing was curated by its catalog, and every listing is kept: the gate never drops
+  // one (a default among a call's listings is a pick, not a filter). Completeness still ranks.
+  if (ep.catalog) return { verdict: "pass", reasons: [], flags: ["catalog"], completeness: completeness(ep) };
   const structural = gradeStructural(ep);
   if (structural.verdict === "drop") return structural;
 

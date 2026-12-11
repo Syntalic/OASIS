@@ -306,8 +306,10 @@ program
 
 program
   .command("ingest")
-  .description("Federated discovery + enrichment + gate → dist/index.json (pre-binding)")
+  .description("Catalog listings (Treg, Orthogonal, Monid, Alexandria) → dist/index.json (pre-binding). --crawl runs the old federated crawl instead.")
   .option("-o, --output <dir>", "Output directory", path.join(PACKAGE_ROOT, "dist"))
+  .option("--catalogs <dir>", "Research tables to read the catalogs from", path.join(PACKAGE_ROOT, ".oasis-research"))
+  .option("--crawl", "Use the federated crawl (CDP Bazaar, mpp.dev, pay.sh, x402scan) instead of the catalogs")
   .option("--snapshot <file>", "Rebuild from a saved merged-record snapshot (skip the network crawl) — re-gates + writes the bundle")
   .option("--bazaar-max-pages <n>", "Limit Bazaar pages (debug)")
   .option("--enrich-limit <n>", "Limit origins enriched (debug)")
@@ -317,6 +319,7 @@ program
       outputDir: opts.output,
       builtAt: new Date().toISOString(),
       snapshotPath: opts.snapshot,
+      catalogsDir: opts.crawl || opts.snapshot ? undefined : opts.catalogs,
       bazaarMaxPages: opts.bazaarMaxPages ? Number(opts.bazaarMaxPages) : undefined,
       enrichLimit: opts.enrichLimit ? Number(opts.enrichLimit) : undefined,
       enrichConcurrency: Number(opts.concurrency),

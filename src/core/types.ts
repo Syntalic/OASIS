@@ -237,6 +237,62 @@ export interface UsageSnapshot {
   pay_tos?: string[];
 }
 
+/** The four curated catalogs OASIS indexes (2026-12-11): every listing is kept, one per catalog row. */
+export type CatalogId = "treg" | "orthogonal" | "monid" | "alexandria";
+
+/** How an agent places a catalog listing's call and pays for it. */
+export interface CatalogCall {
+  /** Where the call goes: an HTTP URL (Treg, Orthogonal), the Monid CLI, or Firecrawl's Alexandria tool. */
+  via: "http" | "cli" | "mcp";
+  /** A ready-to-adapt call line or tool call (fill in the inputs). */
+  how: string;
+  /** Other ways in, when the catalog offers more than one (CLI, MCP tool, HTTP). */
+  also?: string[];
+  /** The listing's address inside its catalog: a Treg tool id, a Monid provider and endpoint,
+   *  an Alexandria provider and capability, or an Orthogonal pay path. */
+  address: Record<string, string>;
+  /** Who pays: a stablecoin wallet over x402/MPP, a prepaid catalog account, or catalog credits. */
+  paid_from: Array<"wallet" | "account" | "credits">;
+  /** A caveat about placing the call (e.g. listed in a catalog's source but not live in it). */
+  note?: string;
+}
+
+/** One catalog's row for a vendor call, with what OASIS learned about it. */
+export interface CatalogListing {
+  catalog: CatalogId;
+  /** The catalog's own id for the row. */
+  listing_id: string;
+  /** The vendor that serves the call (a domain where known). */
+  vendor: string;
+  /** One upstream operation, shared by every catalog that lists it ("vendor|METHOD /path"). */
+  call_id: string;
+  /** The catalogs that list this call; one entry means only this catalog sells it. */
+  catalogs: CatalogId[];
+  /** Treg capability labels (platform.object.action) this listing does, across vendors. */
+  jobs?: string[];
+  call: CatalogCall;
+  catalog_url?: string;
+  /** Price per unit, normalized to USD; `unit_class` says what a unit is (call, item, input, credit...). */
+  unit_class?: string;
+  unit?: string;
+  usd_per_unit?: number;
+  /** The smallest charge for one call, in USD. */
+  usd_min_call?: number;
+  /** True for the listing picked as this call's default. The others stay listed. */
+  is_default?: boolean;
+  /** Rank among the call's ranked listings (1 is the default); absent when the listing is blocked. */
+  rank?: number;
+  score?: number;
+  /** Why the listing could not be ranked: undocumented, not_per_call, no_price, task_handle. */
+  blocked?: string;
+  /** Categories seeded before the semantic binder runs: from the reviewed job table, or from Jev
+   *  (TypeSafe's judgment model) for calls with no job. An empty list from the job table means the
+   *  job was reviewed and fits no category (e.g. managing the caller's own account). */
+  intent_seed?: { intents: string[]; from: "job" | "jev"; note?: string };
+  /** A lower-confidence category Jev proposed; the binder decides. */
+  intent_candidate?: string;
+}
+
 export interface EndpointRecord {
   id: string;
   origin: string;
@@ -270,7 +326,7 @@ export interface EndpointRecord {
   /** sha256 ref into dist/schemas.json for the normalized output (2xx) schema. */
   output_schema_ref?: string;
   /** Which crawled source the schema came from. */
-  schema_source?: "openapi" | "bazaar";
+  schema_source?: "openapi" | "bazaar" | "catalog";
   /** When the schema was captured (advisory freshness). */
   schema_captured_at?: string;
   /** True when the source schema exceeded the size/depth cap and was dropped. */
@@ -292,6 +348,9 @@ export interface EndpointRecord {
    * Materialized by applyBindings; optional — most endpoints have none.
    */
   field_maps?: FieldMap[];
+  /** Set when the record is a catalog listing (Treg, Orthogonal, Monid, Alexandria): how to call
+   *  and pay for it, the call it shares with other catalogs, and its default/rank among them. */
+  catalog?: CatalogListing;
   built_at: string;
 }
 
@@ -381,5 +440,5 @@ export interface SearchHit {
   provider_fqn?: string;
   input_schema_ref?: string;
   output_schema_ref?: string;
-  schema_source?: "openapi" | "bazaar";
+  schema_source?: "openapi" | "bazaar" | "catalog";
 }
