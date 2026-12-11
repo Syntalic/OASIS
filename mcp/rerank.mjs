@@ -4,15 +4,28 @@
 // eval/catalog/label.py), and the call's text is built the same way, so discover's order is the key's.
 // Needs AI_GATEWAY_API_KEY; without it, or when the gateway fails, discover keeps the vector order.
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 
 const GATEWAY = "https://ai-gateway.vercel.sh/v4/ai/evaluation-model";
 const QUESTION = JSON.parse(readFileSync(new URL("./jev-does-task.json", import.meta.url), "utf8"));
 const CACHE_MAX = 20000;
-const cache = new Map(); // `${task}\t${call_id}` -> probability
+const MAX_TASK_CHARS = 500; // a longer query is not reranked: every character is paid for once per call
+const cache = new Map(); // sha1(task) + call_id -> probability; the hash keeps each entry small
 let spent = 0;
+// Spend cap per clock hour (OASIS_RERANK_MAX_USD_HOUR, default $1, about 1,600 queries): past it, discover
+// keeps the vector order until the hour turns, so a flood of queries cannot run up the gateway bill.
+let hour = -1, hourSpent = 0;
+const hourBudget = () => Number(process.env.OASIS_RERANK_MAX_USD_HOUR ?? "1");
+const thisHour = () => Math.floor(Date.now() / 3600e3);
 
-export const rerankAvailable = () => !!process.env.AI_GATEWAY_API_KEY && process.env.OASIS_RERANK !== "0";
+export function rerankAvailable(task) {
+  if (!process.env.AI_GATEWAY_API_KEY || process.env.OASIS_RERANK === "0") return false;
+  if (task != null && String(task).length > MAX_TASK_CHARS) return false;
+  if (thisHour() !== hour) { hour = thisHour(); hourSpent = 0; }
+  return hourSpent < hourBudget();
+}
 export const rerankSpend = () => spent;
+const cacheKey = (task, callId) => createHash("sha1").update(task).digest("hex") + "\t" + callId;
 
 // What the reranker (and the answer key) reads for one listing: its longest description, as the catalog
 // lists it. A call sold by several catalogs is read through its longest listing.
@@ -51,7 +64,9 @@ async function ask(task, call, signal) {
   const j = await res.json();
   const p = j?.answers?.does_task?.probability;
   if (typeof p !== "number") throw new Error("gateway answer has no probability");
-  spent += Number(j?.providerMetadata?.gateway?.cost ?? 0);
+  const cost = Number(j?.providerMetadata?.gateway?.cost ?? 0);
+  spent += cost;
+  hourSpent += cost;
   return p;
 }
 
@@ -61,7 +76,7 @@ export async function judgeCalls(task, calls, { timeoutMs = 3000 } = {}) {
   const out = new Map();
   const todo = [];
   for (const c of calls) {
-    const k = `${task}\t${c.call_id}`;
+    const k = cacheKey(task, c.call_id);
     if (cache.has(k)) out.set(c.call_id, cache.get(k));
     else todo.push(c);
   }
@@ -72,7 +87,7 @@ export async function judgeCalls(task, calls, { timeoutMs = 3000 } = {}) {
   clearTimeout(timer);
   answers.forEach((a, i) => {
     if (a.status !== "fulfilled") return;
-    const k = `${task}\t${todo[i].call_id}`;
+    const k = cacheKey(task, todo[i].call_id);
     cache.set(k, a.value);
     if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
     out.set(todo[i].call_id, a.value);

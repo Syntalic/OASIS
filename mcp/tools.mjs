@@ -243,8 +243,8 @@ const rankCfg = () => ({
 // off). top: how many distinct calls Jev reads; yes: the probability at which a call counts as doing the task
 // (the answer key's cutoff, eval/catalog/spot-check.md); drop: calls under it are left out.
 const rerankCfg = () => ({
-  on: rerankAvailable(),
-  top: envNum("OASIS_RERANK_TOP", "25"), // 25 calls: about $0.0006 and 0.3 s a query, in parallel
+  on: (task) => rerankAvailable(task),
+  top: Math.min(envNum("OASIS_RERANK_TOP", "25"), 50), // 25 calls: about $0.0006 and 0.3 s a query, in parallel
   timeoutMs: envNum("OASIS_RERANK_TIMEOUT_MS", "3000"),
   yes: envNum("OASIS_RERANK_YES", "0.5"),
   drop: envNum("OASIS_RERANK_DROP", "0.3"),
@@ -283,7 +283,7 @@ const TOOLS = [
         query: { type: "string", description: "The task in natural language." },
         finding: { type: "string", description: "What you just learned from the last endpoint you called — plain text; pass it on every follow-up call to get cross-domain next steps about what you now hold." },
         entities: { type: "array", description: "Typed entities you hold (structured alternative to `finding`, for programmatic callers).", items: ENTITY_ITEMS },
-        limit: { type: "number", description: "Max endpoints (default 12)." },
+        limit: { type: "number", description: "Max endpoints (default 12, at most 50)." },
         include_schema: { type: "boolean", description: "Inline each endpoint's full input/output JSON Schema (default false — only content-addressed refs are returned; fetch the full schema at the schema step via `oasis_schema`)." },
       },
       required: ["query"],
@@ -618,6 +618,7 @@ function buildRecommendedWorkflows(queryVec, query) {
 // makes ONE call and gets "here's an endpoint, and here's what you can do next".
 async function oasisDiscover({ query, finding, entities, limit = 12, include_schema = false }) {
   if (!query || !String(query).trim()) return { error: "query is required" };
+  limit = Math.min(Math.max(1, Math.trunc(Number(limit)) || 12), 50);
   const hits = await searchHybridWithFallback(query, bundle, lanceDir, 12);
   // The query embedding is the ONE live model call (memoized) — shared by the semantic
   // rerank, the gated arm, and condfuse so no path embeds the query twice.
@@ -701,12 +702,12 @@ async function oasisDiscover({ query, finding, entities, limit = 12, include_sch
     const rr = rerankCfg();
     let fit = null; // call_id -> Jev's probability that the call does the task
     let reranked = false;
-    if (rr.on && query && armHits.length > 1) {
+    if (rr.on(query) && armHits.length > 1) {
       const firstOf = new Map(); // call slot -> its best hit, in vector order
       for (const a of armHits) {
         if (!a.ep.catalog || !callTexts().has(a.ep.catalog.call_id) || firstOf.has(slotOf(a.ep))) continue;
         firstOf.set(slotOf(a.ep), a);
-        if (firstOf.size >= Math.max(rr.top, limit)) break;
+        if (firstOf.size >= rr.top) break; // a hard ceiling on paid calls, whatever `limit` asks for
       }
       const cands = [...firstOf.values()];
       const judged = await judgeCalls(query, cands.map((a) => ({ call_id: a.ep.catalog.call_id, ...callTexts().get(a.ep.catalog.call_id) })), { timeoutMs: rr.timeoutMs });
