@@ -88,6 +88,21 @@ const listingOrder = (a, b) =>
   (a.catalog.usd_min_call ?? 1e9) - (b.catalog.usd_min_call ?? 1e9) ||
   a.catalog.catalog.localeCompare(b.catalog.catalog);
 for (const ls of listingsByCall.values()) ls.sort(listingOrder);
+/** The listing to show for a matched catalog listing: its call's default when the default does the same job
+ *  (shares a category with the match, or the match has none). Otherwise the match itself: a catalog may join
+ *  presets of one upstream API into one call (Alexandria's Valyu clinical-trials preset and Treg's generic Valyu
+ *  web search), and the default of the broad call is not what the agent searched for. */
+function primaryListing(ep) {
+  const def = (listingsByCall.get(ep.catalog.call_id) ?? []).find((l) => l.catalog.is_default);
+  if (!def || def === ep) return ep;
+  return sameJob(def, ep) ? def : ep;
+}
+/** Two listings of one call do the same job when they share a category, or either has none (unknown). */
+function sameJob(a, b) {
+  const ac = a.capabilities ?? [];
+  const bc = b.capabilities ?? [];
+  return !ac.length || !bc.length || ac.some((c) => bc.includes(c));
+}
 /** A result slot: one per vendor call for catalog listings, one per address otherwise. */
 const slotOf = (ep) => (ep.catalog ? `call:${ep.catalog.call_id}` : `${ep.method} ${ep.origin}${ep.path}`);
 /** One catalog listing, as the agent needs it: where it is sold, what it costs, how to place and pay for it.
@@ -109,16 +124,21 @@ function presentListing(l) {
     endpoint_id: l.id,
   };
 }
-/** A discover result. A crawl record keeps its old shape. A catalog listing becomes its CALL: the default
- *  listing (or the matched one when no listing could be ranked) up top, and `listings` with every catalog
- *  that sells it; `only_on` names the catalog when just one does. */
+/** A discover result. A crawl record keeps its old shape. A catalog listing becomes its CALL: the listing to
+ *  use up top (the default, see primaryListing), and `listings` with every catalog that sells it for this job,
+ *  the default marked; `only_on` names the catalog when just one does; `other_presets` counts the call's
+ *  listings for other jobs. */
 function presentEndpoint(ep, via) {
   const c = ep.catalog;
   if (!c) {
     return { method: ep.method, url: `${ep.origin}${ep.path}`, summary: ep.summary, price_usd: ep.payment?.price_usd, rails: (ep.payment?.rails ?? []).map((r) => r.protocol), via, endpoint_id: ep.id, ...schemaRefsOf(ep) };
   }
+  const primary = primaryListing(ep);
+  // The call's listings that do the matched job. A bundled call (one upstream endpoint behind several presets)
+  // also lists presets for other jobs; they stay in the index and are counted, not shown.
   const all = listingsByCall.get(c.call_id) ?? [ep];
-  const primary = all.find((l) => l.catalog.is_default) ?? ep;
+  const same = all.filter((l) => sameJob(l, primary));
+  const catalogs = new Set(same.map((l) => l.catalog.catalog));
   return {
     vendor: c.vendor,
     summary: primary.summary,
@@ -126,8 +146,9 @@ function presentEndpoint(ep, via) {
     rails: (primary.payment?.rails ?? []).map((r) => r.protocol),
     via,
     call_id: c.call_id,
-    ...(c.catalogs.length === 1 ? { only_on: c.catalog } : {}),
-    ...(all.length > 1 ? { listings: all.map(presentListing) } : {}),
+    ...(catalogs.size === 1 ? { only_on: primary.catalog.catalog } : {}),
+    ...(same.length > 1 ? { listings: same.map(presentListing) } : {}),
+    ...(same.length < all.length ? { other_presets: all.length - same.length } : {}),
     ...schemaRefsOf(primary),
   };
 }
@@ -137,7 +158,7 @@ function callTarget(te) {
   if (!te) return undefined;
   const rec = recordByKey.get(`${te.method} ${te.origin}${te.path}`);
   if (!rec?.catalog) return `${te.method} ${te.origin}${te.path}`;
-  const l = (listingsByCall.get(rec.catalog.call_id) ?? []).find((x) => x.catalog.is_default) ?? rec;
+  const l = primaryListing(rec);
   return `${l.catalog.catalog}: ${l.catalog.call.how}`;
 }
 const lanceDir = defaultLanceDir(DIST);
@@ -210,7 +231,7 @@ const TOOLS = [
   {
     name: "oasis_discover",
     description:
-      "Find the paid HTTP API endpoints for a task — and what to do next — in ONE call. Returns `endpoints` (a ranked list, one per vendor call, from four curated catalogs of paid APIs: Treg, Orthogonal, Monid, Alexandria). Each gives the vendor, summary, price_usd, the catalog, `how` to place the call (an HTTP URL, the Monid CLI, or Firecrawl's alexandria_library_read tool) and `paid_from` (wallet over x402/MPP, a catalog account, or credits); when several catalogs sell the call, the default is shown and `listings` gives every catalog with its price and call line, and `only_on` names the catalog when only one sells it. Also returns `next_steps` — adjacent and cross-domain capabilities to chain into, each with a `why` and, where available, a callable endpoint. When your task matches a known multi-step recipe, `recommended_workflows` also returns an ordered plan — each step's intent resolved to a live endpoint, with prices and any gates — for your agent to run (OASIS suggests; you execute). Start here whenever you're unsure which API to call.\n\nFor a multi-step task, run a loop: (1) call discover with your task as `query`; (2) invoke one of the returned endpoints; (3) call discover again with `finding` set to a plain-text note of what you just learned (e.g. \"registered acme.com for Acme Corp\") — it extracts the entities you now hold and folds cross-domain follow-ups into `next_steps`. Only `query` is needed on the first call; add `finding` on every follow-up.",
+      "Find the paid HTTP API endpoints for a task — and what to do next — in ONE call. Returns `endpoints` (a ranked list, one per vendor call, from four curated catalogs of paid APIs: Treg, Orthogonal, Monid, Alexandria). Each gives the vendor, summary, price_usd, the catalog, `how` to place the call (an HTTP URL, the Monid CLI, or Firecrawl's alexandria_library_read tool) and `paid_from` (wallet over x402/MPP, a catalog account, or credits); when several catalogs sell the call, the default is shown and `listings` gives every catalog with its price and call line, and `only_on` names the catalog when only one sells it (`other_presets` counts listings of the same upstream call that do other jobs). Also returns `next_steps` — adjacent and cross-domain capabilities to chain into, each with a `why` and, where available, a callable endpoint. When your task matches a known multi-step recipe, `recommended_workflows` also returns an ordered plan — each step's intent resolved to a live endpoint, with prices and any gates — for your agent to run (OASIS suggests; you execute). Start here whenever you're unsure which API to call.\n\nFor a multi-step task, run a loop: (1) call discover with your task as `query`; (2) invoke one of the returned endpoints; (3) call discover again with `finding` set to a plain-text note of what you just learned (e.g. \"registered acme.com for Acme Corp\") — it extracts the entities you now hold and folds cross-domain follow-ups into `next_steps`. Only `query` is needed on the first call; add `finding` on every follow-up.",
     schema: {
       type: "object",
       properties: {
@@ -528,7 +549,7 @@ function buildRecommendedWorkflows(queryVec, query) {
       ...(s.gate ? { gate: s.gate } : {}),
       endpoint: e
         ? (e.catalog
-          ? presentListing((listingsByCall.get(e.catalog.call_id) ?? []).find((l) => l.catalog.is_default) ?? e)
+          ? presentListing(primaryListing(e))
           : { method: e.method, url: `${e.origin}${e.path}`, price_usd: e.payment?.price_usd, rails: (e.payment?.rails ?? []).map((r) => r.protocol), endpoint_id: e.id })
         : null,
     };

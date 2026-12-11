@@ -38,7 +38,9 @@ charges per item, input or credit), `how` to place the call and `paid_from`:
 - The list is pre-ranked; the top few are usually right. Pick by **fit + price + rails**.
 - When several catalogs sell the same call, the result shows the **default** listing and
   `listings` with every catalog, its price and its call line. `only_on` names the catalog when
-  only one sells it. Pick by what you can pay with (`paid_from`), then price.
+  only one sells it. Pick by what you can pay with (`paid_from`), then price. When one upstream
+  endpoint serves several presets (say, a search API with crypto, trials and papers modes), only
+  the listings for your job are shown; `other_presets` counts the rest.
 - Then **call it yourself** (below) — OASIS does not proxy the call.
 
 ## The loop — chain a multi-step task
