@@ -41,3 +41,67 @@ test("catalogs: call lines for well-formed ids", () => {
   assert.equal(alex.call.how, 'alexandria_library_read { calls: [{ provider: "aiark", capability: "people/preview", options: {...} }] }');
   assert.deepEqual(alex.call.paid_from, ["credits"]);
 });
+
+test("catalogs: each listing is seeded from its own jobs, not its call's pooled jobs", async () => {
+  const { mkdtemp, mkdir, writeFile, rm } = await import("node:fs/promises");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const { buildCatalogRecords } = await import("./catalogs.js");
+  const dir = await mkdtemp(path.join(os.tmpdir(), "oasis-catalogs-"));
+  const w = async (f: string, rows: unknown[] | Record<string, unknown>) => {
+    await mkdir(path.dirname(path.join(dir, f)), { recursive: true });
+    await writeFile(path.join(dir, f), Array.isArray(rows) ? rows.map((r) => JSON.stringify(r)).join("\n") + "\n" : JSON.stringify(rows));
+  };
+  try {
+    const call = "valyu.ai|POST /search";
+    const rows = [
+      { catalog: "treg", source: "valyu", endpoint_id: "valyu.health.trials.search", method: "POST", path: "/search" },
+      { catalog: "treg", source: "valyu", endpoint_id: "valyu.web.search", method: "POST", path: "/search" },
+      { catalog: "alexandria", source: "valyu", endpoint_id: "valyu#forex/search", method: "POST", path: "/search" },
+    ];
+    const call2 = "hunter.io|GET /companies/find";
+    const rows2 = [
+      { catalog: "treg", source: "hunter", endpoint_id: "hunter.companies.enrich", method: "GET", path: "/companies/find" },
+      { catalog: "alexandria", source: "hunter", endpoint_id: "hunter#companies/find", method: "GET", path: "/companies/find" },
+    ];
+    await w("step0/endpoints.jsonl", [...rows, ...rows2]);
+    await w("step2/vendors.jsonl", [{ vendor: "valyu.ai", display: "Valyu" }]);
+    await w("step3/prices.jsonl", []);
+    await w("step3/monid_names.json", {});
+    await w("step3/monid_hosted.json", {});
+    await w("step4/listings.jsonl", [
+      ...rows.map((r) => ({ catalog: r.catalog, endpoint_id: r.endpoint_id, vendor: "valyu.ai", call_id: call })),
+      ...rows2.map((r) => ({ catalog: r.catalog, endpoint_id: r.endpoint_id, vendor: "hunter.io", call_id: call2 })),
+    ]);
+    await w("step5/listing_text.json", {});
+    await w("step5/listing_jobs.jsonl", [
+      { catalog: "treg", endpoint_id: "valyu.health.trials.search", jobs: [{ job: "health.trials.search" }] },
+      { catalog: "treg", endpoint_id: "valyu.web.search", jobs: [{ job: "web.search" }] },
+      { catalog: "treg", endpoint_id: "hunter.companies.enrich", jobs: [{ job: "companies.enrich" }] },
+    ]);
+    await w("step7/calls.jsonl", [{
+      call_id: call, vendor: "valyu.ai", catalogs: ["alexandria", "treg"], default: "treg|valyu.web.search",
+      listings: rows.map((r) => ({ catalog: r.catalog, endpoint_id: r.endpoint_id })),
+    }, {
+      call_id: call2, vendor: "hunter.io", catalogs: ["alexandria", "treg"], default: null,
+      listings: rows2.map((r) => ({ catalog: r.catalog, endpoint_id: r.endpoint_id })),
+    }]);
+    await w("step8/job_intents.jsonl", [
+      { job: "health.trials.search", intent: "science.clinical_trials" },
+      { job: "web.search", intent: "web.search" },
+      { job: "companies.enrich", intent: "identity.company_enrich" },
+    ]);
+    await w("step8/jev_call_intents.jsonl", []);
+    const { records } = await buildCatalogRecords(dir, "2026-12-11T00:00:00.000Z");
+    const seed = (id: string) => records.find((r) => r.catalog?.listing_id === id)?.catalog?.intent_seed?.intents;
+    assert.deepEqual(seed("valyu.health.trials.search"), ["science.clinical_trials"]);
+    assert.deepEqual(seed("valyu.web.search"), ["web.search"]);
+    // a listing with no jobs of its own, in a call whose listings do different jobs: left to the binder
+    assert.equal(seed("valyu#forex/search"), undefined);
+    // ...and in a call whose listings agree: their category
+    assert.deepEqual(seed("hunter#companies/find"), ["identity.company_enrich"]);
+    assert.equal(records.find((r) => r.catalog?.listing_id === "valyu.web.search")?.catalog?.is_default, true);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

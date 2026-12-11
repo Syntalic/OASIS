@@ -369,29 +369,44 @@ export async function buildCatalogRecords(dir: string, builtAt: string): Promise
 
   // step 7: per call, the catalogs, the default, and each listing's rank/score/block
   const ranked = new Map<string, { call: Row; listing: Row }>();
-  const callJobs = new Map<string, Set<string>>();
+  // per call: the distinct category sets its listings' own jobs map to (key: sorted ids), with those jobs
+  const callJobSets = new Map<string, Map<string, string[]>>();
   for await (const c of jsonl(need("step7/calls.jsonl"))) {
     for (const l of c.listings as Row[]) {
       const k = keyOf(l.catalog, l.endpoint_id);
       ranked.set(k, { call: c, listing: l });
-      for (const job of jobsOf.get(k) ?? []) (callJobs.get(c.call_id) ?? callJobs.set(c.call_id, new Set()).get(c.call_id)!).add(job);
+      const js = jobsOf.get(k);
+      if (js?.length) {
+        const key = [...new Set(js.map((j) => jobIntent.get(j)?.intent ?? `none:${j}`))].sort().join(",");
+        const sets = callJobSets.get(c.call_id) ?? callJobSets.set(c.call_id, new Map()).get(c.call_id)!;
+        if (!sets.has(key)) sets.set(key, js);
+      }
     }
   }
 
-  const seedFor = (callId: string): Pick<CatalogListing, "intent_seed" | "intent_candidate"> => {
-    const jobs = callJobs.get(callId);
-    if (jobs?.size) {
-      const intents = new Set<string>();
-      const why = new Set<string>();
-      for (const job of jobs) {
-        const m = jobIntent.get(job);
-        if (m?.intent) intents.add(m.intent);
-        else if (m?.why) why.add(m.why);
-      }
-      return intents.size
-        ? { intent_seed: { intents: [...intents].sort(), from: "job" } }
-        : { intent_seed: { intents: [], from: "job", ...(why.size ? { note: [...why].sort().join("; ") } : {}) } };
+  const seedFromJobs = (jobs: Iterable<string>): Pick<CatalogListing, "intent_seed"> => {
+    const intents = new Set<string>();
+    const why = new Set<string>();
+    for (const job of jobs) {
+      const m = jobIntent.get(job);
+      if (m?.intent) intents.add(m.intent);
+      else if (m?.why) why.add(m.why);
     }
+    return intents.size
+      ? { intent_seed: { intents: [...intents].sort(), from: "job" } }
+      : { intent_seed: { intents: [], from: "job", ...(why.size ? { note: [...why].sort().join("; ") } : {}) } };
+  };
+  // A listing's own jobs first: one upstream call can carry several presets (Valyu's search serves crypto,
+  // forex, trials and papers through one endpoint), and pooling them would give every preset every category.
+  // A listing with no jobs of its own takes its siblings' categories only when they all agree; when they
+  // differ the call is a bundle of presets, and the binder decides from the listing's own text. Jev was
+  // asked per call, only about calls with no job at all.
+  const seedFor = (callId: string, listingKey: string): Pick<CatalogListing, "intent_seed" | "intent_candidate"> => {
+    const own = jobsOf.get(listingKey);
+    if (own?.length) return seedFromJobs(own);
+    const siblings = callJobSets.get(callId);
+    if (siblings?.size === 1) return seedFromJobs([...siblings.values()][0]!);
+    if (siblings?.size) return {};
     const j = jev.get(callId);
     if (j?.intent) return { intent_seed: { intents: [j.intent], from: "jev" } };
     if (j?.candidate) return { intent_candidate: j.candidate };
@@ -432,7 +447,7 @@ export async function buildCatalogRecords(dir: string, builtAt: string): Promise
     const call = r7?.call;
     const usdMin: number | undefined = l7.usd_min_call ?? norm.usd_min_call ?? undefined;
     const jobs = jobsOf.get(k);
-    const seed = seedFor(callId);
+    const seed = seedFor(callId, k);
     if (seed.intent_seed?.from === "job") stats[seed.intent_seed.intents.length ? "seeded_job" : "no_intent_by_review"] += 1;
     if (seed.intent_seed?.from === "jev") stats.seeded_jev += 1;
     if (seed.intent_candidate) stats.candidates += 1;
