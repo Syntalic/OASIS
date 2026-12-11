@@ -1,0 +1,6879 @@
+{
+ "summary": {
+  "mixed": {
+   "steps_covered": "92/93",
+   "required_covered": "68/69",
+   "recipes_complete": "20/21",
+   "mean_fit": 0.94,
+   "usd_all_complete": 0.1382
+  },
+  "treg": {
+   "steps_covered": "69/93",
+   "required_covered": "51/69",
+   "recipes_complete": "10/21",
+   "mean_fit": 0.73,
+   "usd_on_its_complete_recipes": 0.5384,
+   "mixed_usd_on_same": 0.0284
+  },
+  "orthogonal": {
+   "steps_covered": "74/93",
+   "required_covered": "57/69",
+   "recipes_complete": "13/21",
+   "mean_fit": 0.77,
+   "usd_on_its_complete_recipes": 0.8842,
+   "mixed_usd_on_same": 0.0746
+  },
+  "monid": {
+   "steps_covered": "69/93",
+   "required_covered": "51/69",
+   "recipes_complete": "10/21",
+   "mean_fit": 0.7,
+   "usd_on_its_complete_recipes": 0.2002,
+   "mixed_usd_on_same": 0.0398
+  },
+  "alexandria": {
+   "steps_covered": "83/93",
+   "required_covered": "62/69",
+   "recipes_complete": "15/21",
+   "mean_fit": 0.84,
+   "usd_on_its_complete_recipes": 0.261,
+   "mixed_usd_on_same": 0.0858
+  },
+  "served": {
+   "recipes_needing_catalogs": {
+    "1": 7,
+    "2": 11,
+    "3": 3
+   },
+   "steps_sold_by": {
+    "treg": 31,
+    "orthogonal": 27,
+    "monid": 12,
+    "alexandria": 22
+   },
+   "steps_sold_by_one_catalog_only": {
+    "treg": 16,
+    "orthogonal": 12,
+    "monid": 3,
+    "alexandria": 19
+   }
+  },
+  "jev_usd": 0.0692,
+  "unanswered": 0
+ },
+ "recipes": [
+  {
+   "id": "workflow.b2b_outbound",
+   "steps": [
+    {
+     "do": "Search open job postings for a role across job boards and company career pages, to get the companies hiring",
+     "optional": false,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.96,
+      "best": "hirebase.org",
+      "covered": true,
+      "call": "treg",
+      "usd": 0.000016,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.95,
+      "best": "jobspipe.dev",
+      "covered": true,
+      "call": "treg",
+      "usd": 0.000016,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.89,
+      "best": "bytemine.ai",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.000927,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.74,
+      "best": "apify.com",
+      "covered": true,
+      "call": "apify.com",
+      "usd": 0.002,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.96,
+      "best": "hirebase.org",
+      "covered": true,
+      "call": "blitz-api.ai",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "judged": 35,
+     "unanswered": 0
+    },
+    {
+     "do": "Enrich a company from its name or domain with industry, size, location and website",
+     "optional": false,
+     "served": [
+      "treg",
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.96,
+      "best": "companyenrich.com",
+      "covered": true,
+      "call": "thecompaniesapi.com",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.96,
+      "best": "companyenrich.com",
+      "covered": true,
+      "call": "companyenrich.com",
+      "usd": 0.0098,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.96,
+      "best": "companyenrich.com",
+      "covered": true,
+      "call": "abstract",
+      "usd": 0.003,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.96,
+      "best": "peopledatalabs.com",
+      "covered": true,
+      "call": "hunter.io",
+      "usd": 0.0049,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.96,
+      "best": "peopledatalabs.com",
+      "covered": true,
+      "call": "thecompaniesapi.com",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "judged": 25,
+     "unanswered": 0
+    },
+    {
+     "do": "Find people at a company by job title, such as the founder or the head of the hiring team",
+     "optional": false,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "crawl4ai.com",
+      "covered": true,
+      "call": "apollo.io",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.97,
+      "best": "crawl4ai.com",
+      "covered": true,
+      "call": "apollo.io",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.96,
+      "best": "companyenrich.com",
+      "covered": true,
+      "call": "apollo.io",
+      "usd": 0.002,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "monid": {
+      "fit": 0.97,
+      "best": "outbound.dev",
+      "covered": true,
+      "call": "apollo.io",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.96,
+      "best": "icypeas.com",
+      "covered": true,
+      "call": "apollo.io",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "judged": 28,
+     "unanswered": 0
+    },
+    {
+     "do": "Find a person's work email from their name and company domain",
+     "optional": false,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.99,
+      "best": "forager.ai",
+      "covered": true,
+      "call": "orbisearch.com",
+      "usd": 0.003,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.99,
+      "best": "forager.ai",
+      "covered": true,
+      "call": "tomba.io",
+      "usd": 0.0089,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.98,
+      "best": "bytemine.ai",
+      "covered": true,
+      "call": "airscale.io",
+      "usd": 0.008175,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.98,
+      "best": "hunter.io",
+      "covered": true,
+      "call": "contactout.com",
+      "usd": 0.02,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.98,
+      "best": "hunter.io",
+      "covered": true,
+      "call": "orbisearch.com",
+      "usd": 0.003,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "judged": 32,
+     "unanswered": 0
+    },
+    {
+     "do": "Check that an email address is deliverable",
+     "optional": false,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "outbound.dev",
+      "covered": true,
+      "call": "trykitt.ai",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.97,
+      "best": "descovo.com",
+      "covered": true,
+      "call": "dropleads",
+      "usd": 0.0018,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.97,
+      "best": "hunter.io",
+      "covered": true,
+      "call": "bytecheck.ai",
+      "usd": 0.001962,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.98,
+      "best": "outbound.dev",
+      "covered": true,
+      "call": "contactout.com",
+      "usd": 0.01,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.97,
+      "best": "hunter.io",
+      "covered": true,
+      "call": "trykitt.ai",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "judged": 29,
+     "unanswered": 0
+    },
+    {
+     "do": "Send an email to a person",
+     "optional": false,
+     "served": [
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "agentmail",
+      "covered": true,
+      "call": "agentmail",
+      "usd": 0.01,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "treg": {
+      "fit": 0.05,
+      "best": "trykitt.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.98,
+      "best": "agentmail",
+      "covered": true,
+      "call": "agentmail",
+      "usd": 0.01,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.04,
+      "best": "hunter.io",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.06,
+      "best": "dropcontact.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "judged": 29,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 6,
+     "required": 6,
+     "complete": true,
+     "all_covered": 6,
+     "mean_fit": 0.97,
+     "usd": 0.015,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 5,
+     "required": 6,
+     "complete": false,
+     "all_covered": 5,
+     "mean_fit": 0.81,
+     "usd": 0.0205,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 6,
+     "required": 6,
+     "complete": true,
+     "all_covered": 6,
+     "mean_fit": 0.96,
+     "usd": 0.0261,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 5,
+     "required": 6,
+     "complete": false,
+     "all_covered": 5,
+     "mean_fit": 0.78,
+     "usd": 0.0369,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 5,
+     "required": 6,
+     "complete": false,
+     "all_covered": 5,
+     "mean_fit": 0.81,
+     "usd": 0.006,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "treg",
+    "orthogonal"
+   ]
+  },
+  {
+   "id": "workflow.brand_monitoring",
+   "steps": [
+    {
+     "do": "Search Reddit posts that mention a keyword or brand",
+     "optional": false,
+     "served": [
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "treg": {
+      "fit": 0.98,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "crawl4ai.com",
+      "usd": 0.0009,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.98,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.73,
+      "best": "apify.com",
+      "covered": true,
+      "call": "apify.com",
+      "usd": 0.002,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.96,
+      "best": "scrapecreators.com",
+      "covered": true,
+      "call": "scrapecreators.com",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "judged": 33,
+     "unanswered": 0
+    },
+    {
+     "do": "Search X (Twitter) posts that mention a keyword or brand",
+     "optional": false,
+     "served": [
+      "treg",
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "apify.com",
+      "usd": 0.00038,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "treg": {
+      "fit": 0.98,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.00075,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.98,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.005559,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.98,
+      "best": "apify.com",
+      "covered": true,
+      "call": "apify.com",
+      "usd": 0.00038,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.96,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 37,
+     "unanswered": 0
+    },
+    {
+     "do": "Search TikTok videos that mention a keyword or brand",
+     "optional": true,
+     "served": [
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "apify.com",
+      "usd": 0.0003,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "treg": {
+      "fit": 0.98,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "crawl4ai.com",
+      "usd": 0.0005,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.98,
+      "best": "fiber.ai",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.001308,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "monid": {
+      "fit": 0.92,
+      "best": "apify.com",
+      "covered": true,
+      "call": "apify.com",
+      "usd": 0.0003,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.97,
+      "best": "scrapecreators.com",
+      "covered": true,
+      "call": "scrapecreators.com",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "judged": 35,
+     "unanswered": 0
+    },
+    {
+     "do": "Search news articles that mention a brand or company",
+     "optional": false,
+     "served": [
+      "monid"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "akta.pro",
+      "covered": true,
+      "call": "finnhub.io",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.97,
+      "best": "akta.pro",
+      "covered": true,
+      "call": "serper.dev",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.97,
+      "best": "akta.pro",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "monid": {
+      "fit": 0.97,
+      "best": "context.dev",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.97,
+      "best": "akta.pro",
+      "covered": true,
+      "call": "akta.pro",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "judged": 26,
+     "unanswered": 0
+    },
+    {
+     "do": "Score the sentiment of a piece of text",
+     "optional": true,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "diffbot.com",
+      "covered": true,
+      "call": "diffbot.com",
+      "usd": 0.002392,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.97,
+      "best": "diffbot.com",
+      "covered": true,
+      "call": "diffbot.com",
+      "usd": 0.002392,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.04,
+      "best": "litescrape.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "monid": {
+      "fit": 0.39,
+      "best": "dataforseo.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.41,
+      "best": "rottentomatoes.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "judged": 28,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 5,
+     "mean_fit": 0.98,
+     "usd": 0.0005,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 5,
+     "mean_fit": 0.98,
+     "usd": 0.0027,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.79,
+     "usd": 0.0059,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.8,
+     "usd": 0.0025,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.85,
+     "usd": 0.007,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "orthogonal",
+    "monid"
+   ]
+  },
+  {
+   "id": "workflow.community_local_recommendations",
+   "steps": [
+    {
+     "do": "Search the web for forum threads, blog roundups and lists that recommend places",
+     "optional": false,
+     "served": [
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.84,
+      "best": "tinyfish.ai",
+      "covered": true,
+      "call": "serper.dev",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "treg": {
+      "fit": 0.78,
+      "best": "serper.dev",
+      "covered": true,
+      "call": "serper.dev",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.84,
+      "best": "tinyfish.ai",
+      "covered": true,
+      "call": "serper.dev",
+      "usd": 0.002,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.57,
+      "best": "asksurf.ai",
+      "covered": true,
+      "call": "asksurf.ai",
+      "usd": 0.006,
+      "sellers": [
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.16,
+      "best": "redflagdeals.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "judged": 27,
+     "unanswered": 0
+    },
+    {
+     "do": "Search Reddit posts by keyword",
+     "optional": false,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "justoneapi.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "treg": {
+      "fit": 0.98,
+      "best": "justoneapi.com",
+      "covered": true,
+      "call": "crawl4ai.com",
+      "usd": 0.0009,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.98,
+      "best": "fiber.ai",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.89,
+      "best": "apify.com",
+      "covered": true,
+      "call": "apify.com",
+      "usd": 0.002,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.97,
+      "best": "scrapecreators.com",
+      "covered": true,
+      "call": "scrapecreators.com",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "judged": 33,
+     "unanswered": 0
+    },
+    {
+     "do": "Find local businesses and places of a type in a city, with ratings and addresses",
+     "optional": false,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.96,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "atly.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.96,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "atly.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.96,
+      "best": "fiber.ai",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "monid": {
+      "fit": 0.96,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.93,
+      "best": "openmart.com",
+      "covered": true,
+      "call": "tripadvisor",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 34,
+     "unanswered": 0
+    },
+    {
+     "do": "Read the reviews of one restaurant, bar or attraction",
+     "optional": true,
+     "served": [
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.95,
+      "best": "firecrawlmaps",
+      "covered": true,
+      "call": "atly.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.9,
+      "best": "litescrape.com",
+      "covered": true,
+      "call": "atly.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.94,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "monid": {
+      "fit": 0.94,
+      "best": "mrscraper.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.95,
+      "best": "firecrawlmaps",
+      "covered": true,
+      "call": "naver.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 31,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.93,
+     "usd": 0.0012,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.9,
+     "usd": 0.0019,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.93,
+     "usd": 0.0023,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.84,
+     "usd": 0.0082,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 2,
+     "required": 3,
+     "complete": false,
+     "all_covered": 3,
+     "mean_fit": 0.75,
+     "usd": 0.006,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "treg",
+    "orthogonal"
+   ]
+  },
+  {
+   "id": "workflow.company_due_diligence",
+   "steps": [
+    {
+     "do": "Verify a company against the official business register, including legal name, status and officers",
+     "optional": false,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.94,
+      "best": "corpoapi.com",
+      "covered": true,
+      "call": "corpoapi.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.94,
+      "best": "corpoapi.com",
+      "covered": true,
+      "call": "corpoapi.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.21,
+      "best": "crustdata.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "monid": {
+      "fit": 0.1,
+      "best": "akta.pro",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.42,
+      "best": "ecorp.sos.ga.gov",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "judged": 34,
+     "unanswered": 0
+    },
+    {
+     "do": "Screen a company or person against sanctions and watch lists",
+     "optional": false,
+     "served": [
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "didit.me",
+      "covered": true,
+      "call": "crustdata.com",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.76,
+      "best": "crustdata.com",
+      "covered": true,
+      "call": "crustdata.com",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.97,
+      "best": "didit.me",
+      "covered": true,
+      "call": "didit.me",
+      "usd": 0.36,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.03,
+      "best": "tryfundable.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.9,
+      "best": "search.uk.sanctions.list.service.gov.uk",
+      "covered": true,
+      "call": "search.uk.sanctions.list.service.gov.uk",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 33,
+     "unanswered": 0
+    },
+    {
+     "do": "Get a company's size, industry, location and website from its name or domain",
+     "optional": false,
+     "served": [
+      "treg",
+      "orthogonal",
+      "monid",
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.95,
+      "best": "apollo.io",
+      "covered": true,
+      "call": "hunter.io",
+      "usd": 0.003,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.95,
+      "best": "apollo.io",
+      "covered": true,
+      "call": "hunter.io",
+      "usd": 0.0049,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.95,
+      "best": "apollo.io",
+      "covered": true,
+      "call": "abstract",
+      "usd": 0.003,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.95,
+      "best": "apollo.io",
+      "covered": true,
+      "call": "hunter.io",
+      "usd": 0.0049,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.95,
+      "best": "apollo.io",
+      "covered": true,
+      "call": "hunter.io",
+      "usd": 0.003,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "judged": 25,
+     "unanswered": 0
+    },
+    {
+     "do": "Search court cases and lawsuits that name a company",
+     "optional": true,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.73,
+      "best": "courtlistener.com",
+      "covered": true,
+      "call": "firecrawlgovindex",
+      "usd": 0,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.08,
+      "best": "limadata.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.09,
+      "best": "fiber.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "monid": {
+      "fit": 0.4,
+      "best": "exa.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.73,
+      "best": "courtlistener.com",
+      "covered": true,
+      "call": "firecrawlgovindex",
+      "usd": 0,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 33,
+     "unanswered": 0
+    },
+    {
+     "do": "Read customer reviews of a company, such as on Trustpilot",
+     "optional": true,
+     "served": [
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.97,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.97,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.15042,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.97,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0.0015,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.82,
+      "best": "target.com",
+      "covered": true,
+      "call": "wildberriesru",
+      "usd": 0.001,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 28,
+     "unanswered": 0
+    },
+    {
+     "do": "Get recent news articles about a company",
+     "optional": false,
+     "served": [
+      "monid"
+     ],
+     "mixed": {
+      "fit": 0.96,
+      "best": "financialdatasets.ai",
+      "covered": true,
+      "call": "finnhub.io",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.96,
+      "best": "financialdatasets.ai",
+      "covered": true,
+      "call": "finnhub.io",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.96,
+      "best": "financialdatasets.ai",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.001079,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.96,
+      "best": "akta.pro",
+      "covered": true,
+      "call": "s1.dev",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.96,
+      "best": "akta.pro",
+      "covered": true,
+      "call": "akta.pro",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "judged": 27,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 4,
+     "required": 4,
+     "complete": true,
+     "all_covered": 6,
+     "mean_fit": 0.92,
+     "usd": 0.003,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 4,
+     "required": 4,
+     "complete": true,
+     "all_covered": 5,
+     "mean_fit": 0.78,
+     "usd": 0.0049,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 3,
+     "required": 4,
+     "complete": false,
+     "all_covered": 4,
+     "mean_fit": 0.69,
+     "usd": 0.3641,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 2,
+     "required": 4,
+     "complete": false,
+     "all_covered": 3,
+     "mean_fit": 0.57,
+     "usd": 0.0059,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 3,
+     "required": 4,
+     "complete": false,
+     "all_covered": 5,
+     "mean_fit": 0.8,
+     "usd": 0.009,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "treg",
+    "orthogonal",
+    "monid"
+   ]
+  },
+  {
+   "id": "workflow.cpg_competitive_research",
+   "steps": [
+    {
+     "do": "Search a product across online retailers and get its listings, variants and prices",
+     "optional": false,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.84,
+      "best": "apify.com",
+      "covered": true,
+      "call": "apify.com",
+      "usd": 0.0001,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "treg": {
+      "fit": 0.78,
+      "best": "litescrape.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.77,
+      "best": "serper.dev",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.84,
+      "best": "apify.com",
+      "covered": true,
+      "call": "apify.com",
+      "usd": 0.0001,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.79,
+      "best": "firecrawlshopping",
+      "covered": true,
+      "call": "firecrawlshopping",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 36,
+     "unanswered": 0
+    },
+    {
+     "do": "List competing products in a category with their prices across retailers",
+     "optional": false,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.95,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "treg": {
+      "fit": 0.95,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.93,
+      "best": "serper.dev",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.95,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0.002,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.86,
+      "best": "prisjagt.dk",
+      "covered": true,
+      "call": "prisjagt.dk",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 35,
+     "unanswered": 0
+    },
+    {
+     "do": "Get the price history of a product over time",
+     "optional": false,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.95,
+      "best": "tcgplayer.com",
+      "covered": true,
+      "call": "tcgplayer.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.7,
+      "best": "coingecko.com",
+      "covered": true,
+      "call": "coingecko.com",
+      "usd": null,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.71,
+      "best": "asksurf.ai",
+      "covered": true,
+      "call": "asksurf.ai",
+      "usd": 0.01308,
+      "sellers": [
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "monid": {
+      "fit": 0.71,
+      "best": "asksurf.ai",
+      "covered": true,
+      "call": "asksurf.ai",
+      "usd": 0.012,
+      "sellers": [
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.95,
+      "best": "tcgplayer.com",
+      "covered": true,
+      "call": "tcgplayer.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 35,
+     "unanswered": 0
+    },
+    {
+     "do": "Read customer reviews and ratings of a product",
+     "optional": true,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "treg": {
+      "fit": 0.95,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.97,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "monid": {
+      "fit": 0.97,
+      "best": "apify.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.96,
+      "best": "amazon.com.au",
+      "covered": true,
+      "call": "amazon.com.au",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 31,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.93,
+     "usd": 0.0053,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.84,
+     "usd": 0.0011,
+     "usage_priced": 1
+    },
+    "orthogonal": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.84,
+     "usd": 0.0134,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.87,
+     "usd": 0.0141,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.89,
+     "usd": 0.015,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "alexandria"
+   ]
+  },
+  {
+   "id": "workflow.creator_vetting",
+   "steps": [
+    {
+     "do": "Get a social media creator's profile stats such as followers, posts and engagement rate",
+     "optional": false,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.9,
+      "best": "apify.com",
+      "covered": true,
+      "call": "apify.com",
+      "usd": 0.0003,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "treg": {
+      "fit": 0.89,
+      "best": "leewou.com",
+      "covered": true,
+      "call": "scrapecreators.com",
+      "usd": 0.00188,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.82,
+      "best": "scrapecreators.com",
+      "covered": true,
+      "call": "scrapecreators.com",
+      "usd": 0.02,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.9,
+      "best": "apify.com",
+      "covered": true,
+      "call": "apify.com",
+      "usd": 0.0003,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.83,
+      "best": "influencers.club",
+      "covered": true,
+      "call": "influencers.club",
+      "usd": 0.008,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "judged": 28,
+     "unanswered": 0
+    },
+    {
+     "do": "List a creator's recent posts or videos with views, likes and comments",
+     "optional": false,
+     "served": [
+      "treg",
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.96,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "apify.com",
+      "usd": 0.0003,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "treg": {
+      "fit": 0.96,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.0012,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.96,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.003488,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.93,
+      "best": "apify.com",
+      "covered": true,
+      "call": "apify.com",
+      "usd": 0.0003,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.91,
+      "best": "scrapecreators.com",
+      "covered": true,
+      "call": "scrapecreators.com",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "judged": 27,
+     "unanswered": 0
+    },
+    {
+     "do": "Check a creator's audience quality, including fake followers and audience demographics",
+     "optional": false,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.96,
+      "best": "leewou.com",
+      "covered": true,
+      "call": "influencers.club",
+      "usd": 0.008,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.96,
+      "best": "leewou.com",
+      "covered": true,
+      "call": "influencers.club",
+      "usd": 0.4784,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.81,
+      "best": "influencers.club",
+      "covered": true,
+      "call": "influencers.club",
+      "usd": 0.66,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "monid": {
+      "fit": 0.27,
+      "best": "apify.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.86,
+      "best": "influencers.club",
+      "covered": true,
+      "call": "influencers.club",
+      "usd": 0.008,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "judged": 29,
+     "unanswered": 0
+    },
+    {
+     "do": "Find the business contact email of a social media creator",
+     "optional": true,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.89,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.00116,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "treg": {
+      "fit": 0.89,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.00116,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.89,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.003837,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.75,
+      "best": "apify.com",
+      "covered": true,
+      "call": "hunter.io",
+      "usd": 0.0245,
+      "sellers": [
+       "treg",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.87,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 29,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.93,
+     "usd": 0.0086,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.93,
+     "usd": 0.4815,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.87,
+     "usd": 0.6835,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 2,
+     "required": 3,
+     "complete": false,
+     "all_covered": 3,
+     "mean_fit": 0.71,
+     "usd": 0.0006,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.87,
+     "usd": 0.017,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "treg"
+   ]
+  },
+  {
+   "id": "workflow.crypto_token_due_diligence",
+   "steps": [
+    {
+     "do": "Check a token contract for honeypot, rug-pull and scam risk",
+     "optional": false,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.84,
+      "best": "geckoterminal.com",
+      "covered": true,
+      "call": "geckoterminal.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.04,
+      "best": "openmart.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.15,
+      "best": "asksurf.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "monid": {
+      "fit": 0.15,
+      "best": "asksurf.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.84,
+      "best": "geckoterminal.com",
+      "covered": true,
+      "call": "geckoterminal.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 34,
+     "unanswered": 0
+    },
+    {
+     "do": "Get a token's fundamentals such as supply, holders, liquidity and project details",
+     "optional": false,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "gmgn.ai",
+      "covered": true,
+      "call": "gmgn.ai",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.42,
+      "best": "coingecko.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.7,
+      "best": "asksurf.ai",
+      "covered": true,
+      "call": "asksurf.ai",
+      "usd": 0.00654,
+      "sellers": [
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "monid": {
+      "fit": 0.7,
+      "best": "asksurf.ai",
+      "covered": true,
+      "call": "asksurf.ai",
+      "usd": 0.012,
+      "sellers": [
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.97,
+      "best": "gmgn.ai",
+      "covered": true,
+      "call": "gmgn.ai",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 31,
+     "unanswered": 0
+    },
+    {
+     "do": "Get the market sentiment and social buzz around a crypto token",
+     "optional": true,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.86,
+      "best": "gmgn.ai",
+      "covered": true,
+      "call": "gmgn.ai",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.5,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0.024036,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.6,
+      "best": "asksurf.ai",
+      "covered": true,
+      "call": "asksurf.ai",
+      "usd": 0.01308,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.5,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0.024036,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.86,
+      "best": "gmgn.ai",
+      "covered": true,
+      "call": "gmgn.ai",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 33,
+     "unanswered": 0
+    },
+    {
+     "do": "Get a crypto token's current price",
+     "optional": false,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "coingecko.com",
+      "covered": true,
+      "call": "pythnetwork",
+      "usd": 0,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.97,
+      "best": "coingecko.com",
+      "covered": true,
+      "call": "twelvedata.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.96,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.001264,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.82,
+      "best": "asksurf.ai",
+      "covered": true,
+      "call": "asksurf.ai",
+      "usd": 0.006,
+      "sellers": [
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.96,
+      "best": "coinpaprika.com",
+      "covered": true,
+      "call": "pythnetwork",
+      "usd": 0,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 31,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.91,
+     "usd": 0.01,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 1,
+     "required": 3,
+     "complete": false,
+     "all_covered": 2,
+     "mean_fit": 0.48,
+     "usd": 0,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 2,
+     "required": 3,
+     "complete": false,
+     "all_covered": 3,
+     "mean_fit": 0.6,
+     "usd": 0.0078,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 2,
+     "required": 3,
+     "complete": false,
+     "all_covered": 3,
+     "mean_fit": 0.54,
+     "usd": 0.018,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.91,
+     "usd": 0.01,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "alexandria",
+    "treg"
+   ]
+  },
+  {
+   "id": "workflow.domain_security_recon",
+   "steps": [
+    {
+     "do": "Look up a domain's WHOIS registration, including registrar and creation date",
+     "optional": false,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.95,
+      "best": "whois.com",
+      "covered": true,
+      "call": "whois.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.85,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0.1224,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.34,
+      "best": "fiber.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "monid": {
+      "fit": 0.85,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0.1212,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.95,
+      "best": "whois.com",
+      "covered": true,
+      "call": "whois.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 31,
+     "unanswered": 0
+    },
+    {
+     "do": "Look up a domain's DNS records",
+     "optional": false,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.96,
+      "best": "dnsgoogle",
+      "covered": true,
+      "call": "dnsgoogle",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.07,
+      "best": "upspring.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.23,
+      "best": "fiber.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "monid": {
+      "fit": 0.04,
+      "best": "contactout.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.96,
+      "best": "dnsgoogle",
+      "covered": true,
+      "call": "dnsgoogle",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 28,
+     "unanswered": 0
+    },
+    {
+     "do": "Look up who owns an IP address and where it is hosted",
+     "optional": false,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.83,
+      "best": "peopledatalabs.com",
+      "covered": true,
+      "call": "abstract",
+      "usd": 0.003,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "treg": {
+      "fit": 0.18,
+      "best": "moltsets.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.83,
+      "best": "peopledatalabs.com",
+      "covered": true,
+      "call": "abstract",
+      "usd": 0.003,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.03,
+      "best": "hunter.io",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.83,
+      "best": "whois.com",
+      "covered": true,
+      "call": "whois.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 30,
+     "unanswered": 0
+    },
+    {
+     "do": "Look up known vulnerabilities (CVEs) for a software product",
+     "optional": true,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.96,
+      "best": "osv.dev",
+      "covered": true,
+      "call": "osv.dev",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.42,
+      "best": "linkup.so",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.14,
+      "best": "fiber.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "monid": {
+      "fit": 0.09,
+      "best": "opoint.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.96,
+      "best": "osv.dev",
+      "covered": true,
+      "call": "osv.dev",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 35,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.92,
+     "usd": 0.013,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 1,
+     "required": 3,
+     "complete": false,
+     "all_covered": 1,
+     "mean_fit": 0.38,
+     "usd": 0.1224,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 1,
+     "required": 3,
+     "complete": false,
+     "all_covered": 1,
+     "mean_fit": 0.39,
+     "usd": 0.003,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 1,
+     "required": 3,
+     "complete": false,
+     "all_covered": 1,
+     "mean_fit": 0.25,
+     "usd": 0.1212,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.92,
+     "usd": 0.015,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "alexandria"
+   ]
+  },
+  {
+   "id": "workflow.equity_research",
+   "steps": [
+    {
+     "do": "Get a public company's income statement, balance sheet and cash flow by ticker",
+     "optional": false,
+     "served": [
+      "treg",
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.88,
+      "best": "quiverquant.com",
+      "covered": true,
+      "call": "quiverquant.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.87,
+      "best": "financialdatasets.ai",
+      "covered": true,
+      "call": "financialdatasets.ai",
+      "usd": 0.02,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.87,
+      "best": "financialdatasets.ai",
+      "covered": true,
+      "call": "financialdatasets.ai",
+      "usd": 0.025,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.03,
+      "best": "dataforseo.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.88,
+      "best": "quiverquant.com",
+      "covered": true,
+      "call": "quiverquant.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 33,
+     "unanswered": 0
+    },
+    {
+     "do": "Get a stock's current price quote by ticker",
+     "optional": false,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "twelvedata.com",
+      "covered": true,
+      "call": "twelvedata.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.98,
+      "best": "twelvedata.com",
+      "covered": true,
+      "call": "twelvedata.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.98,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.001145,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.97,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0.002,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.97,
+      "best": "aistockmap.com",
+      "covered": true,
+      "call": "aistockmap.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 38,
+     "unanswered": 0
+    },
+    {
+     "do": "Get analyst ratings and price targets for a stock",
+     "optional": false,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.94,
+      "best": "quiverquant.com",
+      "covered": true,
+      "call": "quiverquant.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.03,
+      "best": "finnhub.io",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.25,
+      "best": "fiber.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "monid": {
+      "fit": 0.07,
+      "best": "dataforseo.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.94,
+      "best": "quiverquant.com",
+      "covered": true,
+      "call": "quiverquant.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 36,
+     "unanswered": 0
+    },
+    {
+     "do": "Get recent news articles about a public company",
+     "optional": false,
+     "served": [
+      "treg",
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.96,
+      "best": "financialdatasets.ai",
+      "covered": true,
+      "call": "finnhub.io",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.96,
+      "best": "financialdatasets.ai",
+      "covered": true,
+      "call": "finnhub.io",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.96,
+      "best": "financialdatasets.ai",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.001079,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.92,
+      "best": "context.dev",
+      "covered": true,
+      "call": "s1.dev",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.93,
+      "best": "tiingo.com",
+      "covered": true,
+      "call": "akta.pro",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "judged": 26,
+     "unanswered": 0
+    },
+    {
+     "do": "Get macroeconomic indicators such as interest rates and inflation",
+     "optional": true,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.93,
+      "best": "ecb.europa.eu",
+      "covered": true,
+      "call": "ecb.europa.eu",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.2,
+      "best": "financialdatasets.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.31,
+      "best": "financialdatasets.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "monid": {
+      "fit": 0.05,
+      "best": "asksurf.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.93,
+      "best": "ecb.europa.eu",
+      "covered": true,
+      "call": "ecb.europa.eu",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 35,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 4,
+     "required": 4,
+     "complete": true,
+     "all_covered": 5,
+     "mean_fit": 0.94,
+     "usd": 0.01,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 3,
+     "required": 4,
+     "complete": false,
+     "all_covered": 3,
+     "mean_fit": 0.61,
+     "usd": 0.02,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 3,
+     "required": 4,
+     "complete": false,
+     "all_covered": 3,
+     "mean_fit": 0.67,
+     "usd": 0.0272,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 2,
+     "required": 4,
+     "complete": false,
+     "all_covered": 2,
+     "mean_fit": 0.41,
+     "usd": 0.003,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 4,
+     "required": 4,
+     "complete": true,
+     "all_covered": 5,
+     "mean_fit": 0.93,
+     "usd": 0.016,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "treg",
+    "alexandria"
+   ]
+  },
+  {
+   "id": "workflow.job_search",
+   "steps": [
+    {
+     "do": "Search open job postings across job boards and company career pages by title, location and remote",
+     "optional": false,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "jobspipe.dev",
+      "covered": true,
+      "call": "treg",
+      "usd": 0.000016,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.97,
+      "best": "jobspipe.dev",
+      "covered": true,
+      "call": "treg",
+      "usd": 0.000016,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.9,
+      "best": "bytemine.ai",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.66,
+      "best": "apify.com",
+      "covered": true,
+      "call": "apify.com",
+      "usd": 0.002,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.95,
+      "best": "blitz-api.ai",
+      "covered": true,
+      "call": "blitz-api.ai",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "judged": 36,
+     "unanswered": 0
+    },
+    {
+     "do": "Get the full description and requirements of one job posting from its URL",
+     "optional": false,
+     "served": [
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "smartrecruiters.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.96,
+      "best": "harvestapi.io",
+      "covered": true,
+      "call": "smartrecruiters.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.97,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.93,
+      "best": "mrscraper.com",
+      "covered": true,
+      "call": "mrscraper.com",
+      "usd": 0.001,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.97,
+      "best": "workable",
+      "covered": true,
+      "call": "workable",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 38,
+     "unanswered": 0
+    },
+    {
+     "do": "Get the salary range for a job title in a city",
+     "optional": false,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.96,
+      "best": "treg",
+      "covered": true,
+      "call": "crawl4ai.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.96,
+      "best": "treg",
+      "covered": true,
+      "call": "crawl4ai.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.92,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.83,
+      "best": "apify.com",
+      "covered": true,
+      "call": "apify.com",
+      "usd": 0.002,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.94,
+      "best": "dol.gov",
+      "covered": true,
+      "call": "dol.gov",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 38,
+     "unanswered": 0
+    },
+    {
+     "do": "Get a company's size, funding, industry and growth from its name or domain",
+     "optional": false,
+     "served": [
+      "treg",
+      "orthogonal",
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.96,
+      "best": "datalegion.ai",
+      "covered": true,
+      "call": "thecompaniesapi.com",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.96,
+      "best": "datalegion.ai",
+      "covered": true,
+      "call": "companyenrich.com",
+      "usd": 0.0098,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.96,
+      "best": "datalegion.ai",
+      "covered": true,
+      "call": "datalegion.ai",
+      "usd": 0.0109,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "monid": {
+      "fit": 0.92,
+      "best": "peopledatalabs.com",
+      "covered": true,
+      "call": "contactout.com",
+      "usd": 0.02,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.96,
+      "best": "datalegion.ai",
+      "covered": true,
+      "call": "thecompaniesapi.com",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "judged": 24,
+     "unanswered": 0
+    },
+    {
+     "do": "Read employee reviews and ratings of a company as an employer",
+     "optional": true,
+     "served": [
+      "treg",
+      "orthogonal",
+      "monid"
+     ],
+     "mixed": {
+      "fit": 0.96,
+      "best": "akta.pro",
+      "covered": true,
+      "call": "crawl4ai.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.96,
+      "best": "akta.pro",
+      "covered": true,
+      "call": "crawl4ai.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.96,
+      "best": "akta.pro",
+      "covered": true,
+      "call": "akta.pro",
+      "usd": 0.0981,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "monid": {
+      "fit": 0.96,
+      "best": "akta.pro",
+      "covered": true,
+      "call": "akta.pro",
+      "usd": 0.0015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.39,
+      "best": "aviato.co",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "judged": 30,
+     "unanswered": 0
+    },
+    {
+     "do": "Find people at a company by job title, such as a recruiter or hiring manager",
+     "optional": false,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "crawl4ai.com",
+      "covered": true,
+      "call": "leadsforge.ai",
+      "usd": 0,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.98,
+      "best": "crawl4ai.com",
+      "covered": true,
+      "call": "apollo.io",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.97,
+      "best": "companyenrich.com",
+      "covered": true,
+      "call": "apollo.io",
+      "usd": 0.002,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "monid": {
+      "fit": 0.97,
+      "best": "outbound.dev",
+      "covered": true,
+      "call": "apollo.io",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.97,
+      "best": "icypeas.com",
+      "covered": true,
+      "call": "leadsforge.ai",
+      "usd": 0,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 29,
+     "unanswered": 0
+    },
+    {
+     "do": "Find a person's work email from their name and company domain",
+     "optional": true,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.99,
+      "best": "forager.ai",
+      "covered": true,
+      "call": "orbisearch.com",
+      "usd": 0.003,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.99,
+      "best": "forager.ai",
+      "covered": true,
+      "call": "tomba.io",
+      "usd": 0.0089,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.98,
+      "best": "bytemine.ai",
+      "covered": true,
+      "call": "airscale.io",
+      "usd": 0.008175,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.98,
+      "best": "hunter.io",
+      "covered": true,
+      "call": "contactout.com",
+      "usd": 0.02,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.98,
+      "best": "hunter.io",
+      "covered": true,
+      "call": "orbisearch.com",
+      "usd": 0.003,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "judged": 32,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 5,
+     "required": 5,
+     "complete": true,
+     "all_covered": 7,
+     "mean_fit": 0.97,
+     "usd": 0.0012,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 5,
+     "required": 5,
+     "complete": true,
+     "all_covered": 7,
+     "mean_fit": 0.97,
+     "usd": 0.01,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 5,
+     "required": 5,
+     "complete": true,
+     "all_covered": 7,
+     "mean_fit": 0.95,
+     "usd": 0.0134,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 5,
+     "required": 5,
+     "complete": true,
+     "all_covered": 7,
+     "mean_fit": 0.89,
+     "usd": 0.025,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 5,
+     "required": 5,
+     "complete": true,
+     "all_covered": 6,
+     "mean_fit": 0.88,
+     "usd": 0.012,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "treg",
+    "orthogonal"
+   ]
+  },
+  {
+   "id": "workflow.literature_review",
+   "steps": [
+    {
+     "do": "Search academic papers on a topic",
+     "optional": false,
+     "served": [
+      "treg",
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "tinyfish.ai",
+      "covered": true,
+      "call": "firecrawlresearchindex",
+      "usd": 0,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.98,
+      "best": "tinyfish.ai",
+      "covered": true,
+      "call": "crawl4ai.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.97,
+      "best": "serper.dev",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.001079,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.97,
+      "best": "apify.com",
+      "covered": true,
+      "call": "tinyfish.ai",
+      "usd": 0.00175,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.98,
+      "best": "firecrawlresearchindex",
+      "covered": true,
+      "call": "firecrawlresearchindex",
+      "usd": 0,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 34,
+     "unanswered": 0
+    },
+    {
+     "do": "Get the full text of a research paper",
+     "optional": false,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.71,
+      "best": "europepmc.org",
+      "covered": true,
+      "call": "exa.ai",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "treg": {
+      "fit": 0.42,
+      "best": "keenable.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.61,
+      "best": "extructai",
+      "covered": true,
+      "call": "extructai",
+      "usd": null,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.68,
+      "best": "exa.ai",
+      "covered": true,
+      "call": "exa.ai",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.71,
+      "best": "europepmc.org",
+      "covered": true,
+      "call": "europepmc.org",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 34,
+     "unanswered": 0
+    },
+    {
+     "do": "List the papers that cite a given paper",
+     "optional": true,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "ieeexplore.ieee.org",
+      "covered": true,
+      "call": "ieeexplore.ieee.org",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.2,
+      "best": "keenable.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.12,
+      "best": "serper.dev",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "monid": {
+      "fit": 0.94,
+      "best": "apify.com",
+      "covered": true,
+      "call": "apify.com",
+      "usd": 0.019564,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.97,
+      "best": "ieeexplore.ieee.org",
+      "covered": true,
+      "call": "ieeexplore.ieee.org",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 37,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 2,
+     "required": 2,
+     "complete": true,
+     "all_covered": 3,
+     "mean_fit": 0.89,
+     "usd": 0.001,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 1,
+     "required": 2,
+     "complete": false,
+     "all_covered": 1,
+     "mean_fit": 0.53,
+     "usd": 0.0001,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 2,
+     "required": 2,
+     "complete": true,
+     "all_covered": 2,
+     "mean_fit": 0.57,
+     "usd": 0.0011,
+     "usage_priced": 1
+    },
+    "monid": {
+     "required_covered": 2,
+     "required": 2,
+     "complete": true,
+     "all_covered": 3,
+     "mean_fit": 0.86,
+     "usd": 0.0027,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 2,
+     "required": 2,
+     "complete": true,
+     "all_covered": 3,
+     "mean_fit": 0.89,
+     "usd": 0.005,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "treg",
+    "alexandria"
+   ]
+  },
+  {
+   "id": "workflow.local_business_leads",
+   "steps": [
+    {
+     "do": "Find local businesses of a type in an area from Google Maps, with websites and phone numbers",
+     "optional": false,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "apify.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "treg": {
+      "fit": 0.98,
+      "best": "apify.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.97,
+      "best": "serper.dev",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "monid": {
+      "fit": 0.98,
+      "best": "apify.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.74,
+      "best": "firecrawlmaps",
+      "covered": true,
+      "call": "firecrawlmaps",
+      "usd": 0.01,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 32,
+     "unanswered": 0
+    },
+    {
+     "do": "Find the contact emails for a business from its website or domain",
+     "optional": false,
+     "served": [
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.96,
+      "best": "scalelist.com",
+      "covered": true,
+      "call": "hunter.io",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "treg": {
+      "fit": 0.92,
+      "best": "findymail.com",
+      "covered": true,
+      "call": "tomba.io",
+      "usd": 0.0089,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.96,
+      "best": "scalelist.com",
+      "covered": true,
+      "call": "tomba.io",
+      "usd": 0.01,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "monid": {
+      "fit": 0.74,
+      "best": "hunter.io",
+      "covered": true,
+      "call": "hunter.io",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.91,
+      "best": "tomba.io",
+      "covered": true,
+      "call": "icypeas.com",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "judged": 27,
+     "unanswered": 0
+    },
+    {
+     "do": "Check that an email address is deliverable",
+     "optional": true,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "outbound.dev",
+      "covered": true,
+      "call": "trykitt.ai",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.97,
+      "best": "descovo.com",
+      "covered": true,
+      "call": "dropleads",
+      "usd": 0.0018,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.97,
+      "best": "hunter.io",
+      "covered": true,
+      "call": "bytecheck.ai",
+      "usd": 0.001962,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.98,
+      "best": "outbound.dev",
+      "covered": true,
+      "call": "contactout.com",
+      "usd": 0.01,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.97,
+      "best": "hunter.io",
+      "covered": true,
+      "call": "trykitt.ai",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "judged": 29,
+     "unanswered": 0
+    },
+    {
+     "do": "Read the Google reviews of a local business",
+     "optional": true,
+     "served": [
+      "treg",
+      "monid"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "apify.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.93,
+      "best": "litescrape.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.93,
+      "best": "litescrape.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "monid": {
+      "fit": 0.97,
+      "best": "apify.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.95,
+      "best": "firecrawlmaps",
+      "covered": true,
+      "call": "uhaul.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 30,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 2,
+     "required": 2,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.97,
+     "usd": 0.0001,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 2,
+     "required": 2,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.95,
+     "usd": 0.0091,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 2,
+     "required": 2,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.96,
+     "usd": 0.0102,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 2,
+     "required": 2,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.92,
+     "usd": 0.0001,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 2,
+     "required": 2,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.89,
+     "usd": 0.01,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "treg",
+    "orthogonal"
+   ]
+  },
+  {
+   "id": "workflow.name_availability",
+   "steps": [
+    {
+     "do": "Check whether domain names are available to register",
+     "optional": false,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "namecheap.com",
+      "covered": true,
+      "call": "namecheap.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.18,
+      "best": "upspring.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.47,
+      "best": "fiber.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "monid": {
+      "fit": 0.25,
+      "best": "dataforseo.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.98,
+      "best": "namecheap.com",
+      "covered": true,
+      "call": "namecheap.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 30,
+     "unanswered": 0
+    },
+    {
+     "do": "Search registered trademarks for a name",
+     "optional": false,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.96,
+      "best": "branddbwipoint",
+      "covered": true,
+      "call": "branddbwipoint",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.49,
+      "best": "tikhub.io",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.03,
+      "best": "tryfundable.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "monid": {
+      "fit": 0.14,
+      "best": "context.dev",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.96,
+      "best": "branddbwipoint",
+      "covered": true,
+      "call": "branddbwipoint",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 30,
+     "unanswered": 0
+    },
+    {
+     "do": "Check whether a company name is available in a business register",
+     "optional": true,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.96,
+      "best": "businessregistration.utah.gov",
+      "covered": true,
+      "call": "corpoapi.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.9,
+      "best": "corpoapi.com",
+      "covered": true,
+      "call": "corpoapi.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.54,
+      "best": "crustdata.com",
+      "covered": true,
+      "call": "crustdata.com",
+      "usd": null,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "monid": {
+      "fit": 0.53,
+      "best": "akta.pro",
+      "covered": true,
+      "call": "akta.pro",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.96,
+      "best": "businessregistration.utah.gov",
+      "covered": true,
+      "call": "akta.pro",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "judged": 33,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 2,
+     "required": 2,
+     "complete": true,
+     "all_covered": 3,
+     "mean_fit": 0.97,
+     "usd": 0.01,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 0,
+     "required": 2,
+     "complete": false,
+     "all_covered": 1,
+     "mean_fit": 0.52,
+     "usd": 0,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 0,
+     "required": 2,
+     "complete": false,
+     "all_covered": 1,
+     "mean_fit": 0.35,
+     "usd": 0,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 0,
+     "required": 2,
+     "complete": false,
+     "all_covered": 1,
+     "mean_fit": 0.31,
+     "usd": 0,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 2,
+     "required": 2,
+     "complete": true,
+     "all_covered": 3,
+     "mean_fit": 0.97,
+     "usd": 0.01,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "alexandria"
+   ]
+  },
+  {
+   "id": "workflow.podcast_repurpose",
+   "steps": [
+    {
+     "do": "Transcribe an audio file to text",
+     "optional": false,
+     "served": [
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.99,
+      "best": "allmodels",
+      "covered": true,
+      "call": "allmodels",
+      "usd": 0.01,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "treg": {
+      "fit": 0.12,
+      "best": "getanyapi.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.99,
+      "best": "allmodels",
+      "covered": true,
+      "call": "allmodels",
+      "usd": 0.01,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.12,
+      "best": "saperly.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.68,
+      "best": "particle",
+      "covered": true,
+      "call": "particle",
+      "usd": 0.015,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 32,
+     "unanswered": 0
+    },
+    {
+     "do": "Generate text with a large language model from a prompt",
+     "optional": false,
+     "served": [
+      "treg",
+      "monid"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "treg": {
+      "fit": 0.97,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.0007,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.96,
+      "best": "joinmassive",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.97,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0.0006,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.9,
+      "best": "cloro.dev",
+      "covered": true,
+      "call": "cloro.dev",
+      "usd": 0.005,
+      "sellers": [
+       "treg",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "judged": 30,
+     "unanswered": 0
+    },
+    {
+     "do": "Generate an image from a text prompt",
+     "optional": false,
+     "served": [
+      "treg",
+      "orthogonal",
+      "monid"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "minimax.io",
+      "covered": true,
+      "call": "abstract",
+      "usd": 0.001,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "treg": {
+      "fit": 0.98,
+      "best": "minimax.io",
+      "covered": true,
+      "call": "replicate.com",
+      "usd": 0.003,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.98,
+      "best": "minimax.io",
+      "covered": true,
+      "call": "abstract",
+      "usd": 0.001,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.98,
+      "best": "minimax.io",
+      "covered": true,
+      "call": "minimax.io",
+      "usd": 0.0035,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.07,
+      "best": "earth.search.aws.element84.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "judged": 38,
+     "unanswered": 0
+    },
+    {
+     "do": "Turn text into speech audio",
+     "optional": true,
+     "served": [
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.99,
+      "best": "fish.audio",
+      "covered": true,
+      "call": "fish.audio",
+      "usd": null,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.99,
+      "best": "fish.audio",
+      "covered": true,
+      "call": "fish.audio",
+      "usd": null,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.99,
+      "best": "allmodels",
+      "covered": true,
+      "call": "allmodels",
+      "usd": null,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.98,
+      "best": "heygen.com",
+      "covered": true,
+      "call": "heygen.com",
+      "usd": null,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.13,
+      "best": "librivox.org",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "judged": 37,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.98,
+     "usd": 0.0112,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 2,
+     "required": 3,
+     "complete": false,
+     "all_covered": 3,
+     "mean_fit": 0.76,
+     "usd": 0.0037,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.98,
+     "usd": 0.0112,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 2,
+     "required": 3,
+     "complete": false,
+     "all_covered": 3,
+     "mean_fit": 0.76,
+     "usd": 0.0041,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 2,
+     "required": 3,
+     "complete": false,
+     "all_covered": 2,
+     "mean_fit": 0.45,
+     "usd": 0.02,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "treg",
+    "orthogonal"
+   ]
+  },
+  {
+   "id": "workflow.publish_website",
+   "steps": [
+    {
+     "do": "Research a topic on the web and return an answer with cited sources",
+     "optional": true,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "you.com",
+      "covered": true,
+      "call": "firecrawl",
+      "usd": 0,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.97,
+      "best": "you.com",
+      "covered": true,
+      "call": "crawl4ai.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.97,
+      "best": "you.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "monid": {
+      "fit": 0.96,
+      "best": "mrscraper.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.92,
+      "best": "cloro.dev",
+      "covered": true,
+      "call": "firecrawl",
+      "usd": 0,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 34,
+     "unanswered": 0
+    },
+    {
+     "do": "Generate text with a large language model from a prompt",
+     "optional": false,
+     "served": [
+      "treg",
+      "monid"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "treg": {
+      "fit": 0.97,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.0007,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.96,
+      "best": "joinmassive",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.97,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0.0006,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.9,
+      "best": "cloro.dev",
+      "covered": true,
+      "call": "cloro.dev",
+      "usd": 0.005,
+      "sellers": [
+       "treg",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "judged": 30,
+     "unanswered": 0
+    },
+    {
+     "do": "Generate an image from a text prompt",
+     "optional": false,
+     "served": [
+      "treg",
+      "orthogonal",
+      "monid"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "minimax.io",
+      "covered": true,
+      "call": "abstract",
+      "usd": 0.001,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "treg": {
+      "fit": 0.98,
+      "best": "minimax.io",
+      "covered": true,
+      "call": "replicate.com",
+      "usd": 0.003,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.98,
+      "best": "minimax.io",
+      "covered": true,
+      "call": "abstract",
+      "usd": 0.001,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.98,
+      "best": "minimax.io",
+      "covered": true,
+      "call": "minimax.io",
+      "usd": 0.0035,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.07,
+      "best": "earth.search.aws.element84.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "judged": 38,
+     "unanswered": 0
+    },
+    {
+     "do": "Host and publish a static website",
+     "optional": false,
+     "served": [],
+     "mixed": {
+      "fit": 0.03,
+      "best": "x.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "treg": {
+      "fit": 0.03,
+      "best": "x.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.02,
+      "best": "tinyfish.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "monid": {
+      "fit": 0.02,
+      "best": "context.dev",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.03,
+      "best": "edmondo.jp",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "judged": 34,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 2,
+     "required": 3,
+     "complete": false,
+     "all_covered": 3,
+     "mean_fit": 0.74,
+     "usd": 0.0012,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 2,
+     "required": 3,
+     "complete": false,
+     "all_covered": 3,
+     "mean_fit": 0.74,
+     "usd": 0.0037,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 2,
+     "required": 3,
+     "complete": false,
+     "all_covered": 3,
+     "mean_fit": 0.73,
+     "usd": 0.0012,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 2,
+     "required": 3,
+     "complete": false,
+     "all_covered": 3,
+     "mean_fit": 0.73,
+     "usd": 0.0041,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 1,
+     "required": 3,
+     "complete": false,
+     "all_covered": 2,
+     "mean_fit": 0.48,
+     "usd": 0.005,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "treg"
+   ]
+  },
+  {
+   "id": "workflow.seo_competitor_analysis",
+   "steps": [
+    {
+     "do": "List the keywords a domain ranks for in Google, with positions and search volume",
+     "optional": false,
+     "served": [
+      "monid"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "ahrefs.com",
+      "covered": true,
+      "call": "moz.com",
+      "usd": 0.001,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.97,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "spyfu.com",
+      "usd": 0.005,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.92,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.005396,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.98,
+      "best": "ahrefs.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0.01212,
+      "sellers": [
+       "treg",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.97,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "moz.com",
+      "usd": 0.001,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 33,
+     "unanswered": 0
+    },
+    {
+     "do": "Estimate a website's monthly traffic",
+     "optional": false,
+     "served": [
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.94,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "spyfu.com",
+      "usd": 0.001,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.92,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "spyfu.com",
+      "usd": 0.001,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.94,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.002278,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.92,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0.01212,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.87,
+      "best": "similarweb.com",
+      "covered": true,
+      "call": "similarweb.com",
+      "usd": 0.045,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 35,
+     "unanswered": 0
+    },
+    {
+     "do": "List the backlinks pointing to a domain",
+     "optional": false,
+     "served": [
+      "treg",
+      "monid",
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "seranking.com",
+      "usd": 0.000179,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.98,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "seranking.com",
+      "usd": 0.000179,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.98,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.005461,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.98,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "ahrefs.com",
+      "usd": 0.00387,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.98,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "serpstat.com",
+      "usd": 0.001,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 33,
+     "unanswered": 0
+    },
+    {
+     "do": "Get the Google search results for a keyword",
+     "optional": false,
+     "served": [
+      "treg",
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "litescrape.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.98,
+      "best": "litescrape.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.98,
+      "best": "litescrape.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "monid": {
+      "fit": 0.98,
+      "best": "litescrape.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.98,
+      "best": "cloro.dev",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "judged": 28,
+     "unanswered": 0
+    },
+    {
+     "do": "Get the monthly search volume for keywords",
+     "optional": true,
+     "served": [
+      "treg",
+      "monid",
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "treg",
+      "covered": true,
+      "call": "googleads",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.97,
+      "best": "treg",
+      "covered": true,
+      "call": "googleads",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.95,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.005396,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.97,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "ahrefs.com",
+      "usd": 0.00129,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.97,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "ezzsearch.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 31,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 4,
+     "required": 4,
+     "complete": true,
+     "all_covered": 5,
+     "mean_fit": 0.97,
+     "usd": 0.0022,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 4,
+     "required": 4,
+     "complete": true,
+     "all_covered": 5,
+     "mean_fit": 0.96,
+     "usd": 0.0062,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 4,
+     "required": 4,
+     "complete": true,
+     "all_covered": 5,
+     "mean_fit": 0.95,
+     "usd": 0.0133,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 4,
+     "required": 4,
+     "complete": true,
+     "all_covered": 5,
+     "mean_fit": 0.97,
+     "usd": 0.0283,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 4,
+     "required": 4,
+     "complete": true,
+     "all_covered": 5,
+     "mean_fit": 0.95,
+     "usd": 0.048,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "treg",
+    "orthogonal",
+    "monid"
+   ]
+  },
+  {
+   "id": "workflow.smart_purchase",
+   "steps": [
+    {
+     "do": "Compare a product's current price across online stores",
+     "optional": false,
+     "served": [
+      "treg",
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.94,
+      "best": "serper.dev",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "treg": {
+      "fit": 0.94,
+      "best": "serper.dev",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.94,
+      "best": "serper.dev",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.8,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0.002,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.88,
+      "best": "prisjagt.dk",
+      "covered": true,
+      "call": "prisjagt.dk",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 36,
+     "unanswered": 0
+    },
+    {
+     "do": "Read customer reviews of a product",
+     "optional": false,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.96,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "treg": {
+      "fit": 0.95,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.96,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "monid": {
+      "fit": 0.94,
+      "best": "apify.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.95,
+      "best": "flipkart.com",
+      "covered": true,
+      "call": "flipkart.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 32,
+     "unanswered": 0
+    },
+    {
+     "do": "Get the price history of a product over time",
+     "optional": true,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.95,
+      "best": "tcgplayer.com",
+      "covered": true,
+      "call": "tcgplayer.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.7,
+      "best": "coingecko.com",
+      "covered": true,
+      "call": "coingecko.com",
+      "usd": null,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.71,
+      "best": "asksurf.ai",
+      "covered": true,
+      "call": "asksurf.ai",
+      "usd": 0.01308,
+      "sellers": [
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "monid": {
+      "fit": 0.71,
+      "best": "asksurf.ai",
+      "covered": true,
+      "call": "asksurf.ai",
+      "usd": 0.012,
+      "sellers": [
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.95,
+      "best": "tcgplayer.com",
+      "covered": true,
+      "call": "tcgplayer.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 35,
+     "unanswered": 0
+    },
+    {
+     "do": "Find coupon codes for an online store",
+     "optional": true,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.92,
+      "best": "firecrawl",
+      "covered": true,
+      "call": "firecrawl",
+      "usd": 0,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.04,
+      "best": "serper.dev",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.33,
+      "best": "getanyapi.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "monid": {
+      "fit": 0.08,
+      "best": "mrscraper.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.92,
+      "best": "firecrawl",
+      "covered": true,
+      "call": "firecrawl",
+      "usd": 0,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 35,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 2,
+     "required": 2,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.94,
+     "usd": 0.0003,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 2,
+     "required": 2,
+     "complete": true,
+     "all_covered": 3,
+     "mean_fit": 0.66,
+     "usd": 0.0011,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 2,
+     "required": 2,
+     "complete": true,
+     "all_covered": 3,
+     "mean_fit": 0.73,
+     "usd": 0.0003,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 2,
+     "required": 2,
+     "complete": true,
+     "all_covered": 3,
+     "mean_fit": 0.63,
+     "usd": 0.0022,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 2,
+     "required": 2,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.93,
+     "usd": 0.01,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "treg",
+    "alexandria"
+   ]
+  },
+  {
+   "id": "workflow.startup_market_map",
+   "steps": [
+    {
+     "do": "Find a company's competitors and similar companies from its domain",
+     "optional": false,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "airscale.io",
+      "covered": true,
+      "call": "leadsforge.ai",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.96,
+      "best": "tomba.io",
+      "covered": true,
+      "call": "tomba.io",
+      "usd": 0.0089,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.97,
+      "best": "airscale.io",
+      "covered": true,
+      "call": "airscale.io",
+      "usd": 0.002044,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.94,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "ahrefs.com",
+      "usd": 0.00903,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.97,
+      "best": "findymail.com",
+      "covered": true,
+      "call": "leadsforge.ai",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "judged": 29,
+     "unanswered": 0
+    },
+    {
+     "do": "Get a company's funding rounds and investors",
+     "optional": false,
+     "served": [
+      "treg"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "leadmagic.io",
+      "covered": true,
+      "call": "fireround",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.97,
+      "best": "leadmagic.io",
+      "covered": true,
+      "call": "aviato.co",
+      "usd": 0.01,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.9,
+      "best": "aviato.co",
+      "covered": true,
+      "call": "tryfundable.ai",
+      "usd": 0.06,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "monid": {
+      "fit": 0.84,
+      "best": "tryfundable.ai",
+      "covered": true,
+      "call": "tryfundable.ai",
+      "usd": 0.06,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.93,
+      "best": "fireround",
+      "covered": true,
+      "call": "fireround",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 27,
+     "unanswered": 0
+    },
+    {
+     "do": "Estimate a website's monthly traffic",
+     "optional": false,
+     "served": [
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.94,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "spyfu.com",
+      "usd": 0.001,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.92,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "spyfu.com",
+      "usd": 0.001,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.94,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.002278,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.92,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0.01212,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.87,
+      "best": "similarweb.com",
+      "covered": true,
+      "call": "similarweb.com",
+      "usd": 0.045,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 35,
+     "unanswered": 0
+    },
+    {
+     "do": "Get recent news articles about a company",
+     "optional": true,
+     "served": [
+      "monid"
+     ],
+     "mixed": {
+      "fit": 0.96,
+      "best": "financialdatasets.ai",
+      "covered": true,
+      "call": "finnhub.io",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.96,
+      "best": "financialdatasets.ai",
+      "covered": true,
+      "call": "finnhub.io",
+      "usd": 0,
+      "sellers": [
+       "treg",
+       "alexandria"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.96,
+      "best": "financialdatasets.ai",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.001079,
+      "sellers": [
+       "treg",
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.96,
+      "best": "akta.pro",
+      "covered": true,
+      "call": "s1.dev",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.96,
+      "best": "akta.pro",
+      "covered": true,
+      "call": "akta.pro",
+      "usd": 0.001,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid",
+       "alexandria"
+      ]
+     },
+     "judged": 27,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.96,
+     "usd": 0.006,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.95,
+     "usd": 0.0199,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.94,
+     "usd": 0.0643,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.91,
+     "usd": 0.0811,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.93,
+     "usd": 0.05,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "treg",
+    "orthogonal",
+    "alexandria"
+   ]
+  },
+  {
+   "id": "workflow.travel_trip_plan",
+   "steps": [
+    {
+     "do": "Search flights between two cities on given dates, with prices",
+     "optional": false,
+     "served": [
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "fiber.ai",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "treg": {
+      "fit": 0.01,
+      "best": "serpapi.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.98,
+      "best": "fiber.ai",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.97,
+      "best": "apify.com",
+      "covered": true,
+      "call": "mrscraper.com",
+      "usd": 0.001,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.93,
+      "best": "alaskaair.com",
+      "covered": true,
+      "call": "alaskaair.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 38,
+     "unanswered": 0
+    },
+    {
+     "do": "Search hotels or short-term rentals in a city for given dates, with prices",
+     "optional": false,
+     "served": [
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.96,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "treg": {
+      "fit": 0.96,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0.004,
+      "sellers": [
+       "treg",
+       "monid"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.96,
+      "best": "fiber.ai",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "orthogonal"
+      ]
+     },
+     "monid": {
+      "fit": 0.96,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "mrscraper.com",
+      "usd": 0.001,
+      "sellers": [
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.95,
+      "best": "airbnb.com",
+      "covered": true,
+      "call": "airbnb.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 36,
+     "unanswered": 0
+    },
+    {
+     "do": "Get the weather forecast for a city",
+     "optional": false,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "amap.com",
+      "covered": true,
+      "call": "crawl4ai.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.95,
+      "best": "crawl4ai.com",
+      "covered": true,
+      "call": "crawl4ai.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.36,
+      "best": "precip.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "monid": {
+      "fit": 0.08,
+      "best": "cloro.dev",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.97,
+      "best": "amap.com",
+      "covered": true,
+      "call": "open.meteo.com",
+      "usd": 0.001,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 39,
+     "unanswered": 0
+    },
+    {
+     "do": "Find things to do and attractions in a city",
+     "optional": false,
+     "served": [
+      "orthogonal"
+     ],
+     "mixed": {
+      "fit": 0.94,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "treg": {
+      "fit": 0.89,
+      "best": "serpapi.com",
+      "covered": true,
+      "call": "serpapi.com",
+      "usd": 0.015,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.94,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "monid": {
+      "fit": 0.94,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.9,
+      "best": "tripadvisor",
+      "covered": true,
+      "call": "tripadvisor",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 35,
+     "unanswered": 0
+    },
+    {
+     "do": "Read traveler reviews of a hotel, restaurant or attraction",
+     "optional": true,
+     "served": [
+      "monid"
+     ],
+     "mixed": {
+      "fit": 0.96,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "treg": {
+      "fit": 0.95,
+      "best": "dataforseo.com",
+      "covered": true,
+      "call": "dataforseo.com",
+      "usd": 0,
+      "sellers": [
+       "treg"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.96,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.000164,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "monid": {
+      "fit": 0.95,
+      "best": "mrscraper.com",
+      "covered": true,
+      "call": "litescrape.com",
+      "usd": 0.00015,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.92,
+      "best": "agoda.com",
+      "covered": true,
+      "call": "agoda.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 31,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 4,
+     "required": 4,
+     "complete": true,
+     "all_covered": 5,
+     "mean_fit": 0.96,
+     "usd": 0.0006,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 3,
+     "required": 4,
+     "complete": false,
+     "all_covered": 4,
+     "mean_fit": 0.75,
+     "usd": 0.0192,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 3,
+     "required": 4,
+     "complete": false,
+     "all_covered": 4,
+     "mean_fit": 0.84,
+     "usd": 0.0005,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 3,
+     "required": 4,
+     "complete": false,
+     "all_covered": 4,
+     "mean_fit": 0.78,
+     "usd": 0.0022,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 4,
+     "required": 4,
+     "complete": true,
+     "all_covered": 5,
+     "mean_fit": 0.93,
+     "usd": 0.016,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "orthogonal",
+    "alexandria"
+   ]
+  },
+  {
+   "id": "workflow.used_car_check",
+   "steps": [
+    {
+     "do": "Decode a vehicle VIN into its make, model, year and specs",
+     "optional": false,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "vpic.nhtsa.dot.gov",
+      "covered": true,
+      "call": "vpic.nhtsa.dot.gov",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.01,
+      "best": "crawl4ai.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.02,
+      "best": "litescrape.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "monid": {
+      "fit": 0.03,
+      "best": "context.dev",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.98,
+      "best": "vpic.nhtsa.dot.gov",
+      "covered": true,
+      "call": "vpic.nhtsa.dot.gov",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 32,
+     "unanswered": 0
+    },
+    {
+     "do": "Look up the safety recalls for a vehicle",
+     "optional": false,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.95,
+      "best": "nhtsa.gov",
+      "covered": true,
+      "call": "nhtsa.gov",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.28,
+      "best": "tinyfish.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.14,
+      "best": "litescrape.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "monid": {
+      "fit": 0.3,
+      "best": "firecrawl",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.95,
+      "best": "nhtsa.gov",
+      "covered": true,
+      "call": "nhtsa.gov",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 36,
+     "unanswered": 0
+    },
+    {
+     "do": "Get the market value of a used car from its make, model, year and mileage",
+     "optional": false,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.87,
+      "best": "kbb.com",
+      "covered": true,
+      "call": "kbb.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.08,
+      "best": "litescrape.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.26,
+      "best": "getanyapi.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "monid": {
+      "fit": 0.08,
+      "best": "litescrape.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.87,
+      "best": "kbb.com",
+      "covered": true,
+      "call": "kbb.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 35,
+     "unanswered": 0
+    },
+    {
+     "do": "Search used car listings for a make and model near a ZIP code",
+     "optional": false,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.98,
+      "best": "cars.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.002,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.73,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.002,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "orthogonal": {
+      "fit": 0.73,
+      "best": "getanyapi.com",
+      "covered": true,
+      "call": "getanyapi.com",
+      "usd": 0.003488,
+      "sellers": [
+       "treg",
+       "orthogonal",
+       "alexandria"
+      ]
+     },
+     "monid": {
+      "fit": 0.18,
+      "best": "litescrape.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.98,
+      "best": "cars.com",
+      "covered": true,
+      "call": "cars.com",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 34,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 4,
+     "required": 4,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.94,
+     "usd": 0.017,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 1,
+     "required": 4,
+     "complete": false,
+     "all_covered": 1,
+     "mean_fit": 0.28,
+     "usd": 0.002,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 1,
+     "required": 4,
+     "complete": false,
+     "all_covered": 1,
+     "mean_fit": 0.29,
+     "usd": 0.0035,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 0,
+     "required": 4,
+     "complete": false,
+     "all_covered": 0,
+     "mean_fit": 0.15,
+     "usd": 0,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 4,
+     "required": 4,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.94,
+     "usd": 0.02,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "alexandria"
+   ]
+  },
+  {
+   "id": "workflow.wallet_investigation",
+   "steps": [
+    {
+     "do": "Get the token balances and portfolio of a crypto wallet address",
+     "optional": false,
+     "served": [
+      "orthogonal",
+      "monid"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "asksurf.ai",
+      "covered": true,
+      "call": "asksurf.ai",
+      "usd": 0.012,
+      "sellers": [
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "treg": {
+      "fit": 0.02,
+      "best": "coingecko.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.97,
+      "best": "asksurf.ai",
+      "covered": true,
+      "call": "asksurf.ai",
+      "usd": 0.01308,
+      "sellers": [
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "monid": {
+      "fit": 0.97,
+      "best": "asksurf.ai",
+      "covered": true,
+      "call": "asksurf.ai",
+      "usd": 0.012,
+      "sellers": [
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.17,
+      "best": "gmgn.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "judged": 31,
+     "unanswered": 0
+    },
+    {
+     "do": "Get the transaction history of a crypto wallet address",
+     "optional": false,
+     "served": [
+      "orthogonal",
+      "monid"
+     ],
+     "mixed": {
+      "fit": 0.97,
+      "best": "asksurf.ai",
+      "covered": true,
+      "call": "mempoolspace",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.03,
+      "best": "valyu.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.97,
+      "best": "asksurf.ai",
+      "covered": true,
+      "call": "asksurf.ai",
+      "usd": 0.01308,
+      "sellers": [
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "monid": {
+      "fit": 0.97,
+      "best": "asksurf.ai",
+      "covered": true,
+      "call": "asksurf.ai",
+      "usd": 0.012,
+      "sellers": [
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.88,
+      "best": "mempoolspace",
+      "covered": true,
+      "call": "mempoolspace",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 30,
+     "unanswered": 0
+    },
+    {
+     "do": "Find who owns or controls a crypto wallet address from its entity labels",
+     "optional": false,
+     "served": [
+      "orthogonal",
+      "monid"
+     ],
+     "mixed": {
+      "fit": 0.87,
+      "best": "asksurf.ai",
+      "covered": true,
+      "call": "gmgn.ai",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.17,
+      "best": "exa.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.87,
+      "best": "asksurf.ai",
+      "covered": true,
+      "call": "asksurf.ai",
+      "usd": 0.01308,
+      "sellers": [
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "monid": {
+      "fit": 0.87,
+      "best": "asksurf.ai",
+      "covered": true,
+      "call": "asksurf.ai",
+      "usd": 0.012,
+      "sellers": [
+       "orthogonal",
+       "monid"
+      ]
+     },
+     "alexandria": {
+      "fit": 0.56,
+      "best": "gmgn.ai",
+      "covered": true,
+      "call": "gmgn.ai",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 30,
+     "unanswered": 0
+    },
+    {
+     "do": "Screen a crypto wallet address against sanctions lists",
+     "optional": true,
+     "served": [
+      "alexandria"
+     ],
+     "mixed": {
+      "fit": 0.92,
+      "best": "sanctionssearch.ofac.treas.gov",
+      "covered": true,
+      "call": "sanctionssearch.ofac.treas.gov",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "treg": {
+      "fit": 0.34,
+      "best": "openmart.com",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "orthogonal": {
+      "fit": 0.44,
+      "best": "asksurf.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "monid": {
+      "fit": 0.44,
+      "best": "asksurf.ai",
+      "covered": false,
+      "call": null,
+      "usd": null,
+      "sellers": []
+     },
+     "alexandria": {
+      "fit": 0.92,
+      "best": "sanctionssearch.ofac.treas.gov",
+      "covered": true,
+      "call": "sanctionssearch.ofac.treas.gov",
+      "usd": 0.005,
+      "sellers": [
+       "alexandria"
+      ]
+     },
+     "judged": 32,
+     "unanswered": 0
+    }
+   ],
+   "plan": {
+    "mixed": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 4,
+     "mean_fit": 0.93,
+     "usd": 0.022,
+     "usage_priced": 0
+    },
+    "treg": {
+     "required_covered": 0,
+     "required": 3,
+     "complete": false,
+     "all_covered": 0,
+     "mean_fit": 0.14,
+     "usd": 0,
+     "usage_priced": 0
+    },
+    "orthogonal": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 3,
+     "mean_fit": 0.81,
+     "usd": 0.0392,
+     "usage_priced": 0
+    },
+    "monid": {
+     "required_covered": 3,
+     "required": 3,
+     "complete": true,
+     "all_covered": 3,
+     "mean_fit": 0.81,
+     "usd": 0.036,
+     "usage_priced": 0
+    },
+    "alexandria": {
+     "required_covered": 2,
+     "required": 3,
+     "complete": false,
+     "all_covered": 3,
+     "mean_fit": 0.63,
+     "usd": 0.01,
+     "usage_priced": 0
+    }
+   },
+   "served_needs": [
+    "orthogonal"
+   ]
+  }
+ ]
+}
