@@ -1,0 +1,31 @@
+id: commerce.service_providers
+label: Find local service professionals and their profiles
+description: Directories and booking marketplaces of individual service providers (pet sitters, stylists, tutors, contractors, therapists and other practitioners) searched by service and location, with profile, reviews, rates and availability. Use when an agent finds a person to hire for a service, not businesses and points of interest on a map (maps.places) or people search by name (identity.person_search).
+aliases:
+- find a pet sitter near me
+- hire a tutor
+- find a hair stylist
+- local contractors
+- therapist directory
+- service professional profile
+- book a practitioner
+- freelancers near a location
+consumes:
+- entity: Query
+  role: identifier
+- entity: Place
+  role: constraint
+produces:
+- entity: Person
+  role: payload
+  cardinality: many
+facets:
+  domain: commerce
+  action: search
+links:
+- type: sibling_of
+  to: maps.places
+  note: service_providers lists individual professionals to hire; places lists businesses and points of interest
+- type: sibling_of
+  to: identity.person_search
+  note: service_providers finds someone by service and place; person_search finds a named person

@@ -131,16 +131,6 @@ const HAND_CURATED: EvalQuery[] = [
     },
   },
   {
-    id: "shop-drop-1",
-    query: "has the price dropped on this product recently",
-    expect_intent: "commerce.price_drop_alert",
-    expect_endpoint: {
-      origin: "https://api.syntalic.com",
-      method: "GET",
-      path: "/v1/shopper/price-drop-alert",
-    },
-  },
-  {
     id: "shop-history-1",
     query: "price history trend for a product",
     expect_intent: "commerce.track_price_history",
@@ -158,16 +148,6 @@ const HAND_CURATED: EvalQuery[] = [
       origin: "https://api.syntalic.com",
       method: "GET",
       path: "/v1/marketing/competitive-landscape",
-    },
-  },
-  {
-    id: "analyst-inflation-1",
-    query: "track price inflation in grocery category",
-    expect_intent: "commerce.inflation_tracker",
-    expect_endpoint: {
-      origin: "https://api.syntalic.com",
-      method: "GET",
-      path: "/v1/analyst/inflation",
     },
   },
   {
@@ -211,26 +191,6 @@ const HAND_CURATED: EvalQuery[] = [
     },
   },
   {
-    id: "compute-rpc-1",
-    query: "solana json-rpc node call",
-    expect_intent: "blockchain.rpc",
-    expect_endpoint: {
-      origin: "https://x402.quicknode.com",
-      method: "POST",
-      path: "/solana-mainnet/",
-    },
-  },
-  {
-    id: "mpp-fax-1",
-    query: "send a fax per page micropayment",
-    expect_intent: "comms.send_fax",
-    expect_endpoint: {
-      origin: "https://agentfax.val.run",
-      method: "POST",
-      path: "/v1/fax",
-    },
-  },
-  {
     id: "mpp-agentmail-1",
     query: "ai agent email inbox",
     expect_intent: "comms.agent_inbox",
@@ -271,16 +231,6 @@ const HAND_CURATED: EvalQuery[] = [
     },
   },
   {
-    id: "analyst-inflation-2",
-    query: "how much have grocery prices increased this year",
-    expect_intent: "commerce.inflation_tracker",
-    expect_endpoint: {
-      origin: "https://api.syntalic.com",
-      method: "GET",
-      path: "/v1/analyst/inflation",
-    },
-  },
-  {
     id: "comms-voice-2",
     query: "call a customer to confirm their appointment",
     expect_intent: "comms.voice_call",
@@ -298,16 +248,6 @@ const HAND_CURATED: EvalQuery[] = [
       origin: "https://stablecrypto.dev",
       method: "POST",
       path: "/api/coingecko/price",
-    },
-  },
-  {
-    id: "compute-rpc-2",
-    query: "ethereum mainnet json rpc proxy",
-    expect_intent: "blockchain.rpc",
-    expect_endpoint: {
-      origin: "https://x402.quicknode.com",
-      method: "POST",
-      path: "/ethereum-mainnet/",
     },
   },
   {
@@ -388,16 +328,6 @@ const HAND_CURATED: EvalQuery[] = [
       origin: "https://api.socialintel.dev",
       method: "GET",
       path: "/v1/search",
-    },
-  },
-  {
-    id: "cloud-domain-1",
-    query: "register a new domain name for my agent",
-    expect_intent: "cloud.domains",
-    expect_endpoint: {
-      origin: "https://stabledomains.dev",
-      method: "POST",
-      path: "/api/register",
     },
   },
   {

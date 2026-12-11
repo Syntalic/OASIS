@@ -1,0 +1,27 @@
+id: social.ad_library
+label: Search ad libraries and the ads a brand is running
+description: 'Ad transparency and ad-intelligence data: the ads a brand, page or domain is running or has run on Meta, Google, TikTok, LinkedIn and other networks, with creatives, copy, dates, regions and spend or reach where published, plus advertiser search. Use when an agent researches a competitor''s advertising, not managing its own ad account or reading organic posts and profiles (social.social_data).'
+aliases:
+- meta ad library
+- ads a company is running
+- competitor ad creatives
+- google ads transparency center
+- tiktok ad library
+- linkedin ad library
+- search advertisers
+- ad intelligence
+consumes:
+- entity: Company
+  role: identifier
+- entity: Query
+  role: identifier
+produces:
+- entity: WebContent
+  role: payload
+  cardinality: many
+facets:
+  domain: social
+  action: search
+links:
+- type: sibling_of
+  to: social.social_data

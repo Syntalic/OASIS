@@ -33,7 +33,3 @@ facets:
   domain: blockchain
   action: analyze
   freshness: recent
-links:
-  - type: sibling_of
-    to: blockchain.rpc
-    note: same on-chain family, differs by action (analyze flows vs execute JSON-RPC)

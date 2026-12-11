@@ -34,6 +34,3 @@ links:
   - type: alternative_of
     to: devtools.cve_lookup
     note: overlapping vuln cross-cut — package_intel surfaces a package's deprecation and advisory flags, cve_lookup is the dedicated CVE/vulnerability database queried by identifier
-  - type: sibling_of
-    to: devtools.generate_secret
-    note: both devtools utilities but distinct — package_intel reads existing registry facts, generate_secret mints new random ids and secrets

@@ -1,5 +1,5 @@
 id: workflow.cpg_competitive_research
-goal: Build a full competitive intelligence brief for a consumer product — catalog spread, rival landscape, price history over time, and category inflation
+goal: Build a full competitive intelligence brief for a consumer product — catalog spread, rival landscape, and price history over time
 shape: fanout
 aliases:
   - full competitive intelligence brief for a consumer product
@@ -16,8 +16,5 @@ steps:
     do: Pull historical price trends over time
   - intent: commerce.compare_price
     do: Compare the product price across stores
-    optional: true
-  - intent: commerce.inflation_tracker
-    do: Add category inflation context
     optional: true
 produces: A competitive intelligence brief — catalog spread, rival landscape, and price movement over time. The agent writes the analysis.

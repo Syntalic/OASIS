@@ -1,0 +1,25 @@
+id: science.clinical_trials
+label: Search clinical trials
+description: 'Clinical trial registries (ClinicalTrials.gov, the EU register, WHO ICTRP and others): trials by condition, intervention, sponsor, phase, status or location, with eligibility, arms, outcomes and sites. Use when an agent researches studies of a treatment, not published papers (science.literature_search) or drug labels (science.drug_label).'
+aliases:
+- clinical trials for a condition
+- recruiting trials near me
+- trials of a drug
+- clinicaltrials.gov search
+- trial eligibility criteria
+- phase 3 trials
+consumes:
+- entity: Query
+  role: identifier
+produces:
+- entity: Document
+  role: payload
+  cardinality: many
+facets:
+  domain: science
+  action: search
+links:
+- type: sibling_of
+  to: science.literature_search
+- type: sibling_of
+  to: science.drug_label

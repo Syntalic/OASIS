@@ -1,0 +1,27 @@
+id: commerce.restaurant_menus
+label: Get restaurant menus and prices
+description: 'Restaurant and food-ordering data: menus with items, descriptions and prices, a chain''s store locations and opening hours, and delivery availability from ordering platforms. Use when an agent needs what a restaurant serves and what it costs, not finding restaurants by rating or location (maps.places) or diner reviews (travel.place_reviews).'
+aliases:
+- restaurant menu and prices
+- menu items for a restaurant
+- food delivery menu
+- chain store locations and hours
+- what does this restaurant serve
+- takeout menu
+consumes:
+- entity: Place
+  role: identifier
+produces:
+- entity: Product
+  role: payload
+  cardinality: many
+facets:
+  domain: commerce
+  action: lookup
+links:
+- type: sibling_of
+  to: maps.places
+  note: restaurant_menus is what a restaurant sells; places is finding the restaurant
+- type: sibling_of
+  to: travel.place_reviews
+  note: restaurant_menus is what a restaurant sells; place_reviews is what diners say about it

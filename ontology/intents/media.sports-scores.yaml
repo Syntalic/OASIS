@@ -1,6 +1,6 @@
 id: media.sports_scores
-label: Get live and historical sports scores and schedules
-description: Sports scores, schedules, standings, and match results across leagues. Use when an agent answers sports outcome questions or monitors fixtures.
+label: Get sports scores, schedules, stats and standings
+description: Sports data across leagues and esports — live and final scores, fixtures and schedules, standings, team rosters, player and team statistics, rankings and fantasy projections. Use when an agent answers sports questions or follows fixtures, not tickets to attend an event (travel.events_tickets).
 aliases:
   - live sports scores API
   - sports schedules and standings

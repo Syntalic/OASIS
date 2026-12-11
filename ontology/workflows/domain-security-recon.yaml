@@ -1,29 +1,25 @@
 id: workflow.domain_security_recon
-goal: Investigate a domain's security posture — DNS/WHOIS, TLS, IP intel, and threat reputation
+goal: Investigate a domain's security posture — DNS/WHOIS, IP intel, and known CVEs
 shape: fanout
 aliases:
   - security recon on a domain
   - investigate a domain for threats
-  - is this website safe — check the owner, hosting, TLS and reputation
+  - is this website safe — check the owner and hosting
   - vet a domain before onboarding a vendor
-  - scan a site for red flags across ownership, hosting and encryption
+  - scan a site for red flags across ownership and hosting
   - background-check a suspicious website
-  - assess the security risk of a domain — whois, dns, tls, ip, blocklists
+  - assess the security risk of a domain — whois, dns, ip
   - is this a phishing domain
-  - dns, tls, ip intel and threat reputation for a host
+  - dns, whois and ip intel for a host
   - profile a domain's security posture end to end
   - check if a domain is flagged as malicious
   - I got a phishy email — investigate the domain it came from
 steps:
   - intent: devtools.whois_lookup
     do: Pull DNS records and WHOIS registration
-  - intent: devtools.tls_inspect
-    do: Inspect the TLS/SSL certificate and endpoint health
   - intent: devtools.ip_lookup
     do: Look up the resolved IP intelligence
-  - intent: devtools.threat_intel
-    do: Check threat and IOC reputation
   - intent: devtools.cve_lookup
     do: Surface known CVEs for detected software
     optional: true
-produces: A security posture report — registration, TLS health, IP intel, and threat reputation. The agent flags risks.
+produces: A security posture report — registration, hosting and IP intel, and known CVEs. The agent flags risks.

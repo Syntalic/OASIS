@@ -1,0 +1,29 @@
+id: gov.business_registry
+label: Search official business registries
+description: 'Company and business-entity registers kept by states and national registrars (Secretaries of State, Companies House and others): search entities by name or number and read status, formation date, entity type, registered agent, officers and filings. Use when an agent checks that a business legally exists and who runs it, not firmographics from a domain (identity.company_enrich) or LEI codes (gov.lei_lookup).'
+aliases:
+- secretary of state business search
+- companies house lookup
+- is this company registered
+- business entity status
+- registered agent for a company
+- company officers and filings
+- corporate registry search
+consumes:
+- entity: Company
+  role: identifier
+produces:
+- entity: Company
+  role: payload
+  cardinality: many
+facets:
+  domain: gov
+  action: lookup
+links:
+- type: sibling_of
+  to: gov.records
+- type: sibling_of
+  to: gov.lei_lookup
+- type: sibling_of
+  to: identity.company_enrich
+  note: business_registry is the legal register entry; company_enrich is commercial firmographics

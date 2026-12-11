@@ -1,6 +1,6 @@
 id: compute.code_execute
 label: Execute code in a sandbox
-description: Run arbitrary agent-supplied code (Python, JavaScript, Bash) in an isolated ephemeral sandbox and return stdout, stderr, and exit code, following a create/exec/status lifecycle. Use when an agent needs to actually run a program or command it wrote — not evaluate a fixed math or knowledge expression (compute.compute_answer), which computes a closed-form answer and never runs caller-supplied code.
+description: Run arbitrary agent-supplied code (Python, JavaScript, Bash) in an isolated ephemeral sandbox and return stdout, stderr, and exit code, following a create/exec/status lifecycle. Use when an agent needs to actually run a program or command it wrote.
 aliases:
   - run Python code in a sandbox
   - execute JavaScript in an isolated sandbox
@@ -27,9 +27,6 @@ facets:
     - json
   freshness: realtime
 links:
-  - type: sibling_of
-    to: compute.compute_answer
-    note: code_execute runs arbitrary caller-supplied programs; compute_answer evaluates a fixed math/knowledge expression and never executes user code
   - type: alternative_of
     to: devtools.code_repository
     note: a dev-tooling cousin an agent may confuse — code_repository reads hosted repo history/contents; code_execute runs code, it does not inspect repositories

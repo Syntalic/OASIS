@@ -5,7 +5,7 @@
       "user_query": "Why are LA electronics sales down? Investigate.",
       "steps": [
         {
-          "simulate_intent_id": "commerce.inflation_tracker",
+          "simulate_intent_id": "commerce.track_price_history",
           "simulate_finding": "LA consumer electronics sales down 12% YoY",
           "simulate_entities": [
             { "entity": "Place", "value": "Los Angeles, CA", "kind": "identity" },
@@ -24,8 +24,7 @@
         { "intent_id": "gov.civic", "reason": "local policy / civic events" }
       ],
       "bad_follow_ups": [
-        { "intent_id": "ai.image_generate", "reason": "not investigatively relevant" },
-        { "intent_id": "comms.send_fax", "reason": "not callable from held entities" }
+        { "intent_id": "ai.image_generate", "reason": "not investigatively relevant" }
       ]
     },
     {
@@ -67,7 +66,6 @@
         }
       ],
       "good_follow_ups": [
-        { "intent_id": "cloud.domains", "reason": "domain management cross-domain" }
       ],
       "bad_follow_ups": [
         { "intent_id": "travel.place_reviews", "reason": "no Place held" }

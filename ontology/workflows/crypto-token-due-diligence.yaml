@@ -15,14 +15,12 @@ aliases:
   - evaluate a token before investing — safety, tokenomics, liquidity
   - someone shilled me a coin, help me decide if it is real
 steps:
-  - intent: blockchain.token_security
-    do: Scan the contract for honeypot / rug / mint / tax risk
-    gate: if risk is high, stop — do not proceed to a buy
   - intent: blockchain.token_research
-    do: Pull the due-diligence dossier — tokenomics, holders, project fundamentals
+    do: Pull the due-diligence dossier — tokenomics, holders, contract risk, project fundamentals
+    gate: if the dossier flags honeypot or rug risk, stop — do not proceed to a buy
   - intent: blockchain.market_intel
     do: Add market sentiment and momentum context
     optional: true
   - intent: blockchain.spot_price
     do: Fetch the current spot price to size the entry
-produces: A synthesized buy / avoid decision — the agent combines the four step outputs; OASIS does not execute or pay.
+produces: A synthesized buy / avoid decision — the agent combines the three step outputs; OASIS does not execute or pay.

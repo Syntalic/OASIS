@@ -1,6 +1,6 @@
 id: ai.image_generate
 label: Generate an image from a text prompt
-description: Text-to-image generation via AI models. Use when an agent must render a NEW visual asset from a natural-language prompt for mockups, illustrations, or user-facing content — not image analysis, captioning, moderation, or editing, which read an existing image and return text or a modified image.
+description: Text-to-image generation via AI models. Use when an agent must render a NEW visual asset from a natural-language prompt for mockups, illustrations, or user-facing content — not image analysis, captioning, moderation, or editing, which read an existing image and return text or a modified image, or video (ai.video_generate).
 aliases:
   - generate image
   - text to image

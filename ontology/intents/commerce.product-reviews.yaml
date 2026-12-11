@@ -1,0 +1,28 @@
+id: commerce.product_reviews
+label: Get customer reviews and ratings for a product
+description: 'Customer reviews of a specific product from retailers and marketplaces (Amazon, Walmart, Etsy, Best Buy, Shopee and others): review text, star rating, date, verified-purchase flag, helpful votes and the rating distribution. Use when an agent analyzes what buyers say about a product, not traveler reviews of hotels, restaurants and attractions (travel.place_reviews) or the product record itself (commerce.product_catalog).'
+aliases:
+- amazon product reviews
+- customer reviews for a product
+- product ratings breakdown
+- what buyers say about this item
+- review text and star ratings
+- walmart reviews
+- verified purchase reviews
+- product review sentiment
+consumes:
+- entity: Product
+  role: identifier
+produces:
+- entity: Text
+  role: payload
+  cardinality: many
+facets:
+  domain: commerce
+  action: lookup
+links:
+- type: sibling_of
+  to: commerce.product_catalog
+- type: sibling_of
+  to: travel.place_reviews
+  note: product_reviews is buyers reviewing a product; place_reviews is travelers reviewing a venue

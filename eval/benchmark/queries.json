@@ -126,42 +126,6 @@
     "qid": 21
   },
   {
-    "intent_id": "commerce.inflation_tracker",
-    "query": "category inflation price tracker",
-    "style": "terse",
-    "qid": 22
-  },
-  {
-    "intent_id": "commerce.inflation_tracker",
-    "query": "I need a service that monitors how prices are inflating across different product categories over time.",
-    "style": "conversational",
-    "qid": 23
-  },
-  {
-    "intent_id": "commerce.inflation_tracker",
-    "query": "How can I track the monthly inflation rate of dairy products and eggs in the United States since 2021?",
-    "style": "contextual",
-    "qid": 24
-  },
-  {
-    "intent_id": "cloud.domains",
-    "query": "domain name registration",
-    "style": "terse",
-    "qid": 25
-  },
-  {
-    "intent_id": "cloud.domains",
-    "query": "I want to find a service that lets me search for, buy, and manage website domains.",
-    "style": "conversational",
-    "qid": 26
-  },
-  {
-    "intent_id": "cloud.domains",
-    "query": "I need to register the domain name mynewstartup.io and set up automatic renewal for next year.",
-    "style": "contextual",
-    "qid": 27
-  },
-  {
     "intent_id": "comms.agent_inbox",
     "query": "ai email assistant inbox",
     "style": "terse",
@@ -198,24 +162,6 @@
     "qid": 33
   },
   {
-    "intent_id": "comms.send_fax",
-    "query": "send online fax",
-    "style": "terse",
-    "qid": 34
-  },
-  {
-    "intent_id": "comms.send_fax",
-    "query": "Can you help me send a document to a fax machine online?",
-    "style": "conversational",
-    "qid": 35
-  },
-  {
-    "intent_id": "comms.send_fax",
-    "query": "I need to fax these medical records to the Mayo Clinic at 507-284-2511.",
-    "style": "contextual",
-    "qid": 36
-  },
-  {
     "intent_id": "comms.voice_call",
     "query": "robocall voice generator",
     "style": "terse",
@@ -232,24 +178,6 @@
     "query": "Call my grandmother in Chicago to remind her to take her Pfizer medication at 3 PM.",
     "style": "contextual",
     "qid": 39
-  },
-  {
-    "intent_id": "blockchain.rpc",
-    "query": "ethereum rpc node query",
-    "style": "terse",
-    "qid": 40
-  },
-  {
-    "intent_id": "blockchain.rpc",
-    "query": "How do I interact with a blockchain node to fetch block data?",
-    "style": "conversational",
-    "qid": 41
-  },
-  {
-    "intent_id": "blockchain.rpc",
-    "query": "I need to query the latest block height on the Arbitrum One mainnet.",
-    "style": "contextual",
-    "qid": 42
   },
   {
     "intent_id": "compute.convert_units",
@@ -270,24 +198,6 @@
     "qid": 45
   },
   {
-    "intent_id": "compute.financial_calculator",
-    "query": "amortization schedule calculator",
-    "style": "terse",
-    "qid": 46
-  },
-  {
-    "intent_id": "compute.financial_calculator",
-    "query": "I want to calculate the monthly payments on a home loan.",
-    "style": "conversational",
-    "qid": 47
-  },
-  {
-    "intent_id": "compute.financial_calculator",
-    "query": "Calculate the monthly mortgage payments for a $450,000 house in Austin with a 30-year fixed rate at 6.5%.",
-    "style": "contextual",
-    "qid": 48
-  },
-  {
     "intent_id": "identity.company_enrich",
     "query": "domain to company data",
     "style": "terse",
@@ -304,24 +214,6 @@
     "query": "Find the employee count and funding history for stripe.com.",
     "style": "contextual",
     "qid": 51
-  },
-  {
-    "intent_id": "compute.compute_answer",
-    "query": "factual query solver",
-    "style": "terse",
-    "qid": 52
-  },
-  {
-    "intent_id": "compute.compute_answer",
-    "query": "Can you answer a complex math or factual question for me?",
-    "style": "conversational",
-    "qid": 53
-  },
-  {
-    "intent_id": "compute.compute_answer",
-    "query": "What is the exact distance between the Earth and Mars in kilometers right now?",
-    "style": "contextual",
-    "qid": 54
   },
   {
     "intent_id": "utility.email_validate",
@@ -504,24 +396,6 @@
     "qid": 84
   },
   {
-    "intent_id": "blockchain.nft_metadata",
-    "query": "NFT collection token metadata",
-    "style": "terse",
-    "qid": 85
-  },
-  {
-    "intent_id": "blockchain.nft_metadata",
-    "query": "How do I retrieve the traits, image URL, and description of a specific digital collectible?",
-    "style": "conversational",
-    "qid": 86
-  },
-  {
-    "intent_id": "blockchain.nft_metadata",
-    "query": "Get the metadata and attributes for Bored Ape Yacht Club token number 8817.",
-    "style": "contextual",
-    "qid": 87
-  },
-  {
     "intent_id": "media.news_headlines",
     "query": "latest news headlines search",
     "style": "terse",
@@ -684,24 +558,6 @@
     "qid": 114
   },
   {
-    "intent_id": "ai.ocr",
-    "query": "extract text from image",
-    "style": "terse",
-    "qid": 115
-  },
-  {
-    "intent_id": "ai.ocr",
-    "query": "What's the best way to read the typed text from a scanned document or photograph?",
-    "style": "conversational",
-    "qid": 116
-  },
-  {
-    "intent_id": "ai.ocr",
-    "query": "I need to scan these PDF receipts from Walmart and pull out the line-item prices and totals.",
-    "style": "contextual",
-    "qid": 117
-  },
-  {
     "intent_id": "utility.phone_validate",
     "query": "phone number validation carrier",
     "style": "terse",
@@ -790,42 +646,6 @@
     "query": "I need to check the registrar and creation date for github.com.",
     "style": "contextual",
     "qid": 132
-  },
-  {
-    "intent_id": "devtools.captcha_solve",
-    "query": "bypass captcha solver",
-    "style": "terse",
-    "qid": 133
-  },
-  {
-    "intent_id": "devtools.captcha_solve",
-    "query": "Is there a service that can automatically resolve reCAPTCHA puzzles for my automation script?",
-    "style": "conversational",
-    "qid": 134
-  },
-  {
-    "intent_id": "devtools.captcha_solve",
-    "query": "I need to programmatically solve the hCaptcha challenges on the Shopify checkout page.",
-    "style": "contextual",
-    "qid": 135
-  },
-  {
-    "intent_id": "devtools.pdf_manipulate",
-    "query": "merge pdf files",
-    "style": "terse",
-    "qid": 136
-  },
-  {
-    "intent_id": "devtools.pdf_manipulate",
-    "query": "I am looking for a tool to split a large PDF document into separate pages and compress them.",
-    "style": "conversational",
-    "qid": 137
-  },
-  {
-    "intent_id": "devtools.pdf_manipulate",
-    "query": "How do I programmatically insert our company logo onto the top right corner of 500 invoice PDFs?",
-    "style": "contextual",
-    "qid": 138
   },
   {
     "intent_id": "devtools.webhook_tools",
@@ -1134,24 +954,6 @@
     "qid": 189
   },
   {
-    "intent_id": "media.anime_lookup",
-    "query": "anime character database",
-    "style": "terse",
-    "qid": 190
-  },
-  {
-    "intent_id": "media.anime_lookup",
-    "query": "I'm looking for a way to search for details about different anime series and their characters.",
-    "style": "conversational",
-    "qid": 191
-  },
-  {
-    "intent_id": "media.anime_lookup",
-    "query": "Get the voice actor details, episode list, and studio information for Attack on Titan.",
-    "style": "contextual",
-    "qid": 192
-  },
-  {
     "intent_id": "comms.send_sms",
     "query": "send text message programmatically",
     "style": "terse",
@@ -1260,24 +1062,6 @@
     "qid": 210
   },
   {
-    "intent_id": "commerce.price_drop_alert",
-    "query": "product price drop monitor",
-    "style": "terse",
-    "qid": 211
-  },
-  {
-    "intent_id": "commerce.price_drop_alert",
-    "query": "Can you notify me when the price of this product goes down?",
-    "style": "conversational",
-    "qid": 212
-  },
-  {
-    "intent_id": "commerce.price_drop_alert",
-    "query": "I want to track price cuts on the Sony WH-1000XM5 headphones on Amazon.",
-    "style": "contextual",
-    "qid": 213
-  },
-  {
     "intent_id": "commerce.track_price_history",
     "query": "track price history charts",
     "style": "terse",
@@ -1330,42 +1114,6 @@
     "query": "I want to host a simple portfolio site built with Hugo and some image assets.",
     "style": "contextual",
     "qid": 222
-  },
-  {
-    "intent_id": "agent.memory",
-    "query": "AI agent memory storage",
-    "style": "terse",
-    "qid": 223
-  },
-  {
-    "intent_id": "agent.memory",
-    "query": "How do I store and retrieve conversational history and facts for my virtual assistant?",
-    "style": "conversational",
-    "qid": 224
-  },
-  {
-    "intent_id": "agent.memory",
-    "query": "Save the user's preference for dark mode and their nickname Spike so my bot remembers it next session.",
-    "style": "contextual",
-    "qid": 225
-  },
-  {
-    "intent_id": "agent.marketplace",
-    "query": "AI agent directory list",
-    "style": "terse",
-    "qid": 226
-  },
-  {
-    "intent_id": "agent.marketplace",
-    "query": "Where can I publish my custom AI bots and browse what others have built?",
-    "style": "conversational",
-    "qid": 227
-  },
-  {
-    "intent_id": "agent.marketplace",
-    "query": "I want to list my customer service bot on a platform where users can discover LangChain-based assistants.",
-    "style": "contextual",
-    "qid": 228
   },
   {
     "intent_id": "travel.place_reviews",

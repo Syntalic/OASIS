@@ -1,6 +1,6 @@
 id: gov.regulatory
 label: Look up regulatory and legal reference text and track rulemaking
-description: Authoritative statute and regulation text plus rulemaking change tracking — Code of Federal Regulations sections by citation, statute and case-law text, Federal Register rulemaking, and recent regulatory-change feeds from securities and central-bank authorities. Use when an agent needs the text of a law or regulation or a feed of what changed, not location-tied civic government data (gov.civic) or identity and registry verification (gov.records).
+description: Authoritative statute and regulation text plus rulemaking change tracking — Code of Federal Regulations sections by citation, statute text, Federal Register rulemaking, and recent regulatory-change feeds from securities and central-bank authorities. Use when an agent needs the text of a law or regulation or a feed of what changed, not court cases (gov.court_records), bills still in the legislature (gov.legislation), location-tied civic government data (gov.civic) or identity and registry verification (gov.records).
 aliases:
   - Code of Federal Regulations section text
   - CFR section by title and number
@@ -12,7 +12,6 @@ aliases:
   - recent SEC regulatory filings
   - central bank regulatory alerts
   - rulemaking tracking feed
-  - case law and regulatory text
   - statute and regulation reference
 consumes:
   - entity: Query

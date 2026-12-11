@@ -54,6 +54,7 @@
     "StructuredRecord": { "role": "payload", "kind": "observation", "bridge_eligible": false, "deprecated": true },
     "Image": { "role": "payload", "kind": "observation", "schema_org": ["ImageObject"] },
     "AudioClip": { "role": "payload", "kind": "observation", "schema_org": ["AudioObject"] },
+    "VideoClip": { "role": "payload", "kind": "observation", "schema_org": ["VideoObject"] },
     "Text": { "role": "payload", "kind": "observation", "schema_org": ["Text"] },
     "Embedding": { "role": "payload", "kind": "observation" },
     "Contact": {

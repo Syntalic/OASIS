@@ -1,0 +1,26 @@
+id: ai.video_generate
+label: Generate a video from a text prompt or image
+description: 'Text-to-video and image-to-video generation with AI models (Veo, Kling, Wan, Seedance, Hailuo, PixVerse and others): a prompt or reference image in, a short generated clip out, often as an async job to poll. Use when an agent must render a NEW video clip, not a still image (ai.image_generate) or speech audio (ai.text_to_speech).'
+aliases:
+- generate a video
+- text to video
+- image to video
+- ai video generation
+- animate an image into a clip
+- make a short video from a prompt
+- video generation model
+- create a video clip with ai
+consumes:
+- entity: Text
+  role: identifier
+- entity: Image
+  role: constraint
+produces:
+- entity: VideoClip
+  role: payload
+facets:
+  domain: ai
+  action: generate
+links:
+- type: sibling_of
+  to: ai.image_generate

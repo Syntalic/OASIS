@@ -1,6 +1,6 @@
 id: identity.company_enrich
-label: Enrich company data from a domain
-description: Look up company firmographics, industry, and metadata from a domain name. Use when an agent needs business context from a website domain for prospecting, due diligence, or CRM enrichment.
+label: Enrich and search company data
+description: Company firmographics and company search — industry, size, revenue, funding, technologies, locations and key people, looked up from a domain or name or searched by filters. Use when an agent needs business context for prospecting, due diligence, or CRM enrichment, not the legal register entry (gov.business_registry).
 aliases:
   - company enrichment
   - enrich company
@@ -38,6 +38,3 @@ links:
   - type: sibling_of
     to: devtools.whois_lookup
     note: same domain family, differs by purpose (enrich the owning company vs read DNS/WHOIS)
-  - type: sibling_of
-    to: cloud.domains
-    note: same domain family, differs by action (enrich vs register/provision)

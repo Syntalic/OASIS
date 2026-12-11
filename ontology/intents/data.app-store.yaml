@@ -1,0 +1,28 @@
+id: data.app_store
+label: Look up app store listings, ratings and reviews
+description: 'Mobile app marketplace data from the Apple App Store, Google Play and similar stores: app details, developer, price, ratings, user reviews, top charts and category rankings, and app search. Use when an agent researches apps or app competitors, not package registries for code libraries (devtools.package_intel).'
+aliases:
+- app store app details
+- google play app reviews
+- app ratings and reviews
+- top charts for apps
+- search the app store
+- apps by a developer
+- app ranking in a category
+- ios app metadata
+consumes:
+- entity: Query
+  role: identifier
+- entity: Product
+  role: identifier
+produces:
+- entity: Product
+  role: payload
+  cardinality: many
+facets:
+  domain: data
+  action: lookup
+links:
+- type: sibling_of
+  to: devtools.package_intel
+  note: app_store is consumer mobile apps; package_intel is code libraries in package registries

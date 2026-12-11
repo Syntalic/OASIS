@@ -1,0 +1,29 @@
+id: gov.legislation
+label: Track bills, votes and legislators
+description: 'Legislative records from national, state and regional legislatures: bills with their text, status and sponsors, roll-call votes and how each member voted, committee and meeting agendas, and the members of a chamber. Use when an agent follows legislation or a legislator''s record, not enacted statute and regulation text (gov.regulatory) or the representatives for an address (gov.civic).'
+aliases:
+- bill status and text
+- how did my representative vote
+- roll call votes
+- bills sponsored by a legislator
+- parliament members list
+- committee agenda
+- state legislature bills
+- track a bill
+consumes:
+- entity: Query
+  role: identifier
+- entity: Person
+  role: constraint
+produces:
+- entity: Document
+  role: payload
+  cardinality: many
+facets:
+  domain: gov
+  action: search
+links:
+- type: sibling_of
+  to: gov.regulatory
+- type: sibling_of
+  to: gov.civic

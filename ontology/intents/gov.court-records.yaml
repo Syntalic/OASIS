@@ -1,0 +1,29 @@
+id: gov.court_records
+label: Search court cases, dockets and judgments
+description: 'Court records from federal, state and national courts: case search by party, number or citation, dockets and filings, hearing lists, and the text of decisions and judgments. Use when an agent researches litigation or case law about a party or a citation, not statutes and regulations (gov.regulatory) or registry verification of a person or company (gov.records).'
+aliases:
+- court case search
+- case law by citation
+- court docket lookup
+- lawsuits against a company
+- court judgments and decisions
+- litigation history
+- court filings
+- hearing calendar
+consumes:
+- entity: Query
+  role: identifier
+- entity: Company
+  role: constraint
+produces:
+- entity: Document
+  role: payload
+  cardinality: many
+facets:
+  domain: gov
+  action: search
+links:
+- type: sibling_of
+  to: gov.regulatory
+- type: sibling_of
+  to: gov.records

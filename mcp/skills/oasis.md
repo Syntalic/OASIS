@@ -27,9 +27,9 @@ One call returns a ranked, host-deduped list of paid `endpoints` (each with `met
 `price_usd`, `rails`) **plus `next_steps`** — adjacent and cross-domain capabilities to chain into:
 
 ```json
-{ "query": "register the domain mycoolstartup.xyz" }
+{ "query": "who owns the domain mycoolstartup.xyz" }
 ```
-→ `endpoints`: [registrars…] · `next_steps`: [whois, hosting, company_enrich…] · `matched_capabilities`: [cloud.domains…]
+→ `endpoints`: [whois lookups…] · `next_steps`: [ip_lookup, company_enrich…] · `matched_capabilities`: [devtools.whois_lookup…]
 
 - **Query in plain language** — the task a person would type.
 - The list is pre-ranked; the top few are usually right. Pick by **fit + price + rails**.

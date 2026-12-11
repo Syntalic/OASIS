@@ -1,14 +1,7 @@
 {
   "_comment": "Typed inter-intent links inferred by a 3-lens consensus panel + merge (see oasis_next). Merged into each intent's links by loadOntologySources; inverses auto-generated at materialize.",
-  "count": 109,
+  "count": 85,
   "edges": [
-    {
-      "from": "agent.marketplace",
-      "type": "pipes_to",
-      "to": "agent.memory",
-      "why": "read a discovered agent's shared memory",
-      "votes": 3
-    },
     {
       "from": "ai.document_extract",
       "type": "pipes_to",
@@ -49,20 +42,6 @@
       "type": "pipes_to",
       "to": "web.scrape",
       "why": "fetch full content of a cited source URL",
-      "votes": 3
-    },
-    {
-      "from": "cloud.domains",
-      "type": "pipes_to",
-      "to": "devtools.whois_lookup",
-      "why": "verify DNS and registration of the domain",
-      "votes": 3
-    },
-    {
-      "from": "cloud.domains",
-      "type": "pipes_to",
-      "to": "cloud.hosting",
-      "why": "host a static site on the new domain",
       "votes": 3
     },
     {
@@ -108,13 +87,6 @@
       "votes": 3
     },
     {
-      "from": "ai.ocr",
-      "type": "pipes_to",
-      "to": "ai.llm_complete",
-      "why": "interpret the extracted raw text",
-      "votes": 3
-    },
-    {
       "from": "utility.phone_validate",
       "type": "pipes_to",
       "to": "comms.send_sms",
@@ -140,13 +112,6 @@
       "type": "pipes_to",
       "to": "identity.company_enrich",
       "why": "enrich the company owning the domain",
-      "votes": 3
-    },
-    {
-      "from": "devtools.captcha_solve",
-      "type": "pipes_to",
-      "to": "web.scrape",
-      "why": "resume scraping once the challenge is solved",
       "votes": 3
     },
     {
@@ -213,13 +178,6 @@
       "votes": 3
     },
     {
-      "from": "cloud.hosting",
-      "type": "pipes_to",
-      "to": "cloud.domains",
-      "why": "map a custom domain to the hosted site",
-      "votes": 3
-    },
-    {
       "from": "web.markdown_extract",
       "type": "pipes_to",
       "to": "ai.embeddings",
@@ -231,13 +189,6 @@
       "type": "pipes_to",
       "to": "ai.translate_text",
       "why": "translate the extracted article text",
-      "votes": 3
-    },
-    {
-      "from": "web.screenshot",
-      "type": "pipes_to",
-      "to": "ai.ocr",
-      "why": "read text from the captured screenshot",
       "votes": 3
     },
     {
@@ -283,27 +234,6 @@
       "votes": 2
     },
     {
-      "from": "blockchain.rpc",
-      "type": "pipes_to",
-      "to": "blockchain.onchain_analytics",
-      "why": "raw chain reads feed wallet analytics",
-      "votes": 2
-    },
-    {
-      "from": "blockchain.rpc",
-      "type": "pipes_to",
-      "to": "blockchain.token_balance",
-      "why": "RPC balance call resolves wallet holdings",
-      "votes": 2
-    },
-    {
-      "from": "compute.compute_answer",
-      "type": "pipes_to",
-      "to": "finance.exchange_rates",
-      "why": "convert currency for a computed amount",
-      "votes": 2
-    },
-    {
       "from": "devtools.ip_lookup",
       "type": "pipes_to",
       "to": "maps.geocode",
@@ -343,13 +273,6 @@
       "type": "pipes_to",
       "to": "ai.web_research",
       "why": "deepen entity facts with cited research",
-      "votes": 2
-    },
-    {
-      "from": "science.scientific_lookup",
-      "type": "pipes_to",
-      "to": "compute.compute_answer",
-      "why": "compute over resolved scientific constants",
       "votes": 2
     },
     {
@@ -481,13 +404,6 @@
     {
       "from": "commerce.compare_price",
       "type": "pipes_to",
-      "to": "commerce.price_drop_alert",
-      "why": "watch the cheapest SKU for a markdown",
-      "votes": 2
-    },
-    {
-      "from": "commerce.compare_price",
-      "type": "pipes_to",
       "to": "commerce.track_price_history",
       "why": "check if the current price is historically low",
       "votes": 2
@@ -504,13 +420,6 @@
       "type": "pipes_to",
       "to": "commerce.track_price_history",
       "why": "verify a deal against historical pricing",
-      "votes": 2
-    },
-    {
-      "from": "commerce.price_drop_alert",
-      "type": "pipes_to",
-      "to": "commerce.compare_price",
-      "why": "find the cheapest store after a drop",
       "votes": 2
     },
     {
@@ -549,20 +458,6 @@
       "votes": 2
     },
     {
-      "from": "ai.speech_to_text",
-      "type": "pipes_to",
-      "to": "compute.compute_answer",
-      "why": "answer factual questions parsed from transcript",
-      "votes": 1
-    },
-    {
-      "from": "ai.ocr",
-      "type": "pipes_to",
-      "to": "compute.compute_answer",
-      "why": "compute over numbers read from the image",
-      "votes": 1
-    },
-    {
       "from": "identity.person_search",
       "type": "pipes_to",
       "to": "comms.send_email",
@@ -584,13 +479,6 @@
       "votes": 1
     },
     {
-      "from": "commerce.price_drop_alert",
-      "type": "pipes_to",
-      "to": "comms.send_sms",
-      "why": "text the user when a price drops",
-      "votes": 1
-    },
-    {
       "from": "social.influencer_search",
       "type": "pipes_to",
       "to": "comms.send_email",
@@ -602,20 +490,6 @@
       "type": "narrower_of",
       "to": "comms.agent_inbox",
       "why": "inbox is the broader send-and-receive capability",
-      "votes": 2
-    },
-    {
-      "from": "blockchain.token_balance",
-      "type": "narrower_of",
-      "to": "blockchain.rpc",
-      "why": "token balance is a specific RPC use",
-      "votes": 2
-    },
-    {
-      "from": "commerce.track_price_history",
-      "type": "narrower_of",
-      "to": "commerce.inflation_tracker",
-      "why": "product history rolls up to category inflation",
       "votes": 2
     },
     {
@@ -633,13 +507,6 @@
       "votes": 1
     },
     {
-      "from": "commerce.price_drop_alert",
-      "type": "narrower_of",
-      "to": "commerce.track_price_history",
-      "why": "recent drop is a slice of full price history",
-      "votes": 1
-    },
-    {
       "from": "social.influencer_search",
       "type": "narrower_of",
       "to": "identity.person_search",
@@ -651,20 +518,6 @@
       "type": "sibling_of",
       "to": "ai.llm_complete",
       "why": "adjacent generative AI modalities",
-      "votes": 3
-    },
-    {
-      "from": "ai.web_research",
-      "type": "sibling_of",
-      "to": "compute.compute_answer",
-      "why": "both return grounded factual answers",
-      "votes": 3
-    },
-    {
-      "from": "commerce.inflation_tracker",
-      "type": "sibling_of",
-      "to": "finance.economic_data",
-      "why": "both track price-level and macro trends",
       "votes": 3
     },
     {
@@ -696,24 +549,10 @@
       "votes": 3
     },
     {
-      "from": "devtools.captcha_solve",
-      "type": "sibling_of",
-      "to": "web.screenshot",
-      "why": "both support headless browser automation",
-      "votes": 3
-    },
-    {
       "from": "ai.embeddings",
       "type": "sibling_of",
       "to": "web.search",
       "why": "both serve retrieval and search",
-      "votes": 2
-    },
-    {
-      "from": "ai.llm_complete",
-      "type": "sibling_of",
-      "to": "compute.compute_answer",
-      "why": "alternative for precise factual/numeric queries",
       "votes": 2
     },
     {
@@ -728,13 +567,6 @@
       "type": "sibling_of",
       "to": "data.job_search",
       "why": "both surface hiring and engineering signals",
-      "votes": 2
-    },
-    {
-      "from": "compute.compute_answer",
-      "type": "sibling_of",
-      "to": "science.scientific_lookup",
-      "why": "both resolve precise reference facts",
       "votes": 2
     },
     {
