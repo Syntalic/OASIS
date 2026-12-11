@@ -115,6 +115,9 @@ function presentListing(l) {
     ...(c.call.via === "http" ? { url: `${l.origin}${l.path}` } : {}),
     price_usd: c.usd_min_call ?? l.payment?.price_usd,
     ...(c.unit_class && c.unit_class !== "call" ? { priced_per: c.unit_class } : {}),
+    // usage-priced with no per-call minimum (per token, per second): give the rate itself
+    // (only with its unit: a bare rate cannot be compared)
+    ...(c.usd_min_call == null && c.usd_per_unit != null && c.unit ? { usd_per_unit: c.usd_per_unit, unit: c.unit } : {}),
     how: c.call.how,
     ...(c.call.also?.length ? { also: c.call.also } : {}),
     paid_from: c.call.paid_from,
