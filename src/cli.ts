@@ -3,7 +3,6 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Command } from "commander";
-import { runIngest } from "./ingest/discover.js";
 import { curatedCapabilitiesForSearch } from "./search/curated-search.js";
 import { endpointId } from "./core/id.js";
 import { defaultLanceDir, buildLanceIndex } from "./embed/lance-index.js";
@@ -315,6 +314,10 @@ program
   .option("--enrich-limit <n>", "Limit origins enriched (debug)")
   .option("--concurrency <n>", "Enrichment concurrency", "16")
   .action(async (opts) => {
+    // Loaded here, not at the top: ingest imports the npm `undici` (src/ingest/net-guard.ts), which
+    // installs its own global dispatcher on import. Under Node 26 Node's built-in fetch then returns
+    // gzip bodies undecoded, which broke `embed` (gemini) and every other command's fetch.
+    const { runIngest } = await import("./ingest/discover.js");
     const bundle = await runIngest({
       outputDir: opts.output,
       builtAt: new Date().toISOString(),
