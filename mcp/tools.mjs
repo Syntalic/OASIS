@@ -19,6 +19,7 @@ import { getTaxonomy } from "../dist/ontology/taxonomy.js";
 import { validateSourceIntent } from "../dist/ontology/validate-source.js";
 import { validateBinding } from "../dist/bind/binding.js";
 import { resolveEndpointSchemas } from "../dist/ingest/schema-store.js";
+import { providerKeyOf } from "../dist/core/provider-key.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(__dirname, "..", "dist");
@@ -66,6 +67,78 @@ if (process.env.OASIS_GATE === "1") {
     (e.responses && e.responses.has200) || (e.inputs && e.inputs.length);
   bundle.endpoints = bundle.endpoints.filter(specComplete);
   console.error(`[oasis] GATE on: ${before} → ${bundle.endpoints.length} endpoints (dropped ${before - bundle.endpoints.length} thin)`);
+}
+// ── Catalog listings (the index's source since 2026-12-11: Treg, Orthogonal, Monid, Alexandria). One vendor
+// call is often listed on several catalogs. A call takes ONE result slot, shows its default listing, and lists
+// every place to buy it with the price and how to place the call. Crawl records (no `catalog`) are unchanged.
+const recordByKey = new Map(bundle.endpoints.map((e) => [`${e.method} ${e.origin}${e.path}`, e]));
+const recordById = new Map(bundle.endpoints.map((e) => [e.id, e]));
+const listingsByCall = new Map();
+for (const e of bundle.endpoints) {
+  if (!e.catalog) continue;
+  const k = e.catalog.call_id;
+  if (!listingsByCall.has(k)) listingsByCall.set(k, []);
+  listingsByCall.get(k).push(e);
+}
+// Default first, then rank, then unblocked, then cheapest per call, then catalog name (stable).
+const listingOrder = (a, b) =>
+  (b.catalog.is_default ? 1 : 0) - (a.catalog.is_default ? 1 : 0) ||
+  (a.catalog.rank ?? 99) - (b.catalog.rank ?? 99) ||
+  (a.catalog.blocked ? 1 : 0) - (b.catalog.blocked ? 1 : 0) ||
+  (a.catalog.usd_min_call ?? 1e9) - (b.catalog.usd_min_call ?? 1e9) ||
+  a.catalog.catalog.localeCompare(b.catalog.catalog);
+for (const ls of listingsByCall.values()) ls.sort(listingOrder);
+/** A result slot: one per vendor call for catalog listings, one per address otherwise. */
+const slotOf = (ep) => (ep.catalog ? `call:${ep.catalog.call_id}` : `${ep.method} ${ep.origin}${ep.path}`);
+/** One catalog listing, as the agent needs it: where it is sold, what it costs, how to place and pay for it.
+ *  `url` only when the call is plain HTTP (Treg, Orthogonal); Monid and Alexandria are called by `how`. */
+function presentListing(l) {
+  const c = l.catalog;
+  return {
+    catalog: c.catalog,
+    method: l.method,
+    ...(c.call.via === "http" ? { url: `${l.origin}${l.path}` } : {}),
+    price_usd: c.usd_min_call ?? l.payment?.price_usd,
+    ...(c.unit_class && c.unit_class !== "call" ? { priced_per: c.unit_class } : {}),
+    how: c.call.how,
+    ...(c.call.also?.length ? { also: c.call.also } : {}),
+    paid_from: c.call.paid_from,
+    ...(c.is_default ? { default: true } : {}),
+    ...(c.blocked ? { not_ranked: c.blocked } : {}),
+    ...(c.call.note ? { note: c.call.note } : {}),
+    endpoint_id: l.id,
+  };
+}
+/** A discover result. A crawl record keeps its old shape. A catalog listing becomes its CALL: the default
+ *  listing (or the matched one when no listing could be ranked) up top, and `listings` with every catalog
+ *  that sells it; `only_on` names the catalog when just one does. */
+function presentEndpoint(ep, via) {
+  const c = ep.catalog;
+  if (!c) {
+    return { method: ep.method, url: `${ep.origin}${ep.path}`, summary: ep.summary, price_usd: ep.payment?.price_usd, rails: (ep.payment?.rails ?? []).map((r) => r.protocol), via, endpoint_id: ep.id, ...schemaRefsOf(ep) };
+  }
+  const all = listingsByCall.get(c.call_id) ?? [ep];
+  const primary = all.find((l) => l.catalog.is_default) ?? ep;
+  return {
+    vendor: c.vendor,
+    summary: primary.summary,
+    ...presentListing(primary),
+    rails: (primary.payment?.rails ?? []).map((r) => r.protocol),
+    via,
+    call_id: c.call_id,
+    ...(c.catalogs.length === 1 ? { only_on: c.catalog } : {}),
+    ...(all.length > 1 ? { listings: all.map(presentListing) } : {}),
+    ...schemaRefsOf(primary),
+  };
+}
+/** The one-line target for a next_steps / lead endpoint ({method, origin, path}): the call line for a
+ *  catalog listing (its default when the call has one), else "METHOD url". */
+function callTarget(te) {
+  if (!te) return undefined;
+  const rec = recordByKey.get(`${te.method} ${te.origin}${te.path}`);
+  if (!rec?.catalog) return `${te.method} ${te.origin}${te.path}`;
+  const l = (listingsByCall.get(rec.catalog.call_id) ?? []).find((x) => x.catalog.is_default) ?? rec;
+  return `${l.catalog.catalog}: ${l.catalog.call.how}`;
 }
 const lanceDir = defaultLanceDir(DIST);
 const curatedCaps = curatedCapabilitiesForSearch(bundle);
@@ -265,7 +338,7 @@ async function oasisSearch({ query, limit = 8 }) {
   const endpoints = hits
     .filter((h) => h.kind === "endpoint")
     .slice(0, 3)
-    .map((h) => ({ intent_id: h.capability_id, endpoint_id: h.endpoint_id, summary: h.label, target: `${h.method} ${h.origin}${h.path}`, price_usd: h.price_usd }));
+    .map((h) => ({ intent_id: h.capability_id, endpoint_id: h.endpoint_id, summary: h.label, target: callTarget(h), price_usd: h.price_usd }));
   return { capabilities, endpoints };
 }
 
@@ -276,7 +349,7 @@ function oasisResolve({ intent_id, query, limit = 8 }) {
     (e) => ({
       endpoint_id: e.id,
       method: e.method,
-      target: `${e.origin}${e.path}`,
+      target: e.catalog ? callTarget(e) : `${e.origin}${e.path}`,
       summary: e.summary,
       price_usd: e.payment?.price_usd,
       inputs: (e.inputs ?? []).slice(0, 8),
@@ -313,7 +386,7 @@ async function buildNextSteps(caps, query, held = null) {
   const topIntent = caps[0] ? capById.get(caps[0].capability_id) : null;
   if (!topIntent) return [];
   const toStep = (l) => ({ intent_id: l.intent_id, do: l.label, why: l.why,
-    endpoint: l.top_endpoint ? `${l.top_endpoint.method} ${l.top_endpoint.origin}${l.top_endpoint.path}` : undefined,
+    endpoint: callTarget(l.top_endpoint),
     price_usd: l.top_endpoint?.price_usd });
   let cluster = [], heldLeads = [];
   const runtime = await getEntityFlowRuntime();
@@ -445,7 +518,7 @@ function buildRecommendedWorkflows(queryVec, query) {
       const live = HEALTH_GATE ? legacy.filter((x) => !isDead(x)) : legacy;
       e = (live.length ? live : legacy)[0];
     }
-    if (e) { usedIds.add(e.id); usedHosts.add(e.origin); }
+    if (e) { usedIds.add(e.id); usedHosts.add(providerKeyOf(e)); }
     if (e?.payment?.price_usd != null) total += e.payment.price_usd;
     return {
       n: i + 1,
@@ -454,7 +527,9 @@ function buildRecommendedWorkflows(queryVec, query) {
       ...(s.optional ? { optional: true } : {}),
       ...(s.gate ? { gate: s.gate } : {}),
       endpoint: e
-        ? { method: e.method, url: `${e.origin}${e.path}`, price_usd: e.payment?.price_usd, rails: (e.payment?.rails ?? []).map((r) => r.protocol), endpoint_id: e.id }
+        ? (e.catalog
+          ? presentListing((listingsByCall.get(e.catalog.call_id) ?? []).find((l) => l.catalog.is_default) ?? e)
+          : { method: e.method, url: `${e.origin}${e.path}`, price_usd: e.payment?.price_usd, rails: (e.payment?.rails ?? []).map((r) => r.protocol), endpoint_id: e.id })
         : null,
     };
   });
@@ -491,14 +566,21 @@ async function oasisDiscover({ query, finding, entities, limit = 12, include_sch
   }
   const out = [];
   const seen = new Set();
-  const add = (method, origin, path, summary, price_usd, rails, via, refs, id) => {
-    const k = `${method} ${origin}${path}`;
+  // One slot per vendor call (catalog listings) or per address (crawl records); see presentEndpoint.
+  const addRec = (ep, via) => {
+    const k = slotOf(ep);
     if (seen.has(k)) return;
     seen.add(k);
-    out.push({ method, url: `${origin}${path}`, summary, price_usd, rails, via, endpoint_id: id, ...(refs ?? {}) });
+    out.push(presentEndpoint(ep, via));
   };
   for (const h of hits) {
-    if (h.kind === "endpoint" && !(HEALTH_GATE && isDead(h))) add(h.method, h.origin, h.path, h.label, h.price_usd, undefined, "match", schemaRefsOf(h), h.endpoint_id);
+    if (h.kind !== "endpoint" || (HEALTH_GATE && isDead(h))) continue;
+    const rec = recordById.get(h.endpoint_id);
+    if (rec) addRec(rec, "match");
+    else {
+      const k = `${h.method} ${h.origin}${h.path}`;
+      if (!seen.has(k)) { seen.add(k); out.push({ method: h.method, url: `${h.origin}${h.path}`, summary: h.label, price_usd: h.price_usd, via: "match", endpoint_id: h.endpoint_id, ...schemaRefsOf(h) }); }
+    }
   }
   // Concentrate on the TOP-routed intent — return many of ITS providers — and pull only
   // a couple from each subsequent intent as a fallback (mainly when the top is thin).
@@ -507,7 +589,6 @@ async function oasisDiscover({ query, finding, entities, limit = 12, include_sch
   // For the top intent, prefer one endpoint per DISTINCT host first, so the flat list
   // maximizes distinct relevant providers instead of stacking several paths on one host.
   const caps = hits.filter((h) => h.kind === "capability");
-  const hostOf = (origin) => origin.replace(/^https?:\/\//, "").split("/")[0];
   // Build concentration (out) — its #1 is the intent-path's pick, pinned below when routing is confident.
   caps.forEach((h, i) => {
     if (out.length >= limit) return;
@@ -517,11 +598,11 @@ async function oasisDiscover({ query, finding, entities, limit = 12, include_sch
     const pool = resolveEndpointsForQuery(intent, bundle.endpoints, query, i === 0 ? limit * 3 : 4, i === 0 ? semanticOf : undefined);
     const addEp = (e) => {
       if (HEALTH_GATE && isDead(e)) return;
-      add(e.method, e.origin, e.path, e.summary, e.payment?.price_usd, (e.payment?.rails ?? []).map((r) => r.protocol), h.capability_id, schemaRefsOf(e), e.id);
+      addRec(e, h.capability_id);
     };
     if (i === 0) {
       const seenHost = new Set();
-      for (const e of pool) { if (out.length >= limit) break; const ho = hostOf(e.origin); if (seenHost.has(ho)) continue; seenHost.add(ho); addEp(e); }
+      for (const e of pool) { if (out.length >= limit) break; const ho = providerKeyOf(e); if (seenHost.has(ho)) continue; seenHost.add(ho); addEp(e); }
       for (const e of pool) { if (out.length >= limit) break; addEp(e); } // fill remaining (allow same-host)
     } else {
       for (const e of pool.slice(0, 2)) { if (out.length >= limit) break; addEp(e); }
@@ -541,11 +622,15 @@ async function oasisDiscover({ query, finding, entities, limit = 12, include_sch
     const armHits = armRerank(endpointArm.topK(qv, limit * 8));
     armSupport = armSupportScores(armHits); // which intents the arm's clean top-8 endpoints actually bind to
     const list = [];
-    const sh = new Set();
-    const push = (e) => { const ho = hostOf(e.url); if (sh.has(ho) || list.some((x) => x.url === e.url)) return; sh.add(ho); list.push(e); };
-    const armEp = (a) => ({ method: a.ep.method, url: `${a.ep.origin}${a.ep.path}`, summary: a.ep.summary, price_usd: a.ep.payment?.price_usd, rails: (a.ep.payment?.rails ?? []).map((r) => r.protocol), via: "arm", endpoint_id: a.ep.id, ...schemaRefsOf(a.ep) });
-    for (const a of armHits) { if (list.length >= limit) break; if (HEALTH_GATE && isDead(a.ep)) continue; push(armEp(a)); }
-    for (const a of armHits) { if (list.length >= limit) break; if (HEALTH_GATE && isDead(a.ep)) continue; const e = armEp(a); if (!list.some((x) => x.url === e.url)) list.push(e); } // same-host backfill if short
+    const slots = new Set(); // one per vendor call / address
+    const sh = new Set(); // providers (host, or vendor for a catalog listing) already shown
+    const take = (ep, freshProvider) => {
+      const s = slotOf(ep), pv = providerKeyOf(ep);
+      if (slots.has(s) || (freshProvider && sh.has(pv))) return;
+      slots.add(s); sh.add(pv); list.push(presentEndpoint(ep, "arm"));
+    };
+    for (const a of armHits) { if (list.length >= limit) break; if (HEALTH_GATE && isDead(a.ep)) continue; take(a.ep, true); }
+    for (const a of armHits) { if (list.length >= limit) break; if (HEALTH_GATE && isDead(a.ep)) continue; take(a.ep, false); } // same-provider backfill if short
     endpoints = list.slice(0, limit);
     // Seed next_steps from the GUARDED top intent (default-on): when the arm flatly rejects hybrid's #1
     // (a homonym), reorder so the cluster grows from the right capability. Reuses these arm hits.
@@ -625,6 +710,9 @@ function fmtFollowUp(lead) {
           url: `${lead.top_endpoint.origin}${lead.top_endpoint.path}`,
           price_usd: lead.top_endpoint.price_usd,
           rails: lead.top_endpoint.rails,
+          ...(recordByKey.get(`${lead.top_endpoint.method} ${lead.top_endpoint.origin}${lead.top_endpoint.path}`)?.catalog
+            ? { how: callTarget(lead.top_endpoint) }
+            : {}),
         }
       : undefined,
   };
@@ -636,9 +724,7 @@ function legacyRelatedGroups(intent) {
     intent_id: o.intent_id,
     label: o.label,
     why: o.note,
-    endpoint: o.top_endpoint
-      ? `${o.top_endpoint.method} ${o.top_endpoint.origin}${o.top_endpoint.path}`
-      : undefined,
+    endpoint: callTarget(o.top_endpoint),
     price_usd: o.top_endpoint?.price_usd,
   });
   const byRel = (rels) => options.filter((o) => rels.includes(o.relation)).map(fmt);

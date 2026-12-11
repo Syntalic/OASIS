@@ -196,10 +196,28 @@ function slugOfMonid(endpointIdStr: string): string {
   return endpointIdStr.split("#")[0] ?? endpointIdStr;
 }
 
+/** Catalog ids end up in call lines an agent may paste into a shell or a tool call, and they come from
+ *  third-party catalogs: only this character set is let into a call line. Everything the four catalogs
+ *  published on 2026-12-10 passes. */
+const SAFE_ID = /^[A-Za-z0-9._/:{}-]+$/;
+export const isSafeId = (v: string): boolean => v.length > 0 && v.length <= 300 && SAFE_ID.test(v);
+
+/** The call for a listing whose id fails `isSafeId`: kept and listed, with no line to run. */
+function unsafeCall(catalog: CatalogId, via: CatalogCall["via"], address: Record<string, string>, paid_from: CatalogCall["paid_from"]): CatalogCall {
+  return {
+    via,
+    how: `Look this listing up in ${catalog} by its id: it has characters OASIS does not put in a call line.`,
+    address,
+    paid_from,
+    note: "Unexpected characters in the catalog's id; no call line was written.",
+  };
+}
+
 function payPath(catalogUrl: string | null | undefined, fallback: string): string {
   if (catalogUrl) {
     try {
-      return new URL(catalogUrl).pathname;
+      // Orthogonal writes path parameters URL-encoded ("%7Bid%7D"); show them as the {id} template.
+      return new URL(catalogUrl).pathname.replace(/%7B/gi, "{").replace(/%7D/gi, "}");
     } catch {
       /* fall through */
     }
@@ -219,12 +237,13 @@ export function catalogAddress(
     case "treg": {
       const id = String(row.endpoint_id);
       const url = `${origin}/call/${id}`;
+      if (!isSafeId(id)) return { origin, method, path: `/call/${id}`, call: unsafeCall(catalog, "http", { tool: id }, ["account", "wallet"]) };
       return {
         origin, method, path: `/call/${id}`,
         call: {
           via: "http",
           how: method === "GET" ? `GET ${url}?<inputs>` : `${method} ${url}  (JSON body)`,
-          also: [`treg call ${id} ${method === "GET" ? "--query key=value" : "--data '{...}'"}`, `treg MCP: call { id: "${id}" }`],
+          also: [`treg call ${id} ${method === "GET" ? "--query key=value" : "--data '{...}'"}`, `treg MCP: call { id: ${JSON.stringify(id)} }`],
           address: { tool: id },
           paid_from: ["account", "wallet"],
         },
@@ -232,6 +251,7 @@ export function catalogAddress(
     }
     case "orthogonal": {
       const p = payPath(row.catalog_url, String(row.path ?? ""));
+      if (!isSafeId(p)) return { origin, method, path: p, call: unsafeCall(catalog, "http", { pay_path: p }, ["wallet"]) };
       return {
         origin, method, path: p,
         call: { via: "http", how: `${method} ${origin}${p}`, address: { pay_path: p }, paid_from: ["wallet"] },
@@ -243,6 +263,10 @@ export function catalogAddress(
       const provider = String(row.source ?? slugOfMonid(String(row.endpoint_id)));
       const named = monid?.name?.split("#").slice(1).join("#");
       const endpoint = named || String(row.path ?? "");
+      const mpath = `/${provider}${endpoint.startsWith("/") ? "" : "/"}${endpoint}`;
+      if (!isSafeId(provider) || !isSafeId(endpoint)) {
+        return { origin, method, path: mpath, call: unsafeCall(catalog, "cli", { provider, endpoint }, ["account"]) };
+      }
       const locs = Object.keys((row.input_schema?.schema as Row | undefined) ?? {});
       const flags = [
         ...(locs.includes("body") ? ["-i '{...}'"] : []),
@@ -250,7 +274,7 @@ export function catalogAddress(
         ...(locs.includes("pathParams") ? ["--path '{...}'"] : []),
       ];
       return {
-        origin, method, path: `/${provider}${endpoint.startsWith("/") ? "" : "/"}${endpoint}`,
+        origin, method, path: mpath,
         call: {
           via: "cli",
           how: ["monid run -p", provider, "-e", endpoint, ...flags].join(" "),
@@ -264,14 +288,19 @@ export function catalogAddress(
       };
     }
     case "alexandria": {
-      const [provider, capability] = String(row.endpoint_id).split("#");
+      const [provider = "", capability = ""] = String(row.endpoint_id).split("#");
+      const address = { provider, capability };
+      if (!isSafeId(provider) || !isSafeId(capability)) {
+        return { origin, method: "POST", path: `/${provider}/${capability}`, call: unsafeCall(catalog, "mcp", address, ["credits"]) };
+      }
+      const args = `provider: ${JSON.stringify(provider)}, capability: ${JSON.stringify(capability)}, options: {...}`;
       return {
         origin, method: "POST", path: `/${provider}/${capability}`,
         call: {
           via: "mcp",
-          how: `alexandria_library_read { calls: [{ provider: "${provider}", capability: "${capability}", options: {...} }] }`,
-          also: [`firecrawl_scrape { alexandria: { provider: "${provider}", capability: "${capability}", options: {...} } }`],
-          address: { provider: provider ?? "", capability: capability ?? "" },
+          how: `alexandria_library_read { calls: [{ ${args} }] }`,
+          also: [`firecrawl_scrape { alexandria: { ${args} } }`],
+          address,
           paid_from: ["credits"],
         },
       };
