@@ -11,6 +11,7 @@ endpoint picks.
 | `labels.jsonl` | One line per (task, vendor call) Jev judged: `does_task`, the probability that the call returns the data or performs the action the task asks for (and covers any site, vendor, country or league the task names); `general`, the probability that it serves any subject of that kind rather than one site or region the task does not name. Keyed by the question version and the exact text Jev saw. |
 | `label.py` | Asks Jev for every pair not yet judged (`uv run python eval/catalog/label.py <pairs.jsonl> --budget 3`). |
 | `spot-check.md` | A hand check of Jev's labels, and the threshold it supports. |
+| `rerank-check.md` | A blind hand check of the Jev rerank on the test half. |
 
 ## How the candidates were chosen
 
@@ -62,6 +63,29 @@ junk and 29% of good results).
 What limits the score. Of the 48 dev tasks whose first result is wrong but which some listed call does, the
 right call is 2nd or 3rd by text closeness in 20, 4th to 12th in 14, and further down in 14. Reordering the
 top dozen would fix most of the first group; the name and slot rules above fix only a few.
+
+### Rerank with Jev
+
+With `AI_GATEWAY_API_KEY` set, discover asks Jev the key's own question about its 25 nearest calls
+(`mcp/rerank.mjs`), orders by the answer and leaves out calls under 0.3. On the key:
+
+| split | setting | P@1 | Hit@3 | nDCG | good_share | junk_share | median ms |
+|---|---|---|---|---|---|---|---|
+| dev | no rerank | 0.753 | 0.876 | 0.657 | 0.516 | 0.407 | 307 |
+| dev | rerank 25 | 0.957 | 0.962 | 0.907 | 0.770 | 0.123 | 320 |
+| test | no rerank | 0.730 | 0.820 | 0.639 | 0.423 | 0.510 | 282 |
+| test | rerank 25 | 0.967 | 0.975 | 0.901 | 0.681 | 0.209 | 373 |
+
+These numbers are inflated: the key is Jev's labels, so Jev's order matches it by construction. The check
+that does not use Jev is `rerank-check.md`. On the 78 test tasks whose first result changed, a blind hand
+check found the new first result does the task 55 times against 41 before: about 14 more right answers in
+145 tasks, not the 29 the key credits.
+
+The rerank costs about $0.0006 a query and adds about 0.3 s (25 requests in parallel; the "rerank" rows
+above reused cached query embeddings, so add about 0.25 s for a new query). When no call reaches 0.5,
+discover keeps the vector order and returns a `note`; that happened on 22 of the 23 test tasks the key
+has no answer for, and on 3 others (scanned invoices and receipts, a meeting decline), which no listed
+API does well either.
 
 ## Limits
 

@@ -31,23 +31,9 @@ VERSION = 'oasis-catalog-key-2'   # change it when the questions or the state ch
 # (2: the call must take what the task starts from; version 1 said social-video transcripts transcribe your audio file)
 LABELS = os.path.join(HERE, 'labels.jsonl')
 
+# does_task lives in mcp/jev-does-task.json: discover's reranker asks the very same question (mcp/rerank.mjs).
 QUESTIONS = {
-    'does_task': {
-        'type': 'boolean',   # the gateway's `boolean` is TypeSafe's Noul
-        'instructions': 'Does `api_call` do `task`? `task` is what an agent asked for in plain words. '
-                        '`api_call.listing` is how a catalog of paid APIs describes one call: its name, then '
-                        'what it returns or does.',
-        'criteria': {
-            'true': 'Calling it returns the data or performs the action that `task` asks for. When `task` names '
-                    'a site, platform, vendor, country, league or kind of subject, the call covers that one. When '
-                    '`task` says what it starts from (an audio file, a domain, a flight number), the call takes it.',
-            'false': 'It returns other data or does another job; or it covers a different site, platform, '
-                     'vendor, country, league or kind of subject than `task` names; or it needs something other '
-                     'than what `task` starts from (a social-video link when the task has its own audio file); or '
-                     'it only reads one detail, status or setting around the task. Being on the same topic is not '
-                     'enough.',
-        },
-    },
+    'does_task': json.load(open(os.path.join(HERE, '..', '..', 'mcp', 'jev-does-task.json'))),
     'general': {
         'type': 'boolean',
         'instructions': 'Does `api_call` work for any subject of the kind `task` asks about, rather than only '

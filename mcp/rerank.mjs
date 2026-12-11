@@ -1,0 +1,81 @@
+// Rerank discover's nearest calls with Jev (TypeSafe's System One model) through the Vercel AI Gateway.
+// One Noul per (task, call), as in TypeSafe's reranking cookbook: the probability that the call does the
+// task. The question is the catalog answer key's own (mcp/jev-does-task.json, also read by
+// eval/catalog/label.py), and the call's text is built the same way, so discover's order is the key's.
+// Needs AI_GATEWAY_API_KEY; without it, or when the gateway fails, discover keeps the vector order.
+import { readFileSync } from "node:fs";
+
+const GATEWAY = "https://ai-gateway.vercel.sh/v4/ai/evaluation-model";
+const QUESTION = JSON.parse(readFileSync(new URL("./jev-does-task.json", import.meta.url), "utf8"));
+const CACHE_MAX = 20000;
+const cache = new Map(); // `${task}\t${call_id}` -> probability
+let spent = 0;
+
+export const rerankAvailable = () => !!process.env.AI_GATEWAY_API_KEY && process.env.OASIS_RERANK !== "0";
+export const rerankSpend = () => spent;
+
+// What the reranker (and the answer key) reads for one listing: its longest description, as the catalog
+// lists it. A call sold by several catalogs is read through its longest listing.
+export function listingText(ep) {
+  const t = [ep.summary, ep.description].filter(Boolean).sort((a, b) => b.length - a.length)[0] ?? "";
+  return t.replace(/\s+/g, " ").trim().slice(0, 600);
+}
+
+// call_id -> { vendor, text } over the whole index, built once.
+export function buildCallTexts(endpoints) {
+  const calls = new Map();
+  for (const ep of endpoints) {
+    const c = ep.catalog;
+    if (!c) continue;
+    const text = listingText(ep);
+    const prev = calls.get(c.call_id);
+    if (!prev || text.length > prev.text.length) calls.set(c.call_id, { vendor: c.vendor, text });
+  }
+  return calls;
+}
+
+async function ask(task, call, signal) {
+  const res = await fetch(GATEWAY, {
+    method: "POST",
+    signal,
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${process.env.AI_GATEWAY_API_KEY}`,
+      "ai-gateway-protocol-version": "0.0.1",
+      "ai-evaluation-model-specification-version": "4",
+      "ai-model-id": process.env.OASIS_RERANK_MODEL ?? "typesafe-ai/jev-1.14.0",
+    },
+    body: JSON.stringify({ state: { task, api_call: { vendor: call.vendor, listing: call.text } }, questions: { does_task: QUESTION } }),
+  });
+  if (!res.ok) throw new Error(`gateway HTTP ${res.status}`);
+  const j = await res.json();
+  const p = j?.answers?.does_task?.probability;
+  if (typeof p !== "number") throw new Error("gateway answer has no probability");
+  spent += Number(j?.providerMetadata?.gateway?.cost ?? 0);
+  return p;
+}
+
+// call_id -> probability that the call does `task`, for each call answered within timeoutMs. Calls the gateway
+// failed on are left out; the caller decides what an unjudged call means.
+export async function judgeCalls(task, calls, { timeoutMs = 3000 } = {}) {
+  const out = new Map();
+  const todo = [];
+  for (const c of calls) {
+    const k = `${task}\t${c.call_id}`;
+    if (cache.has(k)) out.set(c.call_id, cache.get(k));
+    else todo.push(c);
+  }
+  if (!todo.length) return out;
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeoutMs);
+  const answers = await Promise.allSettled(todo.map((c) => ask(task, c, ctl.signal)));
+  clearTimeout(timer);
+  answers.forEach((a, i) => {
+    if (a.status !== "fulfilled") return;
+    const k = `${task}\t${todo[i].call_id}`;
+    cache.set(k, a.value);
+    if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
+    out.set(todo[i].call_id, a.value);
+  });
+  return out;
+}

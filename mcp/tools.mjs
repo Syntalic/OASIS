@@ -21,6 +21,7 @@ import { validateBinding } from "../dist/bind/binding.js";
 import { resolveEndpointSchemas } from "../dist/ingest/schema-store.js";
 import { providerKeyOf } from "../dist/core/provider-key.js";
 import { buildNameIndex } from "../dist/search/named-scope.js";
+import { rerankAvailable, buildCallTexts, judgeCalls } from "./rerank.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(__dirname, "..", "dist");
@@ -238,6 +239,18 @@ const rankCfg = () => ({
   // list is never marked as thin.
   floor: envNum("OASIS_ARM_FLOOR", "0.05"),
 });
+// Jev rerank of the nearest calls (mcp/rerank.mjs), on when AI_GATEWAY_API_KEY is set (OASIS_RERANK=0 turns it
+// off). top: how many distinct calls Jev reads; yes: the probability at which a call counts as doing the task
+// (the answer key's cutoff, eval/catalog/spot-check.md); drop: calls under it are left out.
+const rerankCfg = () => ({
+  on: rerankAvailable(),
+  top: envNum("OASIS_RERANK_TOP", "25"), // 25 calls: about $0.0006 and 0.3 s a query, in parallel
+  timeoutMs: envNum("OASIS_RERANK_TIMEOUT_MS", "3000"),
+  yes: envNum("OASIS_RERANK_YES", "0.5"),
+  drop: envNum("OASIS_RERANK_DROP", "0.3"),
+});
+let callTextMap = null;
+const callTexts = () => (callTextMap ??= buildCallTexts(bundle.endpoints));
 let nameIndex = null;
 const getNameIndex = () => (nameIndex ??= buildNameIndex(bundle.endpoints));
 if (Object.values(rankCfg().names).some((w) => w > 0)) getNameIndex(); // build at start, not on the first query
@@ -263,7 +276,7 @@ const TOOLS = [
   {
     name: "oasis_discover",
     description:
-      "Find the paid HTTP API endpoints for a task — and what to do next — in ONE call. Returns `endpoints` (a ranked list, one per vendor call, from four curated catalogs of paid APIs: Treg, Orthogonal, Monid, Alexandria). Each gives the vendor, summary, price_usd, the catalog, `how` to place the call (an HTTP URL, the Monid CLI, or Firecrawl's alexandria_library_read tool) and `paid_from` (wallet over x402/MPP, a catalog account, or credits); when several catalogs sell the call, the default is shown and `listings` gives every catalog with its price and call line, and `only_on` names the catalog when only one sells it (`other_presets` counts listings of the same upstream call that do other jobs). The list can be shorter than `limit`: results far weaker than the first are left out rather than padded in. Also returns `next_steps` — adjacent and cross-domain capabilities to chain into, each with a `why` and, where available, a callable endpoint. When your task matches a known multi-step recipe, `recommended_workflows` also returns an ordered plan — each step's intent resolved to a live endpoint, with prices and any gates — for your agent to run (OASIS suggests; you execute). Start here whenever you're unsure which API to call.\n\nFor a multi-step task, run a loop: (1) call discover with your task as `query`; (2) invoke one of the returned endpoints; (3) call discover again with `finding` set to a plain-text note of what you just learned (e.g. \"registered acme.com for Acme Corp\") — it extracts the entities you now hold and folds cross-domain follow-ups into `next_steps`. Only `query` is needed on the first call; add `finding` on every follow-up.",
+      "Find the paid HTTP API endpoints for a task — and what to do next — in ONE call. Returns `endpoints` (a ranked list, one per vendor call, from four curated catalogs of paid APIs: Treg, Orthogonal, Monid, Alexandria). Each gives the vendor, summary, price_usd, the catalog, `how` to place the call (an HTTP URL, the Monid CLI, or Firecrawl's alexandria_library_read tool) and `paid_from` (wallet over x402/MPP, a catalog account, or credits); when several catalogs sell the call, the default is shown and `listings` gives every catalog with its price and call line, and `only_on` names the catalog when only one sells it (`other_presets` counts listings of the same upstream call that do other jobs). Results are ordered by `fit` when present: a model's estimate (0–1) that the call does your task; calls it judges do not are left out, so the list can be shorter than `limit`. When no call clearly does the task, `note` says so and the nearest are shown by description. Also returns `next_steps` — adjacent and cross-domain capabilities to chain into, each with a `why` and, where available, a callable endpoint. When your task matches a known multi-step recipe, `recommended_workflows` also returns an ordered plan — each step's intent resolved to a live endpoint, with prices and any gates — for your agent to run (OASIS suggests; you execute). Start here whenever you're unsure which API to call.\n\nFor a multi-step task, run a loop: (1) call discover with your task as `query`; (2) invoke one of the returned endpoints; (3) call discover again with `finding` set to a plain-text note of what you just learned (e.g. \"registered acme.com for Acme Corp\") — it extracts the entities you now hold and folds cross-domain follow-ups into `next_steps`. Only `query` is needed on the first call; add `finding` on every follow-up.",
     schema: {
       type: "object",
       properties: {
@@ -668,6 +681,7 @@ async function oasisDiscover({ query, finding, entities, limit = 12, include_sch
   // corroboration), so the base is pure arm; moat recovery needs a smarter fusion (TODO —
   // docs/proposals/unified-find.md). Degrades to concentration when the vector cache is absent.
   let endpoints;
+  let note; // set when the rerank finds no call that does the task
   let routedCaps = caps; // hybrid order; guarded below when the arm is available
   let armSupport = null; // capability_id → arm support; prunes the matched_capabilities tail (see below)
   if (endpointArm.ready) {
@@ -681,7 +695,30 @@ async function oasisDiscover({ query, finding, entities, limit = 12, include_sch
     }
     armSupport = armSupportScores(armHits); // which intents the arm's clean top-8 endpoints actually bind to
     const floor = cfg.floor > 0 && armHits.length ? armHits[0].score - cfg.floor : -Infinity;
-    const shown = armHits.filter((a) => a.score >= floor);
+    let order = armHits.filter((a) => a.score >= floor);
+    // Rerank: Jev reads the nearest distinct calls and says whether each does the task. Text closeness alone
+    // put the right call 2nd to 12th in 34 of the 48 dev tasks it got wrong (eval/catalog/README.md).
+    const rr = rerankCfg();
+    let fit = null; // call_id -> Jev's probability that the call does the task
+    let reranked = false;
+    if (rr.on && query && armHits.length > 1) {
+      const firstOf = new Map(); // call slot -> its best hit, in vector order
+      for (const a of armHits) {
+        if (!a.ep.catalog || !callTexts().has(a.ep.catalog.call_id) || firstOf.has(slotOf(a.ep))) continue;
+        firstOf.set(slotOf(a.ep), a);
+        if (firstOf.size >= Math.max(rr.top, limit)) break;
+      }
+      const cands = [...firstOf.values()];
+      const judged = await judgeCalls(query, cands.map((a) => ({ call_id: a.ep.catalog.call_id, ...callTexts().get(a.ep.catalog.call_id) })), { timeoutMs: rr.timeoutMs });
+      if (judged.size >= Math.ceil(cands.length / 2)) { // too few answers (gateway down or slow): keep the vector order
+        fit = judged;
+        if (Math.max(...judged.values()) >= rr.yes) {
+          const p = (a) => judged.get(a.ep.catalog.call_id) ?? -1;
+          order = cands.filter((a) => p(a) >= rr.drop).sort((x, y) => p(y) - p(x) || y.score - x.score);
+          reranked = true;
+        }
+      }
+    }
     const list = [];
     const slots = new Set(); // one per vendor call / address
     const byProvider = new Map(); // provider (host, or vendor for a catalog listing) -> { n shown, first score }
@@ -689,14 +726,18 @@ async function oasisDiscover({ query, finding, entities, limit = 12, include_sch
       const s = slotOf(a.ep), pv = providerKeyOf(a.ep);
       const seen = byProvider.get(pv);
       if (slots.has(s)) return;
-      if (firstPass && seen && (seen.n >= cfg.vendorSlots || a.score < seen.first - cfg.vendorGap)) return;
+      // After a rerank every call shown was judged to do the task, so only the slot cap applies.
+      if (firstPass && seen && (seen.n >= cfg.vendorSlots || (!reranked && a.score < seen.first - cfg.vendorGap))) return;
       slots.add(s);
       byProvider.set(pv, seen ? { n: seen.n + 1, first: seen.first } : { n: 1, first: a.score });
-      list.push(presentEndpoint(a.ep, "arm"));
+      const e = presentEndpoint(a.ep, "arm");
+      const pf = fit?.get(a.ep.catalog?.call_id);
+      list.push(pf == null ? e : { ...e, fit: +pf.toFixed(2) });
     };
-    for (const a of shown) { if (list.length >= limit) break; if (HEALTH_GATE && isDead(a.ep)) continue; take(a, true); }
-    for (const a of shown) { if (list.length >= limit) break; if (HEALTH_GATE && isDead(a.ep)) continue; take(a, false); } // same-provider backfill if short
+    for (const a of order) { if (list.length >= limit) break; if (HEALTH_GATE && isDead(a.ep)) continue; take(a, true); }
+    for (const a of order) { if (list.length >= limit) break; if (HEALTH_GATE && isDead(a.ep)) continue; take(a, false); } // same-provider backfill if short
     endpoints = list.slice(0, limit);
+    if (fit && !reranked) note = "No listed API clearly does this task (every `fit` is under 0.5); these are the nearest by description.";
     // Seed next_steps from the GUARDED top intent (default-on): when the arm flatly rejects hybrid's #1
     // (a homonym), reorder so the cluster grows from the right capability. Reuses these arm hits.
     if (process.env.OASIS_ARM_GUARD !== "0") {
@@ -751,7 +792,7 @@ async function oasisDiscover({ query, finding, entities, limit = 12, include_sch
       };
     });
   }
-  return { endpoints, next_steps, matched_capabilities, ...(recommended_workflows.length ? { recommended_workflows } : {}) };
+  return { endpoints, ...(note ? { note } : {}), next_steps, matched_capabilities, ...(recommended_workflows.length ? { recommended_workflows } : {}) };
 }
 
 // oasis_find is a deprecated alias retained for back-compat; oasis_discover supersedes it (+ oasis_next).

@@ -107,21 +107,14 @@ async function loadRuntime() {
   const { searchHybridWithFallback } = await import(path.join(DIST, "search", "search-hybrid.js"));
   const { defaultLanceDir } = await import(path.join(DIST, "embed", "lance-index.js"));
   const bundle = tools.bundle;
-  // One text per vendor call: the longest of its listings' descriptions, as a catalog lists it.
-  const calls = new Map();
-  for (const ep of bundle.endpoints) {
-    const c = ep.catalog;
-    if (!c) continue;
-    const t = [ep.summary, ep.description].filter(Boolean).sort((a, b) => b.length - a.length)[0] ?? "";
-    const prev = calls.get(c.call_id);
-    if (!prev || t.length > prev.text.length) calls.set(c.call_id, { vendor: c.vendor, text: t.replace(/\s+/g, " ").trim().slice(0, 600), eps: [...(prev?.eps ?? []), ep] });
-    else prev.eps.push(ep);
-  }
+  // One text per vendor call, exactly as discover's reranker reads it (mcp/rerank.mjs).
+  const { buildCallTexts, rerankSpend } = await import(path.join(path.dirname(DIST), "mcp", "rerank.mjs"));
+  const calls = buildCallTexts(bundle.endpoints);
   const discover = async (query, limit) => {
     const r = await tools.handleTool("oasis_discover", { query, limit });
     return typeof r === "string" ? JSON.parse(r) : r?.content?.[0]?.text ? JSON.parse(r.content[0].text) : r;
   };
-  return { tools, bundle, calls, discover, embedText, endpointKey, searchHybridWithFallback, lanceDir: defaultLanceDir(DIST), arm: loadEndpointArm(DIST, bundle.endpoints) };
+  return { tools, bundle, calls, rerankSpend, discover, embedText, endpointKey, searchHybridWithFallback, lanceDir: defaultLanceDir(DIST), arm: loadEndpointArm(DIST, bundle.endpoints) };
 }
 
 const pair = (q, callId, calls) => {
@@ -234,6 +227,10 @@ function summarize(rows) {
     // Queries no judged call does: everything shown there is padding.
     no_answer_queries: none.length,
     shown_when_no_answer: +mean(none, (r) => r.shown).toFixed(2),
+    // discover's "nothing clearly does this" note: on tasks no judged call does, and (wrongly) on the rest.
+    flagged_no_answer: none.filter((r) => r.none_fits).length,
+    flagged_answerable: ans.filter((r) => r.none_fits).length,
+    ms_p50: [...rows].map((r) => r.ms).sort((a, b) => a - b)[Math.floor(rows.length / 2)] ?? 0,
     unjudged: rows.reduce((s, r) => s + r.unjudged, 0),
   };
 }
@@ -242,10 +239,13 @@ async function evaluate(rt, queries, limit, labels) {
   const rows = [];
   const unjudged = [];
   for (const q of queries) {
+    const t0 = performance.now();
     const d = await rt.discover(q.query, limit);
+    const ms = performance.now() - t0;
     const ids = (d.endpoints ?? []).map((e) => e.call_id).filter(Boolean);
     const r = scoreQuery(q, ids, labels, limit);
-    r.coverage = d.coverage ?? null;
+    r.ms = Math.round(ms);
+    r.none_fits = !!d.note; // discover said no listed API clearly does the task
     rows.push(r);
     ids.forEach((id, i) => {
       if (r.grades[i] === null) {
@@ -269,6 +269,7 @@ async function run() {
   const sum = { all: summarize(rows), dev: summarize(rows.filter((r) => r.split === "dev")), test: summarize(rows.filter((r) => r.split === "test")) };
   if (split !== "all") delete sum[split === "dev" ? "test" : "dev"];
   console.table(sum);
+  if (rt.rerankSpend()) console.log(`rerank spend $${rt.rerankSpend().toFixed(4)}`);
   if (unjudged.length) console.log(`${unjudged.length} results not yet judged -> dist/eval-catalog/unjudged.jsonl (label them with eval/catalog/label.py)`);
   const save = opt("save");
   if (save) writeFileSync(save, JSON.stringify({ limit, env: envFlags(), summary: sum, rows }, null, 1));
@@ -305,6 +306,7 @@ async function sweep() {
     process.stderr.write(`  ${g.name} done\n`);
   }
   console.table(table);
+  if (rt.rerankSpend()) console.log(`rerank spend $${rt.rerankSpend().toFixed(4)}`);
   mkdirSync(OUT_DIR, { recursive: true });
   writeFileSync(path.join(OUT_DIR, "unjudged.jsonl"), [...unjudged.values()].map((l) => JSON.stringify(l)).join("\n") + (unjudged.size ? "\n" : ""));
   if (unjudged.size) console.log(`${unjudged.size} results across the grid not yet judged -> dist/eval-catalog/unjudged.jsonl`);
