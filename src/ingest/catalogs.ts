@@ -199,8 +199,10 @@ function slugOfMonid(endpointIdStr: string): string {
 /** Catalog ids end up in call lines an agent may paste into a shell or a tool call, and they come from
  *  third-party catalogs: only this character set is let into a call line. Everything the four catalogs
  *  published on 2026-12-10 passes. */
-const SAFE_ID = /^[A-Za-z0-9._/:{}-]+$/;
-export const isSafeId = (v: string): boolean => v.length > 0 && v.length <= 300 && SAFE_ID.test(v);
+//  The first character is a letter, digit or "/", so a value can't be read as a CLI option ("-o x"),
+//  and ".." is refused, so a value can't walk up a URL path.
+const SAFE_ID = /^[A-Za-z0-9/][A-Za-z0-9._/:{}-]*$/;
+export const isSafeId = (v: string): boolean => v.length <= 300 && SAFE_ID.test(v) && !v.includes("..");
 
 /** The call for a listing whose id fails `isSafeId`: kept and listed, with no line to run. */
 function unsafeCall(catalog: CatalogId, via: CatalogCall["via"], address: Record<string, string>, paid_from: CatalogCall["paid_from"]): CatalogCall {
