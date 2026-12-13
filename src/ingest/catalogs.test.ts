@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { catalogAddress, isSafeId } from "./catalogs.js";
+import { catalogAddress, dataForSeoTaskArray, inputNames, isSafeId, payCaveat, walletCannotPay } from "./catalogs.js";
 
 test("catalogs: ids with shell or JSON metacharacters get no call line", () => {
   for (const bad of ["x; rm -rf ~", "a$(id)", "a`id`", "a b", "a'b", 'a"b', "a|b", "a&b", "", "a\nb", "-o", "--output=/tmp/x", "a/../b", ".."]) assert.equal(isSafeId(bad), false, bad);
@@ -16,6 +16,8 @@ test("catalogs: ids with shell or JSON metacharacters get no call line", () => {
 
   const opt = catalogAddress({ catalog: "monid", source: "-o", endpoint_id: "x#y", path: "/a", method: "POST" }, { name: "x#--output=/tmp/x" });
   assert.doesNotMatch(opt.call.how, /--output/);
+  const renamedBad = catalogAddress({ catalog: "monid", source: "acme", endpoint_id: "acme#x", path: "/a", method: "POST" }, { name: "-o#/a" });
+  assert.doesNotMatch(renamedBad.call.how, /-p -o/);
 
   const alex = catalogAddress({ catalog: "alexandria", endpoint_id: 'p#c", options: {}}] } ; x' });
   assert.doesNotMatch(alex.call.how, /options: \{\}\}\]/);
@@ -36,6 +38,14 @@ test("catalogs: call lines for well-formed ids", () => {
   );
   assert.equal(monid.call.how, "monid run -p alibaba -e /v1/image/qwen-image-3.0 -i '{...}'");
   assert.equal(monid.path, "/alibaba/v1/image/qwen-image-3.0");
+
+  // A provider Monid renamed (contextdev -> context.dev): the call line uses the name it sells under now.
+  const renamed = catalogAddress(
+    { catalog: "monid", source: "contextdev", endpoint_id: "contextdev#news-search", method: "POST", path: "/news/search", input_schema: { kind: "json_schema", schema: { body: {} } } },
+    { name: "context.dev#/news/search", hosted: true },
+  );
+  assert.equal(renamed.call.how, "monid run -p context.dev -e /news/search -i '{...}'");
+  assert.equal(renamed.path, "/context.dev/news/search");
 
   const alex = catalogAddress({ catalog: "alexandria", endpoint_id: "aiark#people/preview" });
   assert.equal(alex.call.how, 'alexandria_library_read { calls: [{ provider: "aiark", capability: "people/preview", options: {...} }] }');
@@ -104,4 +114,31 @@ test("catalogs: each listing is seeded from its own jobs, not its call's pooled 
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
+});
+
+test("catalogs: a DataForSEO body on Treg becomes an array of task objects, keeping its field names", () => {
+  const task = { type: "object", properties: { limit: { type: "integer" }, filters: { type: "array" } } };
+  const s = { type: "object", properties: { query: { type: "object", properties: { x: {} } }, body: task } };
+  const fixed = dataForSeoTaskArray(s) as { properties: Record<string, { type?: string; items?: unknown }> };
+  assert.equal(fixed.properties.body.type, "array");
+  assert.deepEqual(fixed.properties.body.items, task);
+  assert.deepEqual(fixed.properties.query, s.properties.query);
+  assert.deepEqual(inputNames(fixed).sort(), ["filters", "limit", "x"]);
+  assert.equal(dataForSeoTaskArray(undefined), undefined);
+  const noBody = { type: "object", properties: { query: { type: "object" } } };
+  assert.equal(dataForSeoTaskArray(noBody), noBody);
+});
+
+test("catalogs: pay caveats learned live — Treg's own tools need an account; Orthogonal x402 has a minimum", () => {
+  assert.deepEqual(payCaveat("treg", "treg.jobs.salary.benchmark", 0.006)?.paid_from, ["account"]);
+  assert.equal(payCaveat("treg", "jobspipe.jobs.search", 0.002), undefined);
+  assert.equal(payCaveat("orthogonal", "x", 0.000164)?.x402_refused, true);
+  assert.equal(payCaveat("orthogonal", "x", 0.003), undefined);
+  assert.equal(payCaveat("orthogonal", "x", 0), undefined);
+  assert.equal(payCaveat("orthogonal", "x", undefined), undefined);
+  assert.equal(payCaveat("monid", "treg.x", 0.0001), undefined);
+  assert.equal(walletCannotPay("treg", "treg.jobs.salary.benchmark", 0.006), true);
+  assert.equal(walletCannotPay("orthogonal", "x", 0.000164), true);
+  assert.equal(walletCannotPay("treg", "jobspipe.jobs.search", 0.002), false);
+  assert.equal(walletCannotPay("orthogonal", "x", 0.003), false);
 });

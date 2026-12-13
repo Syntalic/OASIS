@@ -1371,7 +1371,9 @@
   ]
  },
  "apify#/crawlerbros/reddit-comment-scraper": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "apify#/curious_coder/facebook-ads-library-scraper": {
   "price": {
@@ -2998,10 +3000,14 @@
   ]
  },
  "apollo#/organizations/job_postings": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "nearest hosted apollo#/organizations/{organization_id}/job_postings (GET, jaccard 0.60) is not the same call"
  },
  "apollo#/organizations/show": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "apollo#/people/match": {
   "price": {
@@ -3059,7 +3065,9 @@
   ]
  },
  "apollo#/people/show": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "bytedance#/v1/video/seedance-2.0": {
   "price": {
@@ -3503,52 +3511,95 @@
   ]
  },
  "clay#/enrichment/company-domain": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "clay#/enrichment/company-employee-count": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "clay#/enrichment/company-industry": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "clay#/enrichment/company-job-openings": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "clay#/enrichment/mobile-phone": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "clay#/enrichment/person": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "clay#/enrichment/work-email": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "clay#/search/query-mode": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "clay#/search/query-mode/reference": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "clay#/search/query-mode/run": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "cloro#/monitor/aimode": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "cloro#/monitor/bing/aimode": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "cloro#/monitor/chatgpt": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "cloro#/monitor/gemini": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "cloro#/monitor/google": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "cloro#/monitor/google/news": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "cloro#/google/news",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.004
+   },
+   "per": 10,
+   "type": "PER_UNIT",
+   "unit": "result"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "contactout#/v1/company/search": {
   "price": {
@@ -4247,61 +4298,363 @@
   ]
  },
  "contextdev#/brand/ai/product": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "context.dev#/brand/ai/product",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.002
+   },
+   "notes": [
+    "Billed per Context.dev credit actually consumed ($0.002 per credit, reported by the vendor on every response); failed and blocked requests consume none. On x402 the quoted estimate is the price.",
+    "10 credits per call ($0.02)."
+   ],
+   "per": 1,
+   "type": "PER_UNIT",
+   "unit": "credit"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "contextdev#/brand/ai/products": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "nearest hosted context.dev#/brand/ai/product (POST, jaccard 0.50) is not the same call"
  },
  "contextdev#/brand/retrieve": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "context.dev#/brand/retrieve",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.002
+   },
+   "notes": [
+    "Billed per Context.dev credit actually consumed ($0.002 per credit, reported by the vendor on every response); failed and blocked requests consume none. On x402 the quoted estimate is the price.",
+    "10 credits per brand lookup ($0.02)."
+   ],
+   "per": 1,
+   "type": "PER_UNIT",
+   "unit": "credit"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "contextdev#/brand/search": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "context.dev#/brand/search",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0
+   },
+   "notes": [
+    "Free on the plan Monid buys on (the vendor bills 1 credit only on its Free and Starter plans; measured credits_consumed is 0). Rate-limited like every other endpoint."
+   ],
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "contextdev#/news/search": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "context.dev#/news/search",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.002
+   },
+   "notes": [
+    "Billed per Context.dev credit actually consumed ($0.002 per credit, reported by the vendor on every response); failed and blocked requests consume none. On x402 the quoted estimate is the price.",
+    "1 credit per 10 returned articles, rounded up (10 articles = $0.002). No articles, no charge."
+   ],
+   "per": 1,
+   "type": "PER_UNIT",
+   "unit": "credit"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "contextdev#/people/enrich": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "context.dev#/people/enrich",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.002
+   },
+   "notes": [
+    "Billed per Context.dev credit actually consumed ($0.002 per credit, reported by the vendor on every response); failed and blocked requests consume none. On x402 the quoted estimate is the price.",
+    "20 credits per matched person ($0.04); a not_found result is free. Free and disposable emails are rejected upstream at no charge."
+   ],
+   "per": 1,
+   "type": "PER_UNIT",
+   "unit": "credit"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "contextdev#/utility/prefetch": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "context.dev#/utility/prefetch",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0
+   },
+   "notes": [
+    "Free \u2014 the vendor charges 0 credits for prefetching (measured credits_consumed is 0). Uses the ordinary API rate limit."
+   ],
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "contextdev#/web/crawl": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "context.dev#/web/crawl",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.002
+   },
+   "notes": [
+    "Billed per Context.dev credit actually consumed ($0.002 per credit, reported by the vendor on every response); failed and blocked requests consume none. On x402 the quoted estimate is the price.",
+    "1 credit per page actually scraped ($0.002 per page); failed and skipped pages are free. The admission hold is the requested maxPages (default 100)."
+   ],
+   "per": 1,
+   "type": "PER_UNIT",
+   "unit": "credit"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "contextdev#/web/extract": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "context.dev#/web/extract",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.002
+   },
+   "notes": [
+    "Billed per Context.dev credit actually consumed ($0.002 per credit, reported by the vendor on every response); failed and blocked requests consume none. On x402 the quoted estimate is the price.",
+    "10 credits per call ($0.02), whatever the schema size or page count."
+   ],
+   "per": 1,
+   "type": "PER_UNIT",
+   "unit": "credit"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "contextdev#/web/fonts": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "context.dev#/web/fonts",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.002
+   },
+   "notes": [
+    "Billed per Context.dev credit actually consumed ($0.002 per credit, reported by the vendor on every response); failed and blocked requests consume none. On x402 the quoted estimate is the price.",
+    "5 credits per call ($0.01)."
+   ],
+   "per": 1,
+   "type": "PER_UNIT",
+   "unit": "credit"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "contextdev#/web/naics": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "context.dev#/web/naics",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.002
+   },
+   "notes": [
+    "Billed per Context.dev credit actually consumed ($0.002 per credit, reported by the vendor on every response); failed and blocked requests consume none. On x402 the quoted estimate is the price.",
+    "10 credits per classification call ($0.02), however many codes are returned."
+   ],
+   "per": 1,
+   "type": "PER_UNIT",
+   "unit": "credit"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "contextdev#/web/scrape/html": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "context.dev#/web/scrape/html",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.002
+   },
+   "notes": [
+    "Billed per Context.dev credit actually consumed ($0.002 per credit, reported by the vendor on every response); failed and blocked requests consume none. On x402 the quoted estimate is the price.",
+    "1 credit per page scraped ($0.002)."
+   ],
+   "per": 1,
+   "type": "PER_UNIT",
+   "unit": "credit"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "contextdev#/web/scrape/images": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "context.dev#/web/scrape/images",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.002
+   },
+   "notes": [
+    "Billed per Context.dev credit actually consumed ($0.002 per credit, reported by the vendor on every response); failed and blocked requests consume none. On x402 the quoted estimate is the price.",
+    "1 credit per call ($0.002), however many images the page yields."
+   ],
+   "per": 1,
+   "type": "PER_UNIT",
+   "unit": "credit"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "contextdev#/web/scrape/markdown": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "context.dev#/web/scrape/markdown",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.002
+   },
+   "notes": [
+    "Billed per Context.dev credit actually consumed ($0.002 per credit, reported by the vendor on every response); failed and blocked requests consume none. On x402 the quoted estimate is the price.",
+    "1 credit per page scraped ($0.002), JavaScript rendering, anti-bot bypass, and proxies included."
+   ],
+   "per": 1,
+   "type": "PER_UNIT",
+   "unit": "credit"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "contextdev#/web/scrape/sitemap": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "context.dev#/web/scrape/sitemap",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.002
+   },
+   "notes": [
+    "Billed per Context.dev credit actually consumed ($0.002 per credit, reported by the vendor on every response); failed and blocked requests consume none. On x402 the quoted estimate is the price.",
+    "1 credit per call ($0.002), however many links the sitemap yields."
+   ],
+   "per": 1,
+   "type": "PER_UNIT",
+   "unit": "credit"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "contextdev#/web/screenshot": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "context.dev#/web/screenshot",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.002
+   },
+   "notes": [
+    "Billed per Context.dev credit actually consumed ($0.002 per credit, reported by the vendor on every response); failed and blocked requests consume none. On x402 the quoted estimate is the price.",
+    "1 credit per capture ($0.002)."
+   ],
+   "per": 1,
+   "type": "PER_UNIT",
+   "unit": "credit"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "contextdev#/web/search": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "context.dev#/web/search",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.002
+   },
+   "notes": [
+    "Billed per Context.dev credit actually consumed ($0.002 per credit, reported by the vendor on every response); failed and blocked requests consume none. On x402 the quoted estimate is the price.",
+    "1 credit per 10 returned results, rounded up (10 results = $0.002); inline Markdown adds 1 credit per result that returns it (10 results with Markdown = $0.022). No results, no charge."
+   ],
+   "per": 1,
+   "type": "PER_UNIT",
+   "unit": "credit"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "contextdev#/web/sic": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "context.dev#/web/sic",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.002
+   },
+   "notes": [
+    "Billed per Context.dev credit actually consumed ($0.002 per credit, reported by the vendor on every response); failed and blocked requests consume none. On x402 the quoted estimate is the price.",
+    "10 credits per classification call ($0.02), however many codes are returned."
+   ],
+   "per": 1,
+   "type": "PER_UNIT",
+   "unit": "credit"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "contextdev#/web/styleguide": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "context.dev#/web/styleguide",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.002
+   },
+   "notes": [
+    "Billed per Context.dev credit actually consumed ($0.002 per credit, reported by the vendor on every response); failed and blocked requests consume none. On x402 the quoted estimate is the price.",
+    "10 credits per call ($0.02)."
+   ],
+   "per": 1,
+   "type": "PER_UNIT",
+   "unit": "credit"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "dataforseo#/ai/chatgpt-models": {
   "price": {
@@ -7538,7 +7891,9 @@
   ]
  },
  "firecrawl#/batch/scrape/{id}": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "nearest hosted firecrawl#/batch/scrape (POST, jaccard 0.67) is not the same call"
  },
  "firecrawl#/crawl": {
   "price": {
@@ -7575,7 +7930,9 @@
   ]
  },
  "firecrawl#/crawl/{id}": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "nearest hosted firecrawl#/crawl (POST, jaccard 0.50) is not the same call"
  },
  "firecrawl#/map": {
   "price": {
@@ -8627,7 +8984,9 @@
   ]
  },
  "keenable#/v1/fetch-answer": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "nearest hosted keenable#/v1/fetch (GET, jaccard 0.50) is not the same call"
  },
  "keenable#/v1/search": {
   "price": {
@@ -8645,67 +9004,1116 @@
   ]
  },
  "keenable#/v1/search-as-of": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "keenable#/v1/search-contents": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "nearest hosted keenable#/v1/search (POST, jaccard 0.50) is not the same call"
  },
  "keenable#/v1/search-news": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "nearest hosted keenable#/v1/search (POST, jaccard 0.50) is not the same call"
  },
  "keenable#/v1/search-papers": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "nearest hosted keenable#/v1/search (POST, jaccard 0.50) is not the same call"
  },
  "kling#/image-to-video/kling-2.5-turbo": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "kling#/v1/video/kling-2.5-turbo-i2v",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.042
+   },
+   "notes": [
+    "Priced per second by resolution; the run bills rate \u00d7 the generated whole seconds (Kling bills the requested duration, e.g. a 3.041 s output bills 3 s).",
+    "A failed or rejected task bills nothing."
+   ],
+   "selectors": [
+    {
+     "in": "body",
+     "key": "resolution",
+     "label": "Resolution"
+    }
+   ],
+   "type": "PER_UNIT_MATRIX",
+   "variants": [
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.042
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "resolution": "720p"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.07
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "resolution": "1080p"
+     }
+    }
+   ]
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "kling#/image-to-video/kling-2.6": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "kling#/v1/video/kling-2.6-i2v",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.042
+   },
+   "notes": [
+    "Priced per second by resolution and audio; the run bills rate \u00d7 the generated whole seconds (Kling bills the requested duration, e.g. a 3.041 s output bills 3 s).",
+    "A failed or rejected task bills nothing."
+   ],
+   "selectors": [
+    {
+     "in": "body",
+     "key": "resolution",
+     "label": "Resolution"
+    },
+    {
+     "in": "body",
+     "key": "audio",
+     "label": "Audio"
+    }
+   ],
+   "type": "PER_UNIT_MATRIX",
+   "variants": [
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.042
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "audio": "off",
+      "resolution": "720p"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.07
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "audio": "off",
+      "resolution": "1080p"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.14
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "audio": "native",
+      "resolution": "1080p"
+     }
+    }
+   ]
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "kling#/image-to-video/kling-3.0": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "kling#/v1/video/kling-3.0-i2v",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.084
+   },
+   "notes": [
+    "Priced per second by resolution and audio; the run bills rate \u00d7 the generated whole seconds (Kling bills the requested duration, e.g. a 3.041 s output bills 3 s).",
+    "A failed or rejected task bills nothing."
+   ],
+   "selectors": [
+    {
+     "in": "body",
+     "key": "resolution",
+     "label": "Resolution"
+    },
+    {
+     "in": "body",
+     "key": "audio",
+     "label": "Audio"
+    }
+   ],
+   "type": "PER_UNIT_MATRIX",
+   "variants": [
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.084
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "audio": "off",
+      "resolution": "720p"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.126
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "audio": "native",
+      "resolution": "720p"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.112
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "audio": "off",
+      "resolution": "1080p"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.168
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "audio": "native",
+      "resolution": "1080p"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.42
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "audio": "off",
+      "resolution": "4k"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.42
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "audio": "native",
+      "resolution": "4k"
+     }
+    }
+   ]
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "kling#/image-to-video/kling-3.0-turbo": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "kling#/v1/video/kling-3.0-turbo-i2v",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.112
+   },
+   "notes": [
+    "Priced per second by resolution; the run bills rate \u00d7 the generated whole seconds (Kling bills the requested duration, e.g. a 3.041 s output bills 3 s).",
+    "A failed or rejected task bills nothing.",
+    "Turbo always generates native audio and is priced as such."
+   ],
+   "selectors": [
+    {
+     "in": "body",
+     "key": "resolution",
+     "label": "Resolution"
+    }
+   ],
+   "type": "PER_UNIT_MATRIX",
+   "variants": [
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.112
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "resolution": "720p"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.14
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "resolution": "1080p"
+     }
+    }
+   ]
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "kling#/motion-control/kling-2.6": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "kling#/v1/video/kling-2.6-motion-control",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.07
+   },
+   "notes": [
+    "Priced per second by resolution; the run bills rate \u00d7 the generated whole seconds of OUTPUT video (a 3.03 s output bills 3 s).",
+    "A failed or rejected task (e.g. no complete upper body in the reference video) bills nothing."
+   ],
+   "selectors": [
+    {
+     "in": "body",
+     "key": "resolution",
+     "label": "Resolution"
+    }
+   ],
+   "type": "PER_UNIT_MATRIX",
+   "variants": [
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.07
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "resolution": "720p"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.112
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "resolution": "1080p"
+     }
+    }
+   ]
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "kling#/motion-control/kling-3.0": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "kling#/v1/video/kling-3.0-motion-control",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.126
+   },
+   "notes": [
+    "Priced per second by resolution; the run bills rate \u00d7 the generated whole seconds of OUTPUT video (a 3.03 s output bills 3 s).",
+    "A failed or rejected task (e.g. no complete upper body in the reference video) bills nothing."
+   ],
+   "selectors": [
+    {
+     "in": "body",
+     "key": "resolution",
+     "label": "Resolution"
+    }
+   ],
+   "type": "PER_UNIT_MATRIX",
+   "variants": [
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.126
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "resolution": "720p"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.168
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "resolution": "1080p"
+     }
+    }
+   ]
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "kling#/omni-video/kling-3.0-omni": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "kling#/v1/video/kling-3.0-omni",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.084
+   },
+   "notes": [
+    "Priced per second; the row is selected by resolution, whether a video was supplied, and (720p/1080p without a video) native audio. The run bills rate \u00d7 the generated whole seconds (the requested duration).",
+    "A failed or rejected task bills nothing."
+   ],
+   "tiers": [
+    {
+     "label": "720p, no video input, no native audio",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.084
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "role": "primary",
+     "selector": {
+      "in": "output",
+      "key": "billed_seconds.720p-novideo-silent",
+      "label": "720p, no video input, no native audio"
+     },
+     "when": {
+      "resolution": "720p"
+     }
+    },
+    {
+     "label": "720p, no video input, native audio",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.112
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "role": "primary",
+     "selector": {
+      "in": "output",
+      "key": "billed_seconds.720p-novideo-native",
+      "label": "720p, no video input, native audio"
+     },
+     "when": {
+      "resolution": "720p"
+     }
+    },
+    {
+     "label": "720p, with video input",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.126
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "role": "primary",
+     "selector": {
+      "in": "output",
+      "key": "billed_seconds.720p-video",
+      "label": "720p, with video input"
+     },
+     "when": {
+      "resolution": "720p"
+     }
+    },
+    {
+     "label": "1080p, no video input, no native audio",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.112
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "role": "primary",
+     "selector": {
+      "in": "output",
+      "key": "billed_seconds.1080p-novideo-silent",
+      "label": "1080p, no video input, no native audio"
+     },
+     "when": {
+      "resolution": "1080p"
+     }
+    },
+    {
+     "label": "1080p, no video input, native audio",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.14
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "role": "primary",
+     "selector": {
+      "in": "output",
+      "key": "billed_seconds.1080p-novideo-native",
+      "label": "1080p, no video input, native audio"
+     },
+     "when": {
+      "resolution": "1080p"
+     }
+    },
+    {
+     "label": "1080p, with video input",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.168
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "role": "primary",
+     "selector": {
+      "in": "output",
+      "key": "billed_seconds.1080p-video",
+      "label": "1080p, with video input"
+     },
+     "when": {
+      "resolution": "1080p"
+     }
+    },
+    {
+     "label": "4k, no video input",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.42
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "role": "primary",
+     "selector": {
+      "in": "output",
+      "key": "billed_seconds.4k-novideo",
+      "label": "4k, no video input"
+     },
+     "when": {
+      "resolution": "4k"
+     }
+    },
+    {
+     "label": "4k, with video input",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.42
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "role": "primary",
+     "selector": {
+      "in": "output",
+      "key": "billed_seconds.4k-video",
+      "label": "4k, with video input"
+     },
+     "when": {
+      "resolution": "4k"
+     }
+    }
+   ],
+   "type": "TIERED"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "kling#/omni-video/kling-o1": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "kling#/v1/video/kling-o1",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.084
+   },
+   "notes": [
+    "Priced per second; the row is selected by resolution, whether a video was supplied, and (720p/1080p without a video) native audio. The run bills rate \u00d7 the generated whole seconds (the requested duration).",
+    "A failed or rejected task bills nothing."
+   ],
+   "tiers": [
+    {
+     "label": "720p, no video input",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.084
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "role": "primary",
+     "selector": {
+      "in": "output",
+      "key": "billed_seconds.720p-novideo",
+      "label": "720p, no video input"
+     },
+     "when": {
+      "resolution": "720p"
+     }
+    },
+    {
+     "label": "720p, with video input",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.126
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "role": "primary",
+     "selector": {
+      "in": "output",
+      "key": "billed_seconds.720p-video",
+      "label": "720p, with video input"
+     },
+     "when": {
+      "resolution": "720p"
+     }
+    },
+    {
+     "label": "1080p, no video input",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.112
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "role": "primary",
+     "selector": {
+      "in": "output",
+      "key": "billed_seconds.1080p-novideo",
+      "label": "1080p, no video input"
+     },
+     "when": {
+      "resolution": "1080p"
+     }
+    },
+    {
+     "label": "1080p, with video input",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.168
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "role": "primary",
+     "selector": {
+      "in": "output",
+      "key": "billed_seconds.1080p-video",
+      "label": "1080p, with video input"
+     },
+     "when": {
+      "resolution": "1080p"
+     }
+    }
+   ],
+   "type": "TIERED"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "kling#/text-to-video/kling-2.5-turbo": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "kling#/v1/video/kling-2.5-turbo-t2v",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.042
+   },
+   "notes": [
+    "Priced per second by resolution; the run bills rate \u00d7 the generated whole seconds (Kling bills the requested duration, e.g. a 3.041 s output bills 3 s).",
+    "A failed or rejected task bills nothing."
+   ],
+   "selectors": [
+    {
+     "in": "body",
+     "key": "resolution",
+     "label": "Resolution"
+    }
+   ],
+   "type": "PER_UNIT_MATRIX",
+   "variants": [
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.042
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "resolution": "720p"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.07
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "resolution": "1080p"
+     }
+    }
+   ]
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "kling#/text-to-video/kling-2.6": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "kling#/v1/video/kling-2.6-t2v",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.042
+   },
+   "notes": [
+    "Priced per second by resolution and audio; the run bills rate \u00d7 the generated whole seconds (Kling bills the requested duration, e.g. a 3.041 s output bills 3 s).",
+    "A failed or rejected task bills nothing."
+   ],
+   "selectors": [
+    {
+     "in": "body",
+     "key": "resolution",
+     "label": "Resolution"
+    },
+    {
+     "in": "body",
+     "key": "audio",
+     "label": "Audio"
+    }
+   ],
+   "type": "PER_UNIT_MATRIX",
+   "variants": [
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.042
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "audio": "off",
+      "resolution": "720p"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.07
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "audio": "off",
+      "resolution": "1080p"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.14
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "audio": "native",
+      "resolution": "1080p"
+     }
+    }
+   ]
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "kling#/text-to-video/kling-3.0": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "kling#/v1/video/kling-3.0-t2v",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.084
+   },
+   "notes": [
+    "Priced per second by resolution and audio; the run bills rate \u00d7 the generated whole seconds (Kling bills the requested duration, e.g. a 3.041 s output bills 3 s).",
+    "A failed or rejected task bills nothing."
+   ],
+   "selectors": [
+    {
+     "in": "body",
+     "key": "resolution",
+     "label": "Resolution"
+    },
+    {
+     "in": "body",
+     "key": "audio",
+     "label": "Audio"
+    }
+   ],
+   "type": "PER_UNIT_MATRIX",
+   "variants": [
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.084
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "audio": "off",
+      "resolution": "720p"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.126
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "audio": "native",
+      "resolution": "720p"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.112
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "audio": "off",
+      "resolution": "1080p"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.168
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "audio": "native",
+      "resolution": "1080p"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.42
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "audio": "off",
+      "resolution": "4k"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.42
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "audio": "native",
+      "resolution": "4k"
+     }
+    }
+   ]
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "kling#/text-to-video/kling-3.0-turbo": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "kling#/v1/video/kling-3.0-turbo-t2v",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.112
+   },
+   "notes": [
+    "Priced per second by resolution; the run bills rate \u00d7 the generated whole seconds (Kling bills the requested duration, e.g. a 3.041 s output bills 3 s).",
+    "A failed or rejected task bills nothing.",
+    "Turbo always generates native audio and is priced as such."
+   ],
+   "selectors": [
+    {
+     "in": "body",
+     "key": "resolution",
+     "label": "Resolution"
+    }
+   ],
+   "type": "PER_UNIT_MATRIX",
+   "variants": [
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.112
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "resolution": "720p"
+     }
+    },
+    {
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.14
+      },
+      "per": 1,
+      "type": "PER_UNIT",
+      "unit": "second"
+     },
+     "when": {
+      "resolution": "1080p"
+     }
+    }
+   ]
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "litescrape#/apple/app-store/product": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "litescrape#/app-store/product",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.00015
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "litescrape#/apple/app-store/reviews": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "litescrape#/app-store/reviews",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.00015
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "litescrape#/apple/app-store/search": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "litescrape#/app-store/search",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.00015
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "litescrape#/apple/maps/places": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "litescrape#/apple-maps/places",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.00015
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "litescrape#/apple/maps/reviews": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "litescrape#/apple-maps/reviews",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.00015
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "litescrape#/bing/maps": {
   "price": {
@@ -8828,31 +10236,121 @@
   ]
  },
  "litescrape#/google/maps/photo-meta": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "litescrape#/google/maps-photo",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.00015
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "litescrape#/google/maps/popular-times": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "litescrape#/google/maps-popular-times",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.00015
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "litescrape#/google/maps/posts": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "litescrape#/google/maps-posts",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.00015
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "litescrape#/google/play/apps": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "litescrape#/google/play/books": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "litescrape#/google-play/books",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.00015
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "litescrape#/google/play/games": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "litescrape#/google-play/games",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.00015
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "litescrape#/google/play/movies": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "litescrape#/google-play/movies",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.00015
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "litescrape#/google/play/product": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "litescrape#/google-play/product",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.00015
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "litescrape#/google/play/reviews": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "litescrape#/google-play/reviews",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.00015
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "litescrape#/google/reviews": {
   "price": {
@@ -8891,7 +10389,9 @@
   ]
  },
  "litescrape#/google/shopping/product": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "nearest hosted litescrape#/google-play/product (GET, jaccard 0.50) is not the same call"
  },
  "litescrape#/tripadvisor/place": {
   "price": {
@@ -8954,7 +10454,21 @@
   ]
  },
  "magic-hour#/v1/image/magic-hour-ai-gif": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "magichour#/v1/image/magic-hour-ai-gif",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.125
+   },
+   "notes": [
+    "$0.125 per delivered animation, any output format."
+   ],
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "minimax#/v1/image_generation": {
   "price": {
@@ -9797,7 +11311,9 @@
   ]
  },
  "mrscraper#/lazada/product": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "mrscraper#/meijer/product": {
   "price": {
@@ -10835,46 +12351,351 @@
   ]
  },
  "outbound-dev#/companies/autocomplete": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "outbound.dev#/companies/autocomplete",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "outbound-dev#/companies/count": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "outbound.dev#/companies/count",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "outbound-dev#/companies/filters": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "outbound.dev#/companies/filters",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "outbound-dev#/companies/people": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "outbound.dev#/companies/people",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.001
+   },
+   "notes": [
+    "$0.001 per person returned; the hold is `limit` \u00d7 $0.001. A company with no match, an empty page and refused calls are free."
+   ],
+   "type": "PER_RESULT"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "outbound-dev#/companies/resolve": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "outbound.dev#/companies/resolve",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "outbound-dev#/companies/search": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "outbound.dev#/companies/search",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.001
+   },
+   "notes": [
+    "$0.001 per company returned; the hold is `limit` \u00d7 $0.001. An empty page and refused calls are free."
+   ],
+   "type": "PER_RESULT"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "outbound-dev#/emails/verify": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "outbound.dev#/emails/verify",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.01
+   },
+   "notes": [
+    "$0.01 per `valid`, `invalid` or `risky` verdict, or outbound.dev's charge when it is higher. `unknown`, and refused or failed calls, are free."
+   ],
+   "type": "PER_RESULT"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "outbound-dev#/people/autocomplete": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "outbound.dev#/people/autocomplete",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "outbound-dev#/people/count": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "outbound.dev#/people/count",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "outbound-dev#/people/enrich/batch": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "outbound.dev#/people/enrich/batch",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0
+   },
+   "notes": [
+    "Per value found: email $0.02, phone $0.05 from outbound.dev's own data; email $0.05, phone $0.10 from a further provider; or outbound.dev's charge when it is higher. People with nothing found are free. A value found before is charged again when it is returned again, at the own-data price; a company's main line (`hq`) counts as a phone number found. The hold is the number of people times the price of what `find` and `providers` reach, up to $0.15 per person."
+   ],
+   "tiers": [
+    {
+     "label": "Email found by outbound.dev's data",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.02
+      },
+      "type": "PER_CALL"
+     },
+     "selector": {
+      "in": "output",
+      "key": "email_found_package",
+      "label": "Email found by outbound.dev's data"
+     }
+    },
+    {
+     "label": "Email found by a further provider",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.05
+      },
+      "type": "PER_CALL"
+     },
+     "selector": {
+      "in": "output",
+      "key": "email_found_waterfall",
+      "label": "Email found by a further provider"
+     }
+    },
+    {
+     "label": "Phone number found by outbound.dev's data",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.05
+      },
+      "type": "PER_CALL"
+     },
+     "selector": {
+      "in": "output",
+      "key": "phone_found_package",
+      "label": "Phone number found by outbound.dev's data"
+     }
+    },
+    {
+     "label": "Phone number found by a further provider",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.1
+      },
+      "type": "PER_CALL"
+     },
+     "selector": {
+      "in": "output",
+      "key": "phone_found_waterfall",
+      "label": "Phone number found by a further provider"
+     }
+    }
+   ],
+   "type": "TIERED"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "outbound-dev#/people/enrich/email": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "outbound.dev#/people/enrich/email",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.02
+   },
+   "notes": [
+    "$0.02 when outbound.dev's own data finds the work email, $0.05 when a further provider does (`providers: \"waterfall\"`), or outbound.dev's charge when it is higher. Nothing found, and refused or failed calls, are free. The hold is the line `providers` reaches. A value found before is charged again when a repeat lookup returns it, at the own-data price."
+   ],
+   "tiers": [
+    {
+     "label": "Email found by outbound.dev's data",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.02
+      },
+      "type": "PER_CALL"
+     },
+     "role": "primary",
+     "selector": {
+      "in": "output",
+      "key": "email_found_package",
+      "label": "Email found by outbound.dev's data"
+     }
+    },
+    {
+     "label": "Email found by a further provider",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.05
+      },
+      "type": "PER_CALL"
+     },
+     "role": "primary",
+     "selector": {
+      "in": "output",
+      "key": "email_found_waterfall",
+      "label": "Email found by a further provider"
+     }
+    }
+   ],
+   "type": "TIERED"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "outbound-dev#/people/enrich/phone": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "outbound.dev#/people/enrich/phone",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.05
+   },
+   "notes": [
+    "$0.05 when outbound.dev's own data finds the phone number, $0.10 when a further provider does (`providers: \"waterfall\"`), or outbound.dev's charge when it is higher. Nothing found, and refused or failed calls, are free. The hold is the line `providers` reaches. A value found before is charged again when a repeat lookup returns it, at the own-data price. A company's main line (`hq`) counts as a number found."
+   ],
+   "tiers": [
+    {
+     "label": "Phone number found by outbound.dev's data",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.05
+      },
+      "type": "PER_CALL"
+     },
+     "role": "primary",
+     "selector": {
+      "in": "output",
+      "key": "phone_found_package",
+      "label": "Phone number found by outbound.dev's data"
+     }
+    },
+    {
+     "label": "Phone number found by a further provider",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.1
+      },
+      "type": "PER_CALL"
+     },
+     "role": "primary",
+     "selector": {
+      "in": "output",
+      "key": "phone_found_waterfall",
+      "label": "Phone number found by a further provider"
+     }
+    }
+   ],
+   "type": "TIERED"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "outbound-dev#/people/filters": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "outbound.dev#/people/filters",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "outbound-dev#/people/search": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "outbound.dev#/people/search",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.001
+   },
+   "notes": [
+    "$0.001 per person returned; the hold is `limit` \u00d7 $0.001. An empty page and refused calls are free."
+   ],
+   "type": "PER_RESULT"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "pdl#/v5/company/enrich": {
   "price": {
@@ -10925,52 +12746,221 @@
   ]
  },
  "ploid#/v1/agent": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "ploid#/agent",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.1
+   },
+   "type": "PER_RESULT"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "ploid#/v1/enrich": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "ploid#/enrich",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.1
+   },
+   "tiers": [
+    {
+     "label": "Profile",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.1
+      },
+      "type": "PER_CALL"
+     },
+     "role": "primary",
+     "selector": {
+      "in": "output",
+      "key": "profile_units",
+      "label": "Profile"
+     }
+    },
+    {
+     "label": "Email",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 0.1
+      },
+      "type": "PER_CALL"
+     },
+     "role": "primary",
+     "selector": {
+      "in": "output",
+      "key": "email_units",
+      "label": "Email"
+     }
+    },
+    {
+     "label": "Phone",
+     "price": {
+      "amount": {
+       "currency": "USD",
+       "value": 1
+      },
+      "type": "PER_CALL"
+     },
+     "role": "primary",
+     "selector": {
+      "in": "output",
+      "key": "phone_units",
+      "label": "Phone"
+     }
+    }
+   ],
+   "type": "TIERED"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "ploid#/v1/linkedin/companies/get": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "ploid#/v1/linkedin/companies/posts": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "nearest hosted ploid#/linkedin/posts lists a person's posts, not a company's"
  },
  "ploid#/v1/linkedin/posts": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "ploid#/linkedin/posts",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.01
+   },
+   "notes": [
+    "A profile with no posts (an empty data.items) is free."
+   ],
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "ploid#/v1/linkedin/profile": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "ploid#/linkedin/profile",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.01
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "ploid#/v1/linkedin/profiles/comments": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "ploid#/linkedin/comments",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.01
+   },
+   "notes": [
+    "A page with no rows is free, including one whose rows a 3months, 6months or year window removes."
+   ],
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "ploid#/v1/linkedin/search": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "ploid#/linkedin/search",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.01
+   },
+   "type": "PER_RESULT"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "ploid#/v1/search": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "ploid#/search",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.01
+   },
+   "type": "PER_RESULT"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "ploid#/v1/socials": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "ploid#/socials",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.1
+   },
+   "type": "PER_RESULT"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "saperly#/call-recordings": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "saperly#/call-transcripts": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "saperly#/get-calls": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "saperly#/get-numbers": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "saperly#/get-numbers/{id}",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "saperly#/inbound-calls": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "saperly#/inbound-messages": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "saperly#/list-calls": {
   "price": {
@@ -11059,7 +13049,18 @@
   ]
  },
  "saperly#/release-numbers": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "saperly#/release-numbers/{id}",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0
+   },
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "saperly#/send-messages": {
   "price": {
@@ -11074,10 +13075,14 @@
   ]
  },
  "saperly#/sync-numbers": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "saperly#/update-numbers": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "nearest hosted saperly#/update-numbers/{id} (PATCH, jaccard 0.67) is not the same call"
  },
  "search1api#/crawl": {
   "price": {
@@ -12270,7 +14275,21 @@
   ]
  },
  "surf#/prediction-market/polymarket/price-ohlcv": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "surf#/prediction-market/polymarket/price-ohlcv/{condition_id}",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.024
+   },
+   "notes": [
+    "4 Surf credits per call (Surf's published tier table, NOT meta.credits_used, which measurement showed is not the billed amount). RE-CHECK by balance differencing if Surf's pricing page changes, or if a run's metadata shows reportedCredits diverging from tierCredits."
+   ],
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "surf#/prediction-market/polymarket/prices": {
   "price": {
@@ -12318,7 +14337,21 @@
   ]
  },
  "surf#/prediction-market/polymarket/volume-split": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "hosted_as": "surf#/prediction-market/polymarket/volume-split/{condition_id}",
+  "price": {
+   "amount": {
+    "currency": "USD",
+    "value": 0.024
+   },
+   "notes": [
+    "4 Surf credits per call (Surf's published tier table, NOT meta.credits_used, which measurement showed is not the billed amount). RE-CHECK by balance differencing if Surf's pricing page changes, or if a run's metadata shows reportedCredits diverging from tierCredits."
+   ],
+   "type": "PER_CALL"
+  },
+  "tags": [
+   "no-markup"
+  ]
  },
  "surf#/prediction-market/polymarket/volumes": {
   "price": {
@@ -12757,16 +14790,24 @@
   ]
  },
  "suzanne#/v1/generations/photo-to-3d": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "suzanne#/v1/generations/text-to-3d": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "suzanne#/v1/models/{job_id}/download": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "suzanne#/v1/uploads": {
-  "error": "monid inspect: not found"
+  "checked": "2026-12-13",
+  "error": "monid inspect: not found",
+  "note": "not in the hosted catalog under this or a renamed provider"
  },
  "tinyfish#/fetch": {
   "price": {

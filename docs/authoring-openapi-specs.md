@@ -11,7 +11,9 @@ your spec see [../ARCHITECTURE.md](../ARCHITECTURE.md).
 
 ## How OASIS reads your spec (so the rules make sense)
 
-1. **Fetch** — your `/openapi.json` is fetched on a crawl.
+1. **Fetch** — your `/openapi.json` is listed in `.oasis-research/providers/providers.json` and a
+   copy is saved beside it (see [Getting listed](#getting-listed) below), or reaches OASIS through
+   one of the curated catalogs that sells your calls.
 2. **Gate** — each operation passes a quality gate or is dropped. An operation with no real
    summary, a synthesized `METHOD /path` stub, or **content-free boilerplate** is dropped — it
    never enters the index.
@@ -114,6 +116,23 @@ downside to having them.
 - [ ] `x-payment-info.offers` + a `402` response + root `x-service-info`
 - [ ] Typed request schema (`required[]`) + a `200` response schema
 - [ ] `operationId`, `tags`, `info.title`/`description`
+
+## Getting listed
+
+If you sell your calls yourself over x402 or MPP, open a PR that adds one entry to
+`.oasis-research/providers/providers.json`:
+
+```json
+{ "vendor": "example.com", "title": "Example", "origin": "https://api.example.com",
+  "spec": "api.example.com.openapi.json" }
+```
+
+then save your spec beside it with `pnpm run build:ts && node scripts/refresh-provider-specs.mjs example.com`
+(it fetches `/openapi.json` from the origin and records when). On the next build every operation with
+`x-payment-info` becomes a listing in catalog `direct`: your own URL, your price, paid from a wallet.
+Operations without a price are skipped. The listings go through the same gate, binding and Jev ranking
+as every catalog's, and recipe steps can pick them, so the rules above decide how often they are chosen.
+A saved copy keeps builds reproducible; run the script again when your spec changes.
 
 ## The one-line version
 

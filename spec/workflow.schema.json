@@ -57,6 +57,10 @@
           "gate": {
             "type": "string",
             "description": "A precondition/stop rule the executing agent must honor (e.g. 'stop if risk is high', 'require human confirmation')."
+          },
+          "tip": {
+            "type": "string",
+            "description": "How to run the step well, learned from running it live (e.g. 'Put the brand name in double quotes: unquoted, Reddit search matches each word on its own'). Shown to the agent with the step. Not used to pick the step's calls; that is `do`."
           }
         }
       }

@@ -11,6 +11,19 @@ The highest-impact contribution is **new agent task intents**. See [GOVERNANCE.m
 4. Run `pnpm run build` and `pnpm test`
 5. Open a PR
 
+## Add a workflow recipe
+
+A recipe is a plan for a goal that takes several calls. Add `ontology/workflows/<name>.yaml` (id, goal,
+shape, aliases, steps with an intent and a `do` task each), check it with `node dist/cli.js validate-workflow`,
+and add blind requests for it to `eval/workflows/blind-battery.json`. Never name an endpoint: the build picks
+each step's calls. See [docs/workflows.md](docs/workflows.md).
+
+## List a provider that sells its own calls
+
+Add one entry to `.oasis-research/providers/providers.json` and save your spec beside it with
+`node scripts/refresh-provider-specs.mjs <vendor>`. See
+[docs/authoring-openapi-specs.md](docs/authoring-openapi-specs.md#getting-listed).
+
 ## Add ingestion sources
 
 The reference indexer lives in `src/`. New sources should:

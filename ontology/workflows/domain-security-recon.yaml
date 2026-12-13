@@ -17,10 +17,13 @@ aliases:
 steps:
   - intent: devtools.whois_lookup
     do: Look up a domain's WHOIS registration, including registrar and creation date
+    tip: Registry RDAP services cover only their own top-level domains (Verisign's covers .com and .net), so pick a source that covers the domain's TLD.
   - intent: devtools.whois_lookup
     do: Look up a domain's DNS records
+    tip: Ask for TXT, MX and CAA as well as A and NS, and also look up TXT at _dmarc.<domain>. With no SPF or DMARC record anyone can send mail as the domain; with no CAA record any certificate authority may issue for it.
   - intent: devtools.ip_lookup
-    do: Look up who owns an IP address and where it is hosted
+    do: Look up the network (ASN) and hosting provider behind a server's IP address
+    tip: Most sites sit on shared cloud or CDN addresses. Calls that name the company behind a visitor's IP refuse those addresses; an IP intelligence call returns the network instead.
   - intent: devtools.cve_lookup
     do: Look up known vulnerabilities (CVEs) for a software product
     optional: true

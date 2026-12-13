@@ -16,7 +16,8 @@ Inputs:
   step3/alexandria_findtools_prices.json (free find-tools prices for the 40 providers with no OpenAPI file)
   /tmp/oasis-sources/monid-endpoints.json (repo amounts in vendor units)
   step3/monid_names.json (step0 row id -> hosted name; rebuild with: python3 build_prices.py --monid-names)
-  step3/monid_hosted.json (snapshot of free `monid inspect -j` reads;
+  step3/monid_hosted.json (snapshot of free `monid inspect -j` reads; an entry's `hosted_as` is the name
+    Monid sells it under now, when the provider or endpoint was renamed (re-inspected 2026-12-13);
       rebuild with: python3 build_prices.py --monid-snapshot <inspect-out-dir>...)
 Outputs: step3/prices.jsonl, step3/summary.json
 """
@@ -212,8 +213,13 @@ def monid_snapshot(*inspect_dirs):
             if isinstance(x, dict) and x.get('provider') and x.get('endpoint'):
                 snap[f"{x['provider']}#{x['endpoint']}"] = {'price': x.get('price'), 'tags': x.get('tags')}
     want = {n for n in monid_names().values() if n}
+    # names Monid now sells under another provider or endpoint name (monid_renames.json)
+    renames = json.load(open(os.path.join(HERE, 'monid_renames.json')))
+    for n, hosted in renames['renamed'].items():
+        if n in want and hosted in snap:
+            snap[n] = {**snap[hosted], 'hosted_as': hosted}
     for n in want - set(snap):
-        snap[n] = {'error': 'monid inspect: not found'}
+        snap[n] = {'error': 'monid inspect: not found', **({'note': renames['not_hosted'][n]} if renames['not_hosted'].get(n) else {})}
     json.dump({k: snap[k] for k in sorted(snap) if k in want}, open(os.path.join(HERE, 'monid_hosted.json'), 'w'),
               indent=1, sort_keys=True)
     print('monid snapshot:', len(want), 'endpoints,',
@@ -245,13 +251,15 @@ def monid_prices():
         h = snap.get(name, {})
         p = h.get('price') or {}
         if not p:
-            out[row_id] = rec('not_listed', source='monid hosted inspect', note=h.get('error'),
+            out[row_id] = rec('not_listed', source='monid hosted inspect', note=h.get('note') or h.get('error'),
                               extra={'hosted_name': name, 'vendor_units': vendor})
             continue
         t = p.get('type')
         amt = (p.get('amount') or {}).get('value')
         cur = (p.get('amount') or {}).get('currency')
-        extra = {'hosted_name': name, 'type': t, 'tags': h.get('tags'), 'vendor_units': vendor}
+        extra = {'hosted_name': h.get('hosted_as') or name, 'type': t, 'tags': h.get('tags'), 'vendor_units': vendor}
+        if h.get('hosted_as'):
+            extra['repo_name'] = name
         if p.get('flatFee'):
             extra['flat_fee'] = p['flatFee'].get('value')
         if t in ('TIERED', 'PER_UNIT_MATRIX'):

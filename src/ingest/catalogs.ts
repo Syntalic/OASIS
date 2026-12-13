@@ -38,7 +38,7 @@ import type {
 import { DIALECT_2020_12, normalizeSchema } from "./schema-normalize.js";
 import { SchemaCollector } from "./schema-store.js";
 
-export const CATALOG_ORIGINS: Record<CatalogId, string> = {
+export const CATALOG_ORIGINS: Record<Exclude<CatalogId, "direct">, string> = {
   treg: "https://treg.to",
   orthogonal: "https://mono.orthogonal.com",
   monid: "https://monid.ai",
@@ -157,11 +157,62 @@ export function catalogInputSchema(input: Row | null | undefined): JsonSchema | 
   return { $schema: DIALECT_2020_12, type: "object", properties };
 }
 
+/** The smallest payment x402 takes on Orthogonal's pay route: it refused $0.000164 and $0.000927 with
+ *  "amount_too_low" and took $0.003 (live, 2026-12-13). */
+export const X402_MIN_USD = 0.001;
+
+/** What a listing's catalog row leaves out about paying for it, learned from live calls (2026-12-13):
+ *  - Treg's own tools (ids "treg.*", which Treg routes to a provider it picks) need a Treg account; a wallet
+ *    payment is refused with 401 not_authenticated. Vendor tools on Treg take a wallet.
+ *  - On Orthogonal, x402 refuses a price under X402_MIN_USD; the listing's other rail is MPP on Tempo.
+ *  `x402_refused` marks the second: an agent paying over x402 cannot place the call. */
+export function payCaveat(
+  catalog: string | undefined,
+  listingId: string | undefined,
+  usdMin: number | undefined,
+): { paid_from: CatalogCall["paid_from"]; note: string; x402_refused?: true } | undefined {
+  if (catalog === "treg" && listingId?.startsWith("treg.")) {
+    return { paid_from: ["account"], note: "One of Treg's own tools: it needs a Treg account. A wallet payment is refused (401 not_authenticated)." };
+  }
+  if (catalog === "orthogonal" && typeof usdMin === "number" && usdMin > 0 && usdMin < X402_MIN_USD) {
+    return {
+      paid_from: ["wallet"],
+      note: `Priced under x402's minimum ($${X402_MIN_USD}): Orthogonal refuses an x402 payment for it (amount_too_low). Its other rail is MPP on Tempo.`,
+      x402_refused: true,
+    };
+  }
+  return undefined;
+}
+
+/** True when a wallet paying over x402 cannot place the call: Treg's own tools (account only) and Orthogonal
+ *  listings under x402's minimum. A step orders these after every call such a wallet can pay. */
+export function walletCannotPay(catalog: string | undefined, listingId: string | undefined, usdMin: number | undefined): boolean {
+  const cv = payCaveat(catalog, listingId, usdMin);
+  return !!cv && (cv.x402_refused === true || !cv.paid_from?.includes("wallet"));
+}
+
+/** DataForSEO's v3 API takes a JSON array of task objects on every POST. Treg lists one task's fields as an
+ *  object body and passes the body through, so a call built from that schema fails ("POST Data Is Invalid.
+ *  An ARRAY of tasks is expected.", seen live 2026-12-13). Make the body an array of those tasks. */
+export function dataForSeoTaskArray(schema: JsonSchema | undefined): JsonSchema | undefined {
+  const props = (schema as Row | undefined)?.properties as Record<string, JsonSchema> | undefined;
+  const body = props?.body as Row | undefined;
+  if (!props || !body || body.type !== "object") return schema;
+  return {
+    ...schema,
+    properties: {
+      ...props,
+      body: { type: "array", minItems: 1, description: "An array of DataForSEO tasks: send one task object per element, even for a single task.", items: body } as JsonSchema,
+    },
+  };
+}
+
 /** Input field names an agent fills, from a location-keyed schema. */
 export function inputNames(schema: JsonSchema | undefined): string[] {
   const out = new Set<string>();
   for (const loc of Object.values((schema?.properties as Record<string, Row> | undefined) ?? {})) {
-    for (const name of Object.keys((loc?.properties as Row | undefined) ?? {})) out.add(name);
+    const fields = loc?.type === "array" ? (loc.items as Row | undefined)?.properties : loc?.properties; // a body of tasks
+    for (const name of Object.keys((fields as Row | undefined) ?? {})) out.add(name);
   }
   return [...out];
 }
@@ -232,7 +283,7 @@ export function catalogAddress(
   row: Row,
   monid?: { name?: string | null; hosted?: boolean },
 ): { origin: string; method: string; path: string; call: CatalogCall } {
-  const catalog = row.catalog as CatalogId;
+  const catalog = row.catalog as Exclude<CatalogId, "direct">;
   const method = HTTP_METHODS.has(String(row.method ?? "").toUpperCase()) ? String(row.method).toUpperCase() : "POST";
   const origin = CATALOG_ORIGINS[catalog];
   switch (catalog) {
@@ -261,8 +312,9 @@ export function catalogAddress(
     }
     case "monid": {
       // Monid's public name is the connector's `endpoint` field, else its request path
-      // (step3/monid_names.json); several models can share one upstream path.
-      const provider = String(row.source ?? slugOfMonid(String(row.endpoint_id)));
+      // (step3/monid_names.json); several models can share one upstream path. A name Monid now sells
+      // under another provider or endpoint (step3/monid_hosted.json `hosted_as`) arrives here renamed.
+      const provider = monid?.name?.split("#")[0] || String(row.source ?? slugOfMonid(String(row.endpoint_id)));
       const named = monid?.name?.split("#").slice(1).join("#");
       const endpoint = named || String(row.path ?? "");
       const mpath = `/${provider}${endpoint.startsWith("/") ? "" : "/"}${endpoint}`;
@@ -284,7 +336,7 @@ export function catalogAddress(
           address: { provider, endpoint },
           paid_from: ["account"],
           ...(monid?.hosted === false
-            ? { note: "In Monid's public connector repo but not found in its hosted catalog (free inspect, 2026-12-10); may not be callable yet." }
+            ? { note: "In Monid's public connector repo but not in its hosted catalog, under this or a renamed provider (free inspect, 2026-12-13); may not be callable." }
             : {}),
         },
       };
@@ -421,9 +473,10 @@ export async function buildCatalogRecords(dir: string, builtAt: string): Promise
     const k = keyOf(row.catalog, row.endpoint_id);
     const catalog = row.catalog as CatalogId;
     const monidName = catalog === "monid" ? monidNames[String(row.endpoint_id)] : undefined;
+    const hosted = monidName ? monidHosted[monidName] : undefined;
     const addr = catalogAddress(
       row,
-      catalog === "monid" ? { name: monidName, hosted: monidName ? !monidHosted[monidName]?.error : undefined } : undefined,
+      catalog === "monid" ? { name: (hosted?.hosted_as as string | undefined) ?? monidName, hosted: monidName ? !hosted?.error : undefined } : undefined,
     );
     const id = endpointId(addr.origin, addr.method, addr.path);
     const prior = records.get(id);
@@ -459,7 +512,10 @@ export async function buildCatalogRecords(dir: string, builtAt: string): Promise
       call_id: callId,
       catalogs: ((call?.catalogs as CatalogId[] | undefined) ?? [catalog]).slice().sort(),
       ...(jobs?.length ? { jobs } : {}),
-      call: addr.call,
+      call: (() => {
+        const cv = payCaveat(catalog, String(row.endpoint_id), usdMin);
+        return cv ? { ...addr.call, paid_from: cv.paid_from, note: cv.note } : addr.call;
+      })(),
       ...(row.catalog_url ? { catalog_url: String(row.catalog_url) } : {}),
       ...(l7.unit_class ?? norm.unit_class ? { unit_class: String(l7.unit_class ?? norm.unit_class) } : {}),
       ...(norm.unit ? { unit: String(norm.unit) } : {}),
@@ -475,6 +531,7 @@ export async function buildCatalogRecords(dir: string, builtAt: string): Promise
     let inSchema: JsonSchema | undefined;
     try {
       inSchema = catalogInputSchema(row.input_schema);
+      if (catalog === "treg" && vendor === "dataforseo.com") inSchema = dataForSeoTaskArray(inSchema);
     } catch {
       inSchema = undefined;
     }

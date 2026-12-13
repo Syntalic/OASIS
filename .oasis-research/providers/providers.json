@@ -1,0 +1,12 @@
+{
+  "about": "Paid APIs that publish their own OpenAPI spec with x402/MPP prices and sell their calls themselves (catalog `direct` in the index). Each spec is a committed snapshot, so the build needs no network; refresh with `node scripts/refresh-provider-specs.mjs`. Only operations that declare a payment are indexed, and each passes the same quality gate as any record. To add a provider, add an entry here and run the refresh script: see docs/authoring-openapi-specs.md.",
+  "providers": [
+    {
+      "vendor": "syntalic.com",
+      "title": "Syntalic",
+      "origin": "https://api.syntalic.com",
+      "spec": "api.syntalic.com.openapi.json",
+      "fetched_at": "2026-12-13"
+    }
+  ]
+}

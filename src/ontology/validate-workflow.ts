@@ -21,7 +21,7 @@ export interface WorkflowValidation {
   warnings: string[];
 }
 
-interface WorkflowStep { intent?: string; do?: string; optional?: boolean; gate?: string }
+interface WorkflowStep { intent?: string; do?: string; optional?: boolean; gate?: string; tip?: string }
 interface WorkflowSource { id?: string; goal?: string; shape?: string; aliases?: string[]; steps?: WorkflowStep[]; produces?: string }
 
 let _validate: ValidateFunction | null = null;

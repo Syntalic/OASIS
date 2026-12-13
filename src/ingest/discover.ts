@@ -150,10 +150,17 @@ export async function runIngest(opts: IngestOptions): Promise<IndexBundle> {
 
   if (opts.catalogsDir) {
     const { buildCatalogRecords } = await import("./catalogs.js");
+    const { buildProviderRecords } = await import("./providers.js");
     const cat = await buildCatalogRecords(opts.catalogsDir, built);
     console.error(`ingest: catalogs ${JSON.stringify(cat.stats)}`);
-    const bundle = await gateAndWrite(cat.records, opts.outputDir, built, [
+    // Providers that sell their own calls from a published spec (catalog "direct"), from committed snapshots.
+    const providersDir = path.join(opts.catalogsDir, "providers");
+    const direct = await buildProviderRecords(providersDir, built);
+    console.error(`ingest: direct providers ${JSON.stringify(direct.stats)}`);
+    cat.schemas.merge(direct.schemas);
+    const bundle = await gateAndWrite([...cat.records, ...direct.records], opts.outputDir, built, [
       { name: "catalogs", path: opts.catalogsDir, endpoints: cat.records.length },
+      ...(direct.records.length ? [{ name: "direct", path: providersDir, endpoints: direct.records.length }] : []),
     ]);
     await writeSchemas(assembleSchemaStore(bundle.endpoints, cat.schemas.toObject(), {}), opts.outputDir);
     return bundle;

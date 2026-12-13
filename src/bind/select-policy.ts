@@ -428,3 +428,19 @@ export function resolveWorkflowStep(
     .slice(0, max)
     .map((x) => x.ep);
 }
+/**
+ * Price as a tie-breaker among a recipe step's vetted calls: each call loses `weight` for every tenfold its
+ * price is above the cheapest priced call (10x → weight, 100x → 2·weight). A free call loses nothing; a call
+ * with no listed price is scored at the median listed price, so an unknown price is neither a reward nor a
+ * punishment. Small next to fit, so a call that does the step clearly better still wins; among calls judged
+ * about equally fit, the much cheaper one leads. Live runs (2026-12-13) found top picks costing 36x (TikTok
+ * search) and 42x (salary benchmark) an equally fitting call. Returns one penalty per price.
+ */
+export function stepPricePenalties(prices: (number | null | undefined)[], weight: number): number[] {
+  const known = prices.filter((p): p is number => typeof p === "number" && p > 0).sort((a, b) => a - b);
+  if (!weight || !known.length) return prices.map(() => 0);
+  const floor = known[0];
+  const mid = known.length % 2 ? known[(known.length - 1) / 2] : Math.sqrt(known[known.length / 2 - 1] * known[known.length / 2]);
+  const pen = (p: number) => weight * Math.log10(p / floor);
+  return prices.map((p) => (typeof p !== "number" || Number.isNaN(p) ? pen(mid) : p > 0 ? pen(p) : 0));
+}

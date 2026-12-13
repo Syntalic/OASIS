@@ -95,3 +95,41 @@ Firecrawl credits converted to dollars.
 
 **The plans served today** take each step's top vetted candidate. Of the 21 recipes, 7 can be bought from one
 catalog, 11 need two and 3 need three, so the mixed plan can mean an account or wallet at each.
+
+## Running recipes live (2026-12-13)
+
+Four recipes were run end to end with real paid calls: used car check, domain security recon, brand
+monitoring and job search. What each call did is in `live-outcomes.json`, one entry per call (the responses
+are not kept). Two runs on the same day: $0.62 from the wallet and Monid in all, plus 82 Firecrawl credits.
+
+- **Run 1** (three recipes) found a provider that blocks automated calls (whois.com on Alexandria), a catalog
+  schema that sends the wrong body (DataForSEO on Treg takes an array of tasks), plans that picked a call 36x
+  the price of an equally fitting one, and steps whose calls work only when run a certain way.
+- **Run 2** (all four, after the fixes below) found three ways a listed wallet payment fails: Treg's own
+  `treg.*` tools need a Treg account; some vendor tools on Treg run only on a team's own key; Orthogonal's
+  x402 refuses prices under $0.001 (`amount_too_low`), which 221 of its listings are. It also found that some
+  Monid call lines are stale: Monid renamed context.dev and other providers, and a free `monid inspect` of each
+  of the catalog's 36 Monid providers found 10 whose first call line fails (at least 34 of 768 lines are
+  certainly stale). The research pipeline's Monid snapshot was rechecked the same day (below).
+
+What changed:
+
+| finding | change |
+|---|---|
+| a listing that fails for everyone | `scripts/build-health.mjs` reads `live-outcomes.json`; a listing whose latest outcome is `blocked` or `dead`, seen within `ttl_days`, joins `dead_endpoint_ids`, which the gate now applies to catalog listings too |
+| DataForSEO's body | `src/ingest/catalogs.ts` makes the body of Treg's 202 DataForSEO POST listings an array of task objects (next index build) |
+| what a wallet can pay | `payCaveat` in `src/ingest/catalogs.ts`: `treg.*` tools are `paid_from: ["account"]`; Orthogonal listings under $0.001 carry a note (next index build). A listing whose live call refused a wallet (`needs_account`, `x402_refused`) joins the sidecar's `wallet_refused_ids`. A step ranks all of these after the calls a wallet can pay, at serve time and in the stored order (`walletCannotPay`) |
+| price | a step's vetted calls lose 0.01 of score per tenfold over the cheapest (`stepPricePenalties`; an unlisted price counts as the median; `OASIS_WF_PRICE_WEIGHT=0` turns it off). Across the 21 recipes it moved 21 of 93 stored top picks, each a near tie; in the four plans run live it changed two served steps (Reddit and TikTok search) |
+| stale Monid call lines | the 114 Monid names without a hosted price were looked up again (free reads): 71 are hosted under a renamed provider or endpoint and now carry the hosted name and price; 43 are not hosted under any name and say so (`.oasis-research/HANDOVER.md`, step 3) |
+| how to run a step | recipe steps take an optional `tip` (spec/workflow.schema.json), served with the step: quote a multi-word brand on Reddit, list a valuation service's trims first, check `_dmarc` and CAA as well, read entity sentiment rather than whole-text sentiment, expect background tasks |
+
+`REUSE=1 pnpm run build:workflows` keeps the judged candidates of every step whose `do` text is unchanged
+(including a step judged to have no call) and judges only new or reworded steps; a new or changed `tip` needs
+no judging. Run `pnpm run build:health` before it, so the stored order sees the latest outcomes. The build
+waits up to 15 s for Jev (`OASIS_RERANK_TIMEOUT_MS`), since a slow answer at the 3 s serve-time limit would
+store a step's calls unjudged.
+
+One correction to the job search run: the cent-priced salary call was not missing from its step. It is the
+fifth of the step's candidates (fit 0.85), behind four that fit a little better (0.89 to 0.96) and cost up to
+25 times more. The price term only breaks near ties, so the step's tip now points at the alternatives'
+prices instead of retuning the ranking without a battery.

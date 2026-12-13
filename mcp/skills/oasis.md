@@ -25,7 +25,8 @@ OASIS maps a natural-language task to the right **paid** HTTP API. One tool does
 
 One call returns a ranked list of paid `endpoints`, one per vendor call, **plus `next_steps`** —
 adjacent and cross-domain capabilities to chain into. The endpoints come from four curated catalogs
-of paid APIs (Treg, Orthogonal, Monid, Alexandria). Each result names the `vendor`, the `catalog`
+of paid APIs (Treg, Orthogonal, Monid, Alexandria) and from providers that sell their calls
+themselves from a published, priced spec (catalog `direct`). Each result names the `vendor`, the `catalog`
 it is shown from, `price_usd` (the smallest charge for one call; `priced_per` when the catalog
 charges per item, input or credit), `how` to place the call and `paid_from`:
 
@@ -62,6 +63,26 @@ person_search, social_data…).
 **The flow: discover → call → discover-with-`finding` → synthesize.** Only `query` is needed on the
 first call; add `finding` on every follow-up. (Power path: pass typed `entities[]` instead of `finding`.)
 
+## Recipes — `recommended_workflows`
+
+When the request is a goal that takes several calls ("find jobs and research each employer", "price
+our new granola against the shelf"), the answer also carries `recommended_workflows`: a recipe, with
+each step already resolved to a call judged to do it. Run the steps in order (a `chain` feeds each
+step into the next; a `fanout` takes several looks at one subject), then write what `produces` says.
+
+- Each step has a `call`, up to two `alternatives`, and sometimes a `tip` learned from running it live
+  (what input it wants, how to tell a good result). Read the tip before calling.
+- Compare the alternatives' prices: the first call is the best fit, but a near-equal one can cost
+  far less. Some calls are priced per item, input or second (`priced_per`), so the bill grows with
+  the request.
+- Calls a wallet cannot pay are listed last (an account-only listing, or an x402 charge under the
+  $0.001 minimum). If you pay with a wallet, take the first one you can pay.
+- Some calls run as a background task: the first call returns a task id and the result comes from
+  the provider's task call later.
+- An `optional` step can be skipped. A `gate` is a rule: stop and ask the user before that step
+  (for example, before sending an email).
+- A step with no call says so in its `note`: tell the user rather than force a near miss.
+
 ### Which way to branch
 1. **One endpoint answered the task?** → done.
 2. **Same task, different provider?** → pick another endpoint from the same `endpoints` list.
@@ -79,6 +100,7 @@ Each listing's `how` is a ready-to-adapt call line (fill in the inputs); `also` 
 | **Orthogonal** | `https://mono.orthogonal.com/pay/<path>` | `wallet` — x402 or MPP, per `rails` |
 | **Monid** | `monid run -p <provider> -e <endpoint> -i '{…}'`; `monid inspect` first is free | `account` (Monid workspace balance) |
 | **Alexandria** | Firecrawl's `alexandria_library_read` tool with `{provider, capability, options}` | `credits` (Firecrawl) |
+| **direct** | the provider's own URL, as in `how` (`GET <url>?<inputs>` or a JSON body) | `wallet` — x402 or MPP, per `rails` |
 
 For a `wallet` listing, use a payment-capable client (an x402/MPP wallet or SDK, or a paying fetch
 bridge) to satisfy the `402`. **`x402`** pays per call via the `X-Payment` header; **`mpp`** via

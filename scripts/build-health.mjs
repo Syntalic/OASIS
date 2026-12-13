@@ -59,8 +59,9 @@ async function probe(url, method) {
 const byHost = new Map();
 for (const e of B.endpoints) {
   // Catalog listings are vouched for by their catalog: Monid and Alexandria addresses are not URLs,
-  // and a probe of treg.to or mono.orthogonal.com says nothing about the vendor behind a listing.
-  if (e.catalog) continue;
+  // and a probe of treg.to or mono.orthogonal.com says nothing about the vendor behind a listing. A direct
+  // provider's listing is its own URL, so it is probed like any origin.
+  if (e.catalog && e.catalog.catalog !== "direct") continue;
   if (!byHost.has(e.origin)) byHost.set(e.origin, []);
   byHost.get(e.origin).push(e);
 }
@@ -97,6 +98,39 @@ for (const [origin, eps] of hosts) {
   if (verdict === "alive") for (const p of probes) if (!p.param && (p.cls === "dead404" || p.cls === "dead5xx" || p.cls === "unreach")) deadIds.add(p.id);
 }
 
+// Live outcomes (eval/workflows/live-outcomes.json): a catalog listing is never probed, so a real call that
+// failed is the only evidence about it. A listing whose latest outcome is blocked/dead, seen within ttl_days,
+// joins dead_endpoint_ids; the gate drops it for anyone (src/bind/health-gate.ts). One whose latest outcome
+// refused a wallet's payment (needs_account, x402_refused) joins wallet_refused_ids; a recipe step ranks it
+// after the calls a wallet can pay. Older outcomes expire.
+const OUTCOMES = path.join(process.cwd(), "eval", "workflows", "live-outcomes.json");
+const observed = [];
+const walletRefusedIds = new Set();
+try {
+  const src = JSON.parse(readFileSync(OUTCOMES, "utf8"));
+  const ttlMs = Number(process.env.OUTCOME_TTL_DAYS ?? src.ttl_days ?? 30) * 86400e3;
+  const matches = (o, e) => e.catalog?.catalog === o.catalog && (o.vendor ? e.catalog.vendor === o.vendor : e.operation_id === o.op);
+  const latest = new Map(); // endpoint id -> its most recent outcome
+  for (const o of src.outcomes ?? []) {
+    const hits = B.endpoints.filter((e) => matches(o, e));
+    if (!hits.length) console.error(`  live outcome matches no listing: ${o.catalog} ${o.op ?? o.vendor}`);
+    for (const e of hits) if (!latest.has(e.id) || latest.get(e.id).observed_at <= o.observed_at) latest.set(e.id, o);
+  }
+  for (const [id, o] of latest) {
+    if (Date.now() - Date.parse(o.observed_at) > ttlMs) continue;
+    if (["needs_account", "x402_refused"].includes(o.outcome)) {
+      walletRefusedIds.add(id);
+      observed.push({ id, catalog: o.catalog, ...(o.op ? { op: o.op } : { vendor: o.vendor }), outcome: o.outcome, observed_at: o.observed_at, detail: o.detail });
+      continue;
+    }
+    if (!["blocked", "dead"].includes(o.outcome)) continue;
+    deadIds.add(id);
+    observed.push({ id, catalog: o.catalog, ...(o.op ? { op: o.op } : { vendor: o.vendor }), outcome: o.outcome, observed_at: o.observed_at, detail: o.detail });
+  }
+} catch (e) {
+  if (e?.code !== "ENOENT") throw e;
+}
+
 const totalEp = B.endpoints.length;
 const deadHostEp = B.endpoints.filter((e) => hostRec[e.origin]?.verdict === "dead").length;
 const slowHostEp = B.endpoints.filter((e) => hostRec[e.origin]?.verdict === "slow").length;
@@ -110,15 +144,23 @@ const sidecar = {
     hosts_slow: Object.values(hostRec).filter((h) => h.verdict === "slow").length,
     hosts_unknown: Object.values(hostRec).filter((h) => h.verdict === "unknown").length,
     endpoints_on_dead_hosts: deadHostEp, endpoints_on_slow_hosts: slowHostEp, confirmed_dead_endpoints: deadIds.size,
+    observed_failing_listings: observed.filter((o) => !walletRefusedIds.has(o.id)).length,
+    observed_wallet_refused_listings: walletRefusedIds.size,
   },
   hosts: hostRec,
   dead_endpoint_ids: [...deadIds],
+  wallet_refused_ids: [...walletRefusedIds],
+  observed_failures: observed,
 };
 writeFileSync(path.join(DIST, "endpoint-health.json"), JSON.stringify(sidecar));
 const s = sidecar.stats;
 console.error(`\n=== HEALTH SIDECAR written: dist/endpoint-health.json ===`);
 console.error(`hosts: ${s.hosts}  alive=${s.hosts_alive} dead=${s.hosts_dead} slow=${s.hosts_slow} unknown=${s.hosts_unknown}`);
 console.error(`endpoints: ${totalEp}  on-dead-hosts=${deadHostEp} (${(100*deadHostEp/totalEp).toFixed(1)}%)  on-slow-hosts=${slowHostEp} (${(100*slowHostEp/totalEp).toFixed(1)}%)  +confirmed-dead-routes=${deadIds.size}`);
+const fmt = (os) => os.map((o) => `${o.catalog} ${o.op ?? o.vendor} (${o.outcome} ${o.observed_at})`).join(", ");
+const dropped = observed.filter((o) => !walletRefusedIds.has(o.id)), refusedWallet = observed.filter((o) => walletRefusedIds.has(o.id));
+if (dropped.length) console.error(`listings dropped from live outcomes: ${fmt(dropped)}`);
+if (refusedWallet.length) console.error(`listings ranked after wallet-payable calls (live outcomes): ${fmt(refusedWallet)}`);
 console.error(`\nDEAD hosts (would be dropped):`);
 for (const [h, r] of Object.entries(hostRec).filter(([,r])=>r.verdict==="dead").sort((a,b)=>b[1].n_endpoints-a[1].n_endpoints).slice(0,25))
   console.error(`  ${h.replace(/^https?:\/\//,"").padEnd(42)} ${r.n_endpoints} endpoints  (probed ${r.probed}: 404=${r.dead404} 5xx=${r.dead5xx} unreach=${r.unreach})`);

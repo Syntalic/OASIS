@@ -5,9 +5,10 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { searchHybridWithFallback } from "../dist/search/search-hybrid.js";
-import { resolveEndpointsForQuery, resolveWorkflowStep, pickDiverseStepEndpoint } from "../dist/bind/select-policy.js";
+import { resolveEndpointsForQuery, resolveWorkflowStep, pickDiverseStepEndpoint, stepPricePenalties } from "../dist/bind/select-policy.js";
 import { buildPlatformGazetteer, extractSource } from "../dist/bind/source-extract.js";
 import { makeHealthGate } from "../dist/bind/health-gate.js";
+import { walletCannotPay } from "../dist/ingest/catalogs.js";
 import { loadEndpointArm, endpointKey } from "../dist/bind/endpoint-arm.js";
 import { embedText } from "../dist/embed/embedder.js";
 import { relatedOptions } from "../dist/search/related.js";
@@ -108,7 +109,7 @@ function sameJob(a, b) {
 /** A result slot: one per vendor call for catalog listings, one per address otherwise. */
 const slotOf = (ep) => (ep.catalog ? `call:${ep.catalog.call_id}` : `${ep.method} ${ep.origin}${ep.path}`);
 /** One catalog listing, as the agent needs it: where it is sold, what it costs, how to place and pay for it.
- *  `url` only when the call is plain HTTP (Treg, Orthogonal); Monid and Alexandria are called by `how`. */
+ *  `url` only when the call is plain HTTP (Treg, Orthogonal, a direct provider); Monid and Alexandria are called by `how`. */
 function presentListing(l) {
   const c = l.catalog;
   return {
@@ -276,7 +277,7 @@ const TOOLS = [
   {
     name: "oasis_discover",
     description:
-      "Find the paid HTTP API endpoints for a task — and what to do next — in ONE call. Returns `endpoints` (a ranked list, one per vendor call, from four curated catalogs of paid APIs: Treg, Orthogonal, Monid, Alexandria). Each gives the vendor, summary, price_usd, the catalog, `how` to place the call (an HTTP URL, the Monid CLI, or Firecrawl's alexandria_library_read tool) and `paid_from` (wallet over x402/MPP, a catalog account, or credits); when several catalogs sell the call, the default is shown and `listings` gives every catalog with its price and call line, and `only_on` names the catalog when only one sells it (`other_presets` counts listings of the same upstream call that do other jobs). Results are ordered by `fit` when present: a model's estimate (0–1) that the call does your task; calls it judges do not are left out, so the list can be shorter than `limit`. When no call clearly does the task, `note` says so and the nearest are shown by description. Also returns `next_steps` — adjacent and cross-domain capabilities to chain into, each with a `why` and, where available, a callable endpoint. When your task matches a known multi-step recipe, `recommended_workflows` also returns an ordered plan — each step resolved to a live call judged to do it (with its `fit` and up to two `alternatives`; a step no listed API does carries a `note`), with prices and any gates — for your agent to run (OASIS suggests; you execute). Start here whenever you're unsure which API to call.\n\nFor a multi-step task, run a loop: (1) call discover with your task as `query`; (2) invoke one of the returned endpoints; (3) call discover again with `finding` set to a plain-text note of what you just learned (e.g. \"registered acme.com for Acme Corp\") — it extracts the entities you now hold and folds cross-domain follow-ups into `next_steps`. Only `query` is needed on the first call; add `finding` on every follow-up.",
+      "Find the paid HTTP API endpoints for a task — and what to do next — in ONE call. Returns `endpoints` (a ranked list, one per vendor call, from four curated catalogs of paid APIs (Treg, Orthogonal, Monid, Alexandria) and from providers that sell their calls themselves from a published, priced spec (catalog `direct`)). Each gives the vendor, summary, price_usd, the catalog, `how` to place the call (an HTTP URL, the Monid CLI, or Firecrawl's alexandria_library_read tool) and `paid_from` (wallet over x402/MPP, a catalog account, or credits); when several catalogs sell the call, the default is shown and `listings` gives every catalog with its price and call line, and `only_on` names the catalog when only one sells it (`other_presets` counts listings of the same upstream call that do other jobs). Results are ordered by `fit` when present: a model's estimate (0–1) that the call does your task; calls it judges do not are left out, so the list can be shorter than `limit`. When no call clearly does the task, `note` says so and the nearest are shown by description. Also returns `next_steps` — adjacent and cross-domain capabilities to chain into, each with a `why` and, where available, a callable endpoint. When your task matches a known multi-step recipe, `recommended_workflows` also returns an ordered plan — each step resolved to a live call judged to do it (with its `fit` and up to two `alternatives`; a step no listed API does carries a `note`; a `tip` says how to run a step well, learned from running it), with prices and any gates — for your agent to run (OASIS suggests; you execute). Start here whenever you're unsure which API to call.\n\nFor a multi-step task, run a loop: (1) call discover with your task as `query`; (2) invoke one of the returned endpoints; (3) call discover again with `finding` set to a plain-text note of what you just learned (e.g. \"registered acme.com for Acme Corp\") — it extracts the entities you now hold and folds cross-domain follow-ups into `next_steps`. Only `query` is needed on the first call; add `finding` on every follow-up.",
     schema: {
       type: "object",
       properties: {
@@ -535,6 +536,9 @@ function workflowGate(w, score, query) {
 // OASIS_WF_LEGACY_STEP=1 to revert to the legacy do-text/satisfies path for A/B.
 const WF_SOURCE_AWARE = process.env.OASIS_WF_LEGACY_STEP !== "1";
 const WF_DEDUP = process.env.OASIS_WF_NO_DEDUP !== "1"; // plan-level provider diversity (default on)
+// Price breaks near-ties among a step's vetted calls (stepPricePenalties): the score loses this much per tenfold
+// over the cheapest priced candidate. OASIS_WF_PRICE_WEIGHT=0 turns it off.
+const WF_PRICE_WEIGHT = Number(process.env.OASIS_WF_PRICE_WEIGHT ?? 0.01);
 const isPlatform = buildPlatformGazetteer(bundle.endpoints);
 
 // Liveness / host-health gate: dist/endpoint-health.json (built by scripts/build-health.mjs — an unpaid
@@ -572,15 +576,20 @@ export async function matchWorkflow(queryVec, query) {
 
 // A step vetted when the recipes were built (scripts/build-workflows.mjs) carries `candidates`: the calls
 // discover returned for the step's own `do` text, each with Jev's fit for it. Pick among them for THIS request:
-// fit, plus closeness to the request (it names a role, a city, a platform), plus the platform the user named.
+// fit, plus closeness to the request (it names a role, a city, a platform), plus the platform the user named,
+// less a small price term so that among calls about equally fit the cheaper one leads. A call a wallet paying
+// over x402 cannot place (walletCannotPay: Treg's own tools, Orthogonal under x402's minimum; or a live call
+// refused it, wallet_refused_ids in the health sidecar) goes after every call it can.
 function rankVettedStep(step, queryVec, srcTokens) {
   const sem = (ep) => (endpointArm.ready ? Math.max(0, endpointArm.cosineToEndpoint(queryVec, endpointKey(ep)) ?? 0) : 0);
   const named = (ep) => (srcTokens.some((t) => sourceTextOf(ep).includes(t)) ? 1 : 0);
-  return step.candidates
-    .map((c) => ({ ep: recordById.get(c.id), fit: c.fit }))
-    .filter((x) => x.ep)
-    .map((x) => ({ ...x, score: (x.fit ?? 0) + sem(x.ep) + named(x.ep) }))
-    .sort((a, b) => b.score - a.score);
+  const rows = step.candidates.map((c) => ({ ep: recordById.get(c.id), fit: c.fit })).filter((x) => x.ep)
+    .map((x) => ({ ...x, call: stepCall(x.ep) }));
+  const pricePen = stepPricePenalties(rows.map((x) => x.call.price_usd), WF_PRICE_WEIGHT);
+  const refused = (x) => (walletCannotPay(x.call.catalog, x.ep.catalog?.listing_id, x.call.price_usd) || healthGate.walletRefused(x.ep) ? 1 : 0);
+  return rows
+    .map((x, i) => ({ ...x, refused: refused(x), score: (x.fit ?? 0) + sem(x.ep) + named(x.ep) - pricePen[i] }))
+    .sort((a, b) => a.refused - b.refused || b.score - a.score);
 }
 
 const stepCall = (e, fit) => {
@@ -640,6 +649,7 @@ async function buildRecommendedWorkflows(queryVec, query) {
       do: s.do,
       ...(s.optional ? { optional: true } : {}),
       ...(s.gate ? { gate: s.gate } : {}),
+      ...(s.tip ? { tip: s.tip } : {}),
       endpoint: call,
       ...(alternatives.length ? { alternatives } : {}),
       ...(unresolved ? { note: "No listed API clearly does this step; the agent has to cover it another way." } : {}),

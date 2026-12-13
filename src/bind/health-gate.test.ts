@@ -59,3 +59,20 @@ test("endpoint with no origin and no dead id is never dead", () => {
   const g = makeHealthGate(SIDECAR);
   assert.equal(g.isDead({ id: "whatever" }), false);
 });
+
+test("catalog listing: a host verdict never drops it, a dead id from a failed live call does", () => {
+  const g = makeHealthGate(SIDECAR);
+  assert.equal(g.isDead({ id: "e9", origin: "https://dead.example", catalog: { catalog: "alexandria" } }), false);
+  assert.equal(g.isDead({ id: "route-dead-1", origin: "https://alive.example", catalog: { catalog: "alexandria" } }), true);
+});
+
+test("wallet-refused listing: kept (not dead) but flagged, and only while the gate is on", () => {
+  const sc = { hosts: {}, dead_endpoint_ids: [], wallet_refused_ids: ["akta-reviews"] };
+  const ep = { id: "akta-reviews", catalog: { catalog: "treg" } };
+  assert.equal(makeHealthGate(sc).isDead(ep), false);
+  assert.equal(makeHealthGate(sc).walletRefused(ep), true);
+  assert.equal(makeHealthGate(sc).walletRefused({ endpoint_id: "akta-reviews" }), true);
+  assert.equal(makeHealthGate(sc).walletRefused({ id: "other" }), false);
+  assert.equal(makeHealthGate(sc, { disabled: true }).walletRefused(ep), false);
+  assert.equal(makeHealthGate(null).walletRefused(ep), false);
+});

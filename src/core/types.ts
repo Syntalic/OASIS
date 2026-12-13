@@ -238,11 +238,12 @@ export interface UsageSnapshot {
 }
 
 /** The four curated catalogs OASIS indexes (2026-12-11): every listing is kept, one per catalog row. */
-export type CatalogId = "treg" | "orthogonal" | "monid" | "alexandria";
+/** The four curated catalogs, plus `direct`: a provider selling its calls itself, from its own published spec. */
+export type CatalogId = "treg" | "orthogonal" | "monid" | "alexandria" | "direct";
 
 /** How an agent places a catalog listing's call and pays for it. */
 export interface CatalogCall {
-  /** Where the call goes: an HTTP URL (Treg, Orthogonal), the Monid CLI, or Firecrawl's Alexandria tool. */
+  /** Where the call goes: an HTTP URL (Treg, Orthogonal, a direct provider), the Monid CLI, or Firecrawl's Alexandria tool. */
   via: "http" | "cli" | "mcp";
   /** A ready-to-adapt call line or tool call (fill in the inputs). */
   how: string;

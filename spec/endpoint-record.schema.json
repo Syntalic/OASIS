@@ -96,15 +96,15 @@
   "$defs": {
     "CatalogListing": {
       "type": "object",
-      "description": "Set when the record is one catalog's listing (Treg, Orthogonal, Monid, Alexandria): how to call and pay for it, the vendor call it shares with other catalogs, and its default/rank among them. Every listing is kept; a default is a pick, not a filter.",
+      "description": "Set when the record is one catalog's listing (Treg, Orthogonal, Monid, Alexandria, or a direct provider selling its own calls): how to call and pay for it, the vendor call it shares with other catalogs, and its default/rank among them. Every listing is kept; a default is a pick, not a filter.",
       "additionalProperties": false,
       "required": ["catalog", "listing_id", "vendor", "call_id", "catalogs", "call"],
       "properties": {
-        "catalog": { "enum": ["treg", "orthogonal", "monid", "alexandria"] },
+        "catalog": { "enum": ["treg", "orthogonal", "monid", "alexandria", "direct"] },
         "listing_id": { "type": "string" },
         "vendor": { "type": "string" },
         "call_id": { "type": "string" },
-        "catalogs": { "type": "array", "items": { "enum": ["treg", "orthogonal", "monid", "alexandria"] }, "minItems": 1 },
+        "catalogs": { "type": "array", "items": { "enum": ["treg", "orthogonal", "monid", "alexandria", "direct"] }, "minItems": 1 },
         "jobs": { "type": "array", "items": { "type": "string" } },
         "call": {
           "type": "object",

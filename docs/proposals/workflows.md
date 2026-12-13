@@ -194,7 +194,7 @@ graph-consistency validation, the serve-time `next` toggle, and *when* a workflo
   serve one confidently-matched workflow end-to-end behind an `include_*`-style opt-in. Proves the
   `next`-mode toggle and serve-time resolution — the two riskiest bits.
 - **Phase 1 (~1 week total):** generalize matching (embed workflow goals, threshold), the two
-  shapes, `dist/workflows.json`, docs (`contributing-workflows.md`), CI.
+  shapes, `dist/workflows.json`, docs ([`workflows.md`](../workflows.md)), CI.
 - **Ongoing (the real long tail):** seed recipes + a contribution/quality model; a workflow-query
   **eval set** (like `eval:resolve`) to tune the match threshold; edge/port hygiene (a bad
   `produces` port → a bad plan; cf. the parked `tcg produces:Product` fix).
