@@ -1,0 +1,27 @@
+id: workflow.cpg_find_manufacturer
+goal: Find a manufacturer or co-packer to produce a consumer product, compare the suppliers and reach their sales contact
+shape: chain
+aliases:
+  - find a co-packer for my food product
+  - contract manufacturer for a consumer product
+  - private label manufacturer for a new brand
+  - who can produce my product at scale
+  - source a factory to make my product and contact them
+  - compare manufacturers' minimum order quantities and prices
+  - find a co-manufacturer near me and email their sales team
+  - outsource production of a packaged food or cosmetic
+steps:
+  - intent: maps.places
+    do: Search local businesses by type near a place, such as food co-packers or contract manufacturers in a state
+  - intent: identity.company_enrich
+    do: Search companies by industry and location, such as cosmetics contract manufacturers in California
+  - intent: commerce.product_catalog
+    do: Search wholesale suppliers and factories for a product, with minimum order quantity and unit price
+    optional: true
+  - intent: identity.company_enrich
+    do: Enrich a company from its name or domain with industry, size, location and website
+  - intent: identity.person_search
+    do: Find people at a company by job title, such as the head of sales or business development
+  - intent: identity.person_search
+    do: Find a person's work email from their name and company domain
+produces: A shortlist of manufacturers or co-packers — what each makes and where, its size, minimums and prices where listed, and a named sales contact with a work email. The agent writes the comparison.

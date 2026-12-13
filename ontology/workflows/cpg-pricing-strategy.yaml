@@ -1,0 +1,22 @@
+id: workflow.cpg_pricing_strategy
+goal: Decide what to charge for a consumer packaged product — read its category's price tiers, where competing brands sit on that ladder and how deep the category discounts, then recommend a price
+shape: fanout
+aliases:
+  - pricing strategy for a consumer packaged good
+  - what should we charge for our new snack
+  - set the launch price of a cpg product against its category
+  - is our product priced too high or too low versus the shelf
+  - price ladder and promotion analysis for a grocery category
+  - where does our brand sit on the category price ladder
+  - competitor price positioning and discount depth for a beverage
+  - recommend an MSRP for a new consumer product from category pricing
+steps:
+  - intent: commerce.competitive_landscape
+    do: Get the price tiers of a product category's shelf, with how many products sit in each tier
+  - intent: commerce.competitive_landscape
+    do: Get where one brand's products sit on its category's price ladder against competing brands
+  - intent: commerce.competitive_landscape
+    do: Measure which brands and retailers discount in a product category, how often and how deep
+  - intent: commerce.track_price_history
+    do: Rank the products and brands in a category whose prices moved most recently
+produces: A price recommendation — the category's price tiers, where the brand and its rivals sit, how often and how deep the category discounts, recent price moves, and the suggested price with the reasoning. The agent writes the recommendation.

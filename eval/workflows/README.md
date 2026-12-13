@@ -1,15 +1,17 @@
 # Workflow recipes: blind matching battery
 
-`blind-battery.json` holds 229 requests for scoring which recipe (`ontology/workflows/*.yaml`), if any,
-`oasis_discover` returns in `recommended_workflows`. An agent wrote them from each recipe's one-line goal
-only, never its aliases or steps, so the aliases cannot have been fitted to them.
+`blind-battery.json` holds 286 requests for scoring which recipe (`ontology/workflows/*.yaml`), if any,
+`oasis_discover` returns in `recommended_workflows`. The first 229 were written by an agent shown each
+recipe's one-line goal only, never its aliases or steps, so the aliases cannot have been fitted to them. The
+57 marked `"set": "cpg-2026-12-13"` cover the six consumer-brand recipes; they were written from the goals
+before the aliases, but by the agent that then wrote the recipes, so they are less blind.
 
 | kind | n | expect |
 |---|---|---|
-| positive | 126 | the recipe (6 for each of 21) |
-| single_step | 47 | none: one piece of a recipe ("NVDA price", "decode this VIN") |
-| confusable | 34 | the right one of two near recipes (32), or none (2) |
-| out_of_scope | 22 | none: unrelated asks, some sharing words ("draft a resignation letter") |
+| positive | 162 | the recipe (6 for each of 27) |
+| single_step | 54 | none: one piece of a recipe ("NVDA price", "decode this VIN") |
+| confusable | 45 | the right one of two near recipes (43), or none (2) |
+| out_of_scope | 25 | none: unrelated asks, some sharing words ("draft a resignation letter") |
 
 ```bash
 set -a; . ./.env; set +a                               # GOOGLE_API_KEY (query embeddings)
@@ -34,6 +36,31 @@ three recipes above 0.55 and asks whether the user wants the whole plan
 (`mcp/jev-fits-recipe.json`); it costs about $0.00005 a request. Its two errors: a vetting request for
 Rippling ("registered, sanctions, sued") it scored 0.39 for company due diligence, and "how do i tell if a
 crypto token is a rug pull", a how-to question it sent to token due diligence (0.62).
+
+### Consumer-brand recipes (2026-12-13)
+
+Six recipes for consumer packaged goods brands were added: pricing (`cpg_pricing_strategy`), category research
+(`cpg_market_research`), marketing (`cpg_brand_marketing`), finding a manufacturer or co-packer
+(`cpg_find_manufacturer`), finding packaging suppliers (`cpg_find_packaging`) and getting onto retail shelves
+(`cpg_retail_expansion`); `cpg_competitive_research` gained optional share-of-shelf and share-of-conversation
+steps. Their data steps are vetted to a direct provider's shelf and social measures (price tiers, positioning,
+promotions, share of shelf and of conversation, creators, attention against shelf); sourcing, contact, ad,
+search-keyword and Reddit steps go to calls from the four catalogs.
+
+| build | gate | wanted, right recipe | unwanted, silent | fired, right |
+|---|---|---|---|---|
+| 27 recipes, first 229 requests | Jev | 157 / 158 | 69 / 71 | 157 / 159 |
+| 27 recipes, 57 consumer-brand requests | Jev | 44 / 47 | 10 / 10 | 44 / 46 |
+
+The first draft of the pricing recipe ("price a product against its shelf … and how prices are moving", with
+a step comparing one product's price across retailers) took 8 of the first 229's competitive-research
+requests, since its goal described a competitive brief too. Its goal now says what it is for, deciding what
+to charge, and the cross-retailer step is gone. That left two pricing requests phrased as analysis ("shelf
+price ladder, which brands discount most, and recent price moves") going to competitive research, whose plan
+also answers them, and a startup map of plant-based dairy going unmatched. One single-step request, "search
+remote product designer jobs", now gets job search (Jev 0.52, just over the bar); the job search steps did
+not change (tips are not in the judge's prompt), so it is a borderline judgment. The run cost $0.017 of Jev
+calls.
 
 ## Step resolution
 

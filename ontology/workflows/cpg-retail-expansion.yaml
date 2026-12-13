@@ -1,0 +1,31 @@
+id: workflow.cpg_retail_expansion
+goal: Get a consumer product onto retail shelves — find the chains that carry its category, build the case from shelf and social data, and reach each chain's buyer
+shape: chain
+aliases:
+  - get my product into retail stores
+  - land a grocery chain listing for a cpg brand
+  - which retailers should stock our brand and who is the buyer
+  - retail sell-in plan for a consumer product
+  - pitch a retail buyer with category data
+  - find retail chains that carry our category and contact their buyers
+  - expand a dtc brand into brick and mortar retail
+  - get onto Target and Whole Foods shelves
+steps:
+  - intent: commerce.competitive_landscape
+    do: Find which retail chains carry a product category or a competing brand, and how many of its products each stocks
+  - intent: social.social_data
+    do: Rank brands in a category by how far their share of social conversation outruns their share of shelf
+  - intent: identity.company_enrich
+    do: Search companies by industry and location, such as grocery wholesale distributors in the Northeast
+    optional: true
+  - intent: identity.company_enrich
+    do: Enrich a company from its name or domain with industry, size, location and website
+  - intent: identity.person_search
+    do: Find people at a company by job title, such as the category buyer or merchandising manager
+  - intent: identity.person_search
+    do: Find a person's work email from their name and company domain
+  - intent: comms.send_email
+    do: Send an email to a person
+    gate: require human confirmation before sending (terminal action with a real side effect)
+    optional: true
+produces: A retail target list — the chains that carry the category and the brand's rivals, the shelf-versus-social case for stocking the brand, distributors that supply them, and each chain's buyer with a work email, plus a drafted pitch. The agent writes the pitch.

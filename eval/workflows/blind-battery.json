@@ -1143,5 +1143,347 @@
   "query": "my car makes a clicking noise when I turn left, what could it be",
   "expect": null,
   "kind": "out_of_scope"
+ },
+ {
+  "query": "we're launching a 12oz cold brew can, what should we charge? show me the price tiers in RTD coffee and where Stumptown, La Colombe etc sit",
+  "expect": "workflow.cpg_pricing_strategy",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "is our $6.99 granola priced too high vs the shelf? want to see price bands, competitor positioning and who's running promos",
+  "expect": "workflow.cpg_pricing_strategy",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "pricing analysis for a new protein bar brand: shelf price ladder, which brands discount most, and recent price moves in the category",
+  "expect": "workflow.cpg_pricing_strategy",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "help me set MSRP for an organic dog treat line based on what competing brands charge and how often they go on sale",
+  "expect": "workflow.cpg_pricing_strategy",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "check where my hot sauce brand sits on the price ladder vs other hot sauces and whether prices in the category are going up",
+  "expect": "workflow.cpg_pricing_strategy",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "we need a pricing strategy for our kombucha — category price tiers, competitor price positioning, promo depth and frequency",
+  "expect": "workflow.cpg_pricing_strategy",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "I want to launch a mushroom coffee brand. how big is that category, who are the leading brands, what are people saying on social and what's trending?",
+  "expect": "workflow.cpg_market_research",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "market research on the plant-based jerky category before we enter: number of products, price range, top brands, emerging brands",
+  "expect": "workflow.cpg_market_research",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "is the electrolyte drink mix category getting crowded? need how concentrated it is, the leaders, and which new brands creators are hyping",
+  "expect": "workflow.cpg_market_research",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "give me a category landscape for clean-label baby snacks: shelf size, price level, dominant brands and conversation trends",
+  "expect": "workflow.cpg_market_research",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "before we start a sparkling water brand, research the category: who owns the shelf, which subcategories are growing in social chatter, emerging players",
+  "expect": "workflow.cpg_market_research",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "what does the sunscreen stick market look like right now — top brands, how fragmented it is, what product types shoppers are buzzing about",
+  "expect": "workflow.cpg_market_research",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "build a marketing plan for our oat milk brand: our share of social conversation vs rivals, which creators drive the category, and what ads competitors run",
+  "expect": "workflow.cpg_brand_marketing",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "which tiktok creators talk most about protein snacks, what tactics do brands use with them, and what is Quest running in their Meta ads? planning our campaign",
+  "expect": "workflow.cpg_brand_marketing",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "we're an indie skincare brand — show our share of voice vs CeraVe and The Ordinary, the top creators in moisturizers, and the keywords their sites rank for",
+  "expect": "workflow.cpg_brand_marketing",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "plan our Q3 influencer and paid social push for a canned cocktail brand using data on category creators, rival ads and share of conversation",
+  "expect": "workflow.cpg_brand_marketing",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "marketing audit for our pet food brand: is our social share growing, what marketing practices work in the category, competitor facebook ads",
+  "expect": "workflow.cpg_brand_marketing",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "how do the leading energy drink brands market themselves — creators, tactics, ads — and where does our brand stand in conversation share",
+  "expect": "workflow.cpg_brand_marketing",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "I need a co-packer for a small-batch hot sauce, ideally in the southeast US. who are some options and how do I contact their sales team?",
+  "expect": "workflow.cpg_find_manufacturer",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "find contract manufacturers that make protein bars, compare MOQs and get me a contact at a few",
+  "expect": "workflow.cpg_find_manufacturer",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "looking for a private label skincare manufacturer to produce a vitamin C serum, need suppliers and who to email",
+  "expect": "workflow.cpg_find_manufacturer",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "where can I get my granola produced at scale? find food manufacturers or copackers and their sales contacts",
+  "expect": "workflow.cpg_find_manufacturer",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "source a factory for stainless steel water bottles with my logo, compare minimum order quantity and price, and reach out to them",
+  "expect": "workflow.cpg_find_manufacturer",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "we want to outsource production of our dog treats. find pet food co-manufacturers near Ohio and the right person to talk to",
+  "expect": "workflow.cpg_find_manufacturer",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "find suppliers for 8oz amber glass jars with lids for my candle brand, compare MOQs and contact them",
+  "expect": "workflow.cpg_find_packaging",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "need custom stand-up pouches for coffee beans, who makes them, what are the minimums, and how do I reach them",
+  "expect": "workflow.cpg_find_packaging",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "packaging sourcing for a new hot sauce: woozy bottles, labels, shrink bands. find vendors and get quotes going",
+  "expect": "workflow.cpg_find_packaging",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "who supplies eco-friendly mailer boxes for a DTC skincare brand? want options with pricing and a sales contact",
+  "expect": "workflow.cpg_find_packaging",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "find aluminum can suppliers for a craft seltzer launch (small runs) and contacts to request quotes",
+  "expect": "workflow.cpg_find_packaging",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "looking for a vendor for printed labels and cartons for our supplement bottles, compare a few and email them",
+  "expect": "workflow.cpg_find_packaging",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "we want to get our snack brand into grocery chains. which retailers carry the category, what's our pitch based on social buzz vs shelf, and who are the buyers?",
+  "expect": "workflow.cpg_retail_expansion",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "help me land a Whole Foods or Sprouts listing for our kombucha: data for the pitch and the category buyer's contact",
+  "expect": "workflow.cpg_retail_expansion",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "find retail chains that stock competitor oat milk brands, then find the beverage buyers there and their emails",
+  "expect": "workflow.cpg_retail_expansion",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "which retailers should we target for our natural deodorant and how do we reach their merchandising team?",
+  "expect": "workflow.cpg_retail_expansion",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "build a retail sell-in plan for a better-for-you candy brand: target chains, proof we're under-shelved vs our social traction, buyer contacts",
+  "expect": "workflow.cpg_retail_expansion",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "get our hot sauce into more stores — which chains carry hot sauce, who carries our rivals, and who buys condiments at each chain",
+  "expect": "workflow.cpg_retail_expansion",
+  "kind": "positive",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "where is our granola sold online, what do competing granolas cost, how its price changed over time and how customers rate it",
+  "expect": "workflow.cpg_competitive_research",
+  "kind": "confusable",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "what price should we launch our granola at, given the category's price tiers and how deep competitors discount",
+  "expect": "workflow.cpg_pricing_strategy",
+  "kind": "confusable",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "what are people saying about our snack brand on reddit, tiktok and in the news this month?",
+  "expect": "workflow.brand_monitoring",
+  "kind": "confusable",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "which creators and marketing tactics drive the snack category and what ads do rivals run, so we can plan our launch campaign",
+  "expect": "workflow.cpg_brand_marketing",
+  "kind": "confusable",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "vet this tiktok food creator before we sponsor them: audience, engagement, past brand deals",
+  "expect": "workflow.creator_vetting",
+  "kind": "confusable",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "list bakeries in Austin with emails and google ratings so we can sell them our flour",
+  "expect": "workflow.local_business_leads",
+  "kind": "confusable",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "find a co-packer near Austin that can bake our gluten-free cookies at scale, and who to contact there",
+  "expect": "workflow.cpg_find_manufacturer",
+  "kind": "confusable",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "map the startups in plant-based dairy: who they are, how much they raised and from whom",
+  "expect": "workflow.startup_market_map",
+  "kind": "confusable",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "research the plant-based dairy aisle: which brands hold the shelf, the price level, and what shoppers talk about",
+  "expect": "workflow.cpg_market_research",
+  "kind": "confusable",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "best price for a 12-pack of LaCroix right now and is it a good time to buy",
+  "expect": "workflow.smart_purchase",
+  "kind": "confusable",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "find grocery chains that are hiring category managers and email their VP of merchandising about our shelf-analytics software",
+  "expect": "workflow.b2b_outbound",
+  "kind": "confusable",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "what does a 12oz bag of Stumptown coffee cost at Target",
+  "expect": null,
+  "kind": "single_step",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "share of shelf for Olipop in soda",
+  "expect": null,
+  "kind": "single_step",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "which retailers carry Liquid Death",
+  "expect": null,
+  "kind": "single_step",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "top tiktok creators posting about skincare",
+  "expect": null,
+  "kind": "single_step",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "what is the minimum order for amber glass jars on alibaba",
+  "expect": null,
+  "kind": "single_step",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "price bands for protein bars",
+  "expect": null,
+  "kind": "single_step",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "find the email of the beverage buyer at Sprouts",
+  "expect": null,
+  "kind": "single_step",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "write a tagline for my kombucha brand",
+  "expect": null,
+  "kind": "out_of_scope",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "how do I register a trademark for my snack brand name",
+  "expect": null,
+  "kind": "out_of_scope",
+  "set": "cpg-2026-12-13"
+ },
+ {
+  "query": "what's the shelf life of homemade hot sauce",
+  "expect": null,
+  "kind": "out_of_scope",
+  "set": "cpg-2026-12-13"
  }
 ]

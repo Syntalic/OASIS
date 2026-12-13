@@ -19,4 +19,10 @@ steps:
   - intent: commerce.product_reviews
     do: Read customer reviews and ratings of a product
     optional: true
-produces: A competitive intelligence brief — retail spread, rival pricing, price movement over time, and how customers rate it. The agent writes the analysis.
+  - intent: commerce.competitive_landscape
+    do: Get each brand's share of shelf in a product category
+    optional: true
+  - intent: social.social_data
+    do: Get each brand's share of social conversation in a product category and how it is moving
+    optional: true
+produces: A competitive intelligence brief — retail spread, rival pricing, price movement over time, how customers rate it, and each rival's share of shelf and of social conversation. The agent writes the analysis.
