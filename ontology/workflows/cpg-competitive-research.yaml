@@ -16,6 +16,7 @@ steps:
     do: List competing products in a category with their prices across retailers
   - intent: commerce.track_price_history
     do: Get the price history of a product over time
+    tip: Price history needs the product's id from an earlier listing call. A product name alone often finds nothing.
   - intent: commerce.product_reviews
     do: Read customer reviews and ratings of a product
     optional: true

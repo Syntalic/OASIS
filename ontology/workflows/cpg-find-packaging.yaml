@@ -20,5 +20,7 @@ steps:
   - intent: identity.company_enrich
     do: Enrich a company from its name or domain with industry, size, location and website
   - intent: identity.person_search
+    do: Find people at a company by job title, such as the head of sales or business development
+  - intent: identity.person_search
     do: Find a person's work email from their name and company domain
 produces: A shortlist of packaging suppliers — the items each offers, minimums and unit prices where listed, location and size, and a contact to request quotes from. The agent writes the comparison.

@@ -126,8 +126,9 @@ catalog, 11 need two and 3 need three, so the mixed plan can mean an account or 
 ## Running recipes live (2026-12-13)
 
 Four recipes were run end to end with real paid calls: used car check, domain security recon, brand
-monitoring and job search. What each call did is in `live-outcomes.json`, one entry per call (the responses
-are not kept). Two runs on the same day: $0.62 from the wallet and Monid in all, plus 82 Firecrawl credits.
+monitoring and job search; then the seven consumer-brand recipes. What each call did is in
+`live-outcomes.json`, one entry per call (the responses are not kept). Three runs on the same day: $1.11 from
+the wallet and Monid in all, plus 132 Firecrawl credits.
 
 - **Run 1** (three recipes) found a provider that blocks automated calls (whois.com on Alexandria), a catalog
   schema that sends the wrong body (DataForSEO on Treg takes an array of tasks), plans that picked a call 36x
@@ -138,6 +139,15 @@ are not kept). Two runs on the same day: $0.62 from the wallet and Monid in all,
   Monid call lines are stale: Monid renamed context.dev and other providers, and a free `monid inspect` of each
   of the catalog's 36 Monid providers found 10 whose first call line fails (at least 34 of 768 lines are
   certainly stale). The research pipeline's Monid snapshot was rechecked the same day (below).
+- **Run 3** (the seven consumer-brand recipes, for a made-up prebiotic soda brand; $0.46 from the wallet,
+  $0.03 from Monid, 50 Firecrawl credits) ran 40 calls. Syntalic answered every step it was served, but its
+  soda shelf is thin: share of shelf and the shelf-against-buzz gap came back as counts only, tactics answer at
+  the parent shelf, and price history needs a product id. The one-call-per-provider rule displaced Syntalic
+  from two steps it fit best, once serving a Swedish price site for a US brand's price history (open). Company
+  enrich (Datagma) was right 0 of 3 times (a namesake company, two not found) and people search (crawl4ai) came
+  back empty 3 times; the step's listed alternatives (companyenrich, icypeas) answered each time. One
+  work-email call (fiber.ai on Orthogonal) charged twice and never answered. Ahrefs on Monid bills its listed
+  price per row returned. The packaging recipe had no step that finds a person before the email step.
 
 What changed:
 
@@ -148,7 +158,10 @@ What changed:
 | what a wallet can pay | `payCaveat` in `src/ingest/catalogs.ts`: `treg.*` tools are `paid_from: ["account"]`; Orthogonal listings under $0.001 carry a note (next index build). A listing whose live call refused a wallet (`needs_account`, `x402_refused`) joins the sidecar's `wallet_refused_ids`. A step ranks all of these after the calls a wallet can pay, at serve time and in the stored order (`walletCannotPay`) |
 | price | a step's vetted calls lose 0.01 of score per tenfold over the cheapest (`stepPricePenalties`; an unlisted price counts as the median; `OASIS_WF_PRICE_WEIGHT=0` turns it off). Across the 21 recipes it moved 21 of 93 stored top picks, each a near tie; in the four plans run live it changed two served steps (Reddit and TikTok search) |
 | stale Monid call lines | the 114 Monid names without a hosted price were looked up again (free reads): 71 are hosted under a renamed provider or endpoint and now carry the hosted name and price; 43 are not hosted under any name and say so (`.oasis-research/HANDOVER.md`, step 3) |
-| how to run a step | recipe steps take an optional `tip` (spec/workflow.schema.json), served with the step: quote a multi-word brand on Reddit, list a valuation service's trims first, check `_dmarc` and CAA as well, read entity sentiment rather than whole-text sentiment, expect background tasks |
+| a call that charges and never answers | recorded as `dead` (fiber.ai's work email), so the gate drops it until its outcome is older than `ttl_days` |
+| a call that works but finds nothing, or the wrong entity | two evidence-only outcomes, `no_data` and `wrong_result`; they do not change ranking |
+| the packaging recipe | a people search by job title before the work-email step, as in the manufacturer and retail recipes |
+| how to run a step | recipe steps take an optional `tip` (spec/workflow.schema.json), served with the step: quote a multi-word brand on Reddit, list a valuation service's trims first, check `_dmarc` and CAA as well, read entity sentiment rather than whole-text sentiment, expect background tasks; for the consumer-brand recipes, check an enriched company's headquarters against the search (namesakes), ask tactics at the parent shelf, pass a product id to price history, search buyers by the title "buyer", send every keyword in one volume call and cap keyword reports' rows |
 
 `REUSE=1 pnpm run build:workflows` keeps the judged candidates of every step whose `do` text is unchanged
 (including a step judged to have no call) and judges only new or reworded steps; a new or changed `tip` needs

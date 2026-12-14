@@ -20,6 +20,7 @@ steps:
     optional: true
   - intent: identity.company_enrich
     do: Enrich a company from its name or domain with industry, size, location and website
+    tip: A small company can share its domain with a namesake. Check that the enriched headquarters matches the place you searched before you contact anyone.
   - intent: identity.person_search
     do: Find people at a company by job title, such as the head of sales or business development
   - intent: identity.person_search

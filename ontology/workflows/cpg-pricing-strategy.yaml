@@ -15,6 +15,7 @@ steps:
     do: Get the price tiers of a product category's shelf, with how many products sit in each tier
   - intent: commerce.competitive_landscape
     do: Get where one brand's products sit on its category's price ladder against competing brands
+    tip: A brand with only a few products on the shelf gets a tier from its pack prices but no per-unit index. Compare brands per unit only where the answer gives one.
   - intent: commerce.competitive_landscape
     do: Measure which brands and retailers discount in a product category, how often and how deep
   - intent: commerce.track_price_history

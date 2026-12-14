@@ -17,6 +17,7 @@ steps:
     do: Measure how concentrated a product category is, with each leading brand's share of the shelf
   - intent: social.social_data
     do: Show which subcategories and product types are gaining share of social conversation in a category
+    tip: Ask at the parent shelf, such as beverages rather than soda, to compare its subcategories.
   - intent: social.social_data
     do: Find emerging brands that creators keep posting about in a product category
   - intent: social.social_data
@@ -25,4 +26,5 @@ steps:
   - intent: web.seo_data
     do: Get monthly search volume and trend for keywords about a product category
     optional: true
+    tip: Send the category terms and the rival brand names in one call. Volume calls often cost the same for one keyword or a thousand.
 produces: A category brief — its size and price level, the leading brands and how concentrated the shelf is, where social attention is moving, the emerging brands, and what shoppers say. The agent writes the brief.
