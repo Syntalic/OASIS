@@ -39,7 +39,7 @@ The same key lets Jev decide which workflow recipe (`ontology/workflows/`) a req
 Tools: **`oasis_discover`** (start here — endpoints + next_steps in one call), `oasis_search`
 (classify-only utility), `oasis_taxonomy`, `oasis_validate`. (`oasis_find` / `oasis_next` /
 `oasis_resolve` / `oasis_validate_binding` remain as deprecated aliases.) Hosted instance:
-`https://mcp.oasisindex.org/mcp`. Drop-in agent skill: [`mcp/skills/oasis.md`](mcp/skills/oasis.md).
+`https://mcp.oasisindex.org/mcp` (Fly app `oasis-mcp`; it has `AI_GATEWAY_API_KEY` set, so Jev ranks and picks recipes there). Drop-in agent skill: [`mcp/skills/oasis.md`](mcp/skills/oasis.md).
 
 ## Release & deploy (run LOCALLY — no CI workflow, no secrets in this public repo)
 
@@ -64,10 +64,13 @@ pnpm run build:workflows       # dist/workflows.json (recipes + goal embeddings 
 # 2. (optional) validate before shipping — CI gate + your eval harness
 
 # 3. Deploy to Fly and VERIFY (build context = repo root; ships the prebuilt dist)
-fly deploy --config mcp/deploy/fly.toml --build-secret GOOGLE_API_KEY="$GOOGLE_API_KEY"
+fly deploy --config mcp/deploy/fly.toml --build-secret GOOGLE_API_KEY="$GOOGLE_API_KEY"   # uploads ~130 MB (.dockerignore)
 curl -s https://oasis-mcp.fly.dev/health    # expect {"status":"ok",...}; then sanity-check oasis_discover
+# AI_GATEWAY_API_KEY is a Fly secret, set once (Jev ranks and picks recipes in prod); changing it needs no rebuild:
+#   fly secrets set AI_GATEWAY_API_KEY="$(pbpaste)" -a oasis-mcp
 
-# 4. Only after prod is healthy: pin the snapshot (GitHub Release + in-git pointer), then commit it
+# 4. Only after prod is healthy, and from the commit on main (the PR's merge commit): pin the snapshot
+#    (GitHub Release + in-git pointer), then commit it to main
 scripts/snapshot/publish.sh    # creates Release oasis-index-<date>-<sha> + writes dist-snapshot.lock.json
 git add dist-snapshot.lock.json && git commit -m "chore: pin index snapshot <tag>" && git push
 ```
@@ -80,7 +83,9 @@ git add dist-snapshot.lock.json && git commit -m "chore: pin index snapshot <tag
 > union the fresh crawl with the prior index's x402scan records before enrich.
 
 Reproduce a pinned index anywhere (worktree-deletion-proof): `scripts/snapshot/restore.sh`
-(reads `dist-snapshot.lock.json` → downloads the Release asset → deterministic no-crawl rebuild).
+(reads `dist-snapshot.lock.json` → downloads the Release assets → deterministic no-crawl rebuild). The Release
+holds `index.json` and `schemas.json` only: run `build:endpoint-index`, `build:health` and `build:workflows` after it
+before a deploy.
 Details: [docs/index-snapshots.md](docs/index-snapshots.md), [mcp/deploy/README.md](mcp/deploy/README.md).
 
 ## CLI

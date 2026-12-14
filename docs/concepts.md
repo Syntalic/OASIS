@@ -268,20 +268,26 @@ links:
 ## Endpoint
 
 An **endpoint** is a concrete, callable **paid HTTP endpoint** — the atomic unit OASIS
-actually routes to. Shape in `spec/endpoint-record.schema.json`; ~19k of them ship in
-`dist/endpoints.json`.
+actually routes to. Shape in `spec/endpoint-record.schema.json`; about 13k of them (one per catalog
+listing) ship in `dist/endpoints.json`.
 
 - **Identity:** `id = sha256(origin | method | path)` — origin-centric, no vendor-specific ID
   logic. `origin` (base URL) + `method` (`GET`/`POST`/…) + `path`.
 - **Payment** (`payment`): `price_usd`, and `rails[]` — each rail is `{ protocol: "x402" |
   "mpp", version?, networks? }`. x402 (wallet-signed `X-Payment` header) and MPP (hosted
   `X-MPP-Session`) are siblings under `rails[]`; an endpoint may accept either or both.
-- **Provenance:** discovered by federating public registries (CDP x402 Bazaar, mpp.dev,
-  pay.sh, x402scan), then enriching each origin's `/openapi.json`. A quality gate drops stubs,
-  meta paths, and too-thin records before they enter the index.
-- **Schemas live at the origin, not in the index.** The record holds a `summary`,
-  `search_text`, derived `facets`, and `openapi_url` — full request/response JSON Schema is
-  fetched on demand from `{origin}/openapi.json` (OpenAPI is the source of truth).
+- **Provenance:** one record per listing in four curated catalogs of paid APIs (Treg, Orthogonal,
+  Monid, Alexandria), read from the research tables in `.oasis-research/`, plus providers that sell
+  their calls themselves from a published, priced spec (catalog `direct`). A listing's `catalog` block
+  names the catalog, the vendor and the vendor call it makes (`call_id`), so `oasis_discover` can show
+  one result per call with every catalog that sells it. A listing may be paid from a wallet over x402 or
+  MPP, from a catalog account, or with credits (`paid_from` in discover's answer). The old source, a
+  federated crawl of public registries (CDP x402 Bazaar, mpp.dev, pay.sh, x402scan), remains as
+  `capindex ingest --crawl`.
+- **Schemas are captured, not fetched at call time.** The record holds a `summary`, `search_text`,
+  derived `facets` and content-addressed `input_schema_ref` / `output_schema_ref`; the schemas
+  themselves sit in `dist/schemas.json`, captured from the catalog's or provider's spec, and
+  `oasis_schema` returns them. They are advisory: the live 402 response is authoritative.
 - **`capabilities[]`** — the reverse link: the curated intent id(s) this endpoint was bound to.
   This is set by binding (next section) and is the inverse of `satisfies[]`.
 

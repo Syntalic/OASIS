@@ -21,7 +21,7 @@ flowchart LR
 
   subgraph oasis["OASIS index (dist/)"]
     CAP["capabilities.json<br/>104 curated intents"]
-    EP["endpoints.json<br/>~19k gated endpoints"]
+    EP["endpoints.json<br/>~13k catalog listings"]
     IDX["index.json<br/>full bundle"]
   end
 
@@ -52,8 +52,8 @@ flowchart LR
 |------|-------|--------|--------|
 | Search | NL query | Ranked intents + endpoints | `capabilities.json`, `endpoints.json` |
 | Resolve | Intent ID or endpoint ID | Concrete origin, path, payment metadata | Index record + `satisfies[]` wiring |
-| Schema | Origin + path | Request/response JSON Schema | `{origin}/openapi.json` (not duplicated in index) |
-| Execute | Full URL + body | API response | x402 or MPP client |
+| Schema | Endpoint ID | Request/response JSON Schema | `schemas.json` beside the index (content-addressed refs on each record, served by `oasis_schema`), captured from the catalog's or provider's spec |
+| Execute | The listing's call line + body | API response | x402 or MPP client, or the catalog's own route (Monid CLI, Firecrawl's `alexandria_library_read`, a catalog account) |
 
 ---
 
