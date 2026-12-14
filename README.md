@@ -20,12 +20,46 @@ discovery mechanism — so we built OASIS and open-sourced it.
 |---|---|
 | `ontology/intents/` | Curated task capabilities — the controlled vocabulary agents route to (104 intents across 20 domains) |
 | `ontology/workflows/` | Recipes: data-only plans for goals that take several calls (27, from job searches to pricing a new snack) |
-| `dist/index.json` (+ `endpoints` / `capabilities`) | The unified, payment-aware paid-endpoint index (~13k calls from four curated catalogs plus providers that sell from their own spec) |
+| `dist/index.json` (+ `endpoints` / `capabilities`) | The unified, payment-aware paid-endpoint index (about 13k listings; see [What's indexed](#whats-indexed)) |
+| `.oasis-research/` | The build's input: each catalog's listings, prices and schemas as research tables, plus the saved specs of providers that sell their own calls |
 | `spec/` | JSON schemas + entity vocab + [agent traversal protocol](spec/traversal.md) |
 | `mcp/` | Reference MCP server (`oasis_discover` + contribution tools) + drop-in agent skill |
 
 **New here? Start with [docs/concepts.md](docs/concepts.md)** — the mental model and glossary
 (taxonomy, ontology, capability, domain, facet, entity, link, endpoint, binding).
+
+## What's indexed
+
+The index holds **13,019 listings**: every paid call sold by four curated catalogs of paid APIs, plus
+providers that sell their own calls from a published, priced spec. Together they cover about 1,200
+vendors and 11,238 distinct vendor calls. 1,138 of those calls are sold by more than one catalog;
+`oasis_discover` shows each once, with every catalog that sells it and its price there.
+
+| Source | Listings | Vendors | Median price | Strongest in (largest vendors) |
+|---|---:|---:|---:|---|
+| [Treg](https://treg.to) | 4,294 | 147 | $0.0012 | social media data, people and company lookup, web and SEO, AI models (TikHub, DataForSEO, X, ScrapeCreators, Replicate) |
+| [Orthogonal](https://www.orthogonal.com) | 1,860 | 63 | $0.014 | social media data, people and company lookup, crypto, finance (GetAnyAPI, LiteScrape, Fiber, Surf, Financial Datasets) |
+| [Monid](https://monid.ai) | 768 | 36 | $0.006 | SEO and web data, people lookup, crypto (DataForSEO, Surf, Apify, Ahrefs, ContactOut) |
+| [Alexandria](https://alexandria.firecrawl.dev) (Firecrawl) | 6,048 | 1,073 | $0.005 | products and prices, government records, media, finance (FRED, SEC, FDA, NHTSA, Influencers.club) |
+| Direct: [Syntalic](https://syntalic.com) | 49 | 1 | $0.02 | retail shelf prices, promotions, share of shelf and social buzz for consumer brands |
+
+Each source is called and paid its own way; a listing's `how` and `paid_from` say which:
+
+| Source | How a call is placed | Paid from |
+|---|---|---|
+| Treg | `https://treg.to/call/<id>` | a Treg balance (`X-Treg-Token`), or a wallet over x402 or MPP |
+| Orthogonal | `https://mono.orthogonal.com/pay/<path>` | a wallet, over x402 or MPP |
+| Monid | `monid run -p <provider> -e <endpoint>` | a Monid workspace balance |
+| Alexandria | Firecrawl's `alexandria_library_read` tool | Firecrawl credits |
+| Direct | the provider's own URL | a wallet, over x402 or MPP |
+
+The catalogs were captured into the research tables in `.oasis-research/` (one record per listing,
+with its price, schemas and docs link; [HANDOVER.md](.oasis-research/HANDOVER.md) says how), and
+`pnpm run build` reads them with no network. Refreshing a catalog means rerunning that capture. Direct
+providers are listed in `.oasis-research/providers/providers.json` with a saved copy of each spec
+(`node scripts/refresh-provider-specs.mjs` refreshes them); a provider that sells its own calls over
+x402 or MPP joins with one line there. The federated crawl OASIS used before (CDP x402 Bazaar, mpp.dev,
+pay.sh, x402scan) remains as `capindex ingest --crawl`.
 
 ## Use it as one agent tool
 
