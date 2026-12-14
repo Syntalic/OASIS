@@ -74,11 +74,25 @@ const hostOf = (origin) => {
   }
 };
 
+// Who runs an endpoint: the vendor for a catalog listing (every Treg listing shares treg.to, every
+// Orthogonal one mono.orthogonal.com), the origin's host for a crawled record.
+const providerOf = (ep) =>
+  ep.catalog
+    ? { key: `vendor:${ep.catalog.vendor}`, host: ep.catalog.vendor }
+    : { key: ep.origin ?? "", host: hostOf(ep.origin ?? "") };
+
+// Endpoints bound to each capability, from the endpoints themselves: `satisfies` keeps only the top 50.
+const boundBy = new Map();
+for (const ep of d.endpoints ?? []) {
+  for (const id of ep.capabilities ?? []) (boundBy.get(id) ?? boundBy.set(id, []).get(id)).push(ep);
+}
+
 const capabilities = d.capabilities.map((c) => {
   const sat = c.satisfies ?? [];
+  const bound = boundBy.get(c.id) ?? [];
   const hostCount = {};
-  for (const s of sat) {
-    const h = hostOf(s.origin);
+  for (const ep of bound) {
+    const h = providerOf(ep).host;
     hostCount[h] = (hostCount[h] ?? 0) + 1;
   }
   const topProviders = Object.entries(hostCount)
@@ -97,7 +111,7 @@ const capabilities = d.capabilities.map((c) => {
     freshness: c.facets?.freshness ?? null,
     consumes: (c.consumes ?? []).map((p) => ({ entity: p.entity, role: p.role ?? null, format: p.format ?? null })),
     produces: (c.produces ?? []).map((p) => ({ entity: p.entity, role: p.role ?? null, format: p.format ?? null })),
-    endpointCount: sat.length,
+    endpointCount: bound.length,
     topProviders,
     sampleEndpoints: sat.slice(0, 6).map((s) => ({
       origin: s.origin,
@@ -149,14 +163,6 @@ console.log("Stats:", JSON.stringify(out.stats));
 /* Master-detail UI: lists + drill-down, not the ontology React Flow.  */
 /* ------------------------------------------------------------------ */
 
-const hostOfOrigin = (origin) => {
-  try {
-    return new URL(origin).host;
-  } catch {
-    return origin.replace(/^https?:\/\//, "").replace(/\/$/, "");
-  }
-};
-
 const svcMap = new Map();
 const walletMap = new Map(); // lowercased payTo
 /** @type {Map<string, Array<object>>} */
@@ -168,12 +174,13 @@ let endpointsUsageVolume = 0;
 let endpointsWithVolumeUsd = 0;
 
 for (const ep of d.endpoints ?? []) {
-  const origin = ep.origin ?? "";
+  // A service is a provider: keyed by vendor for catalog listings (see providerOf), by origin otherwise.
+  const { key: origin, host } = providerOf(ep);
   let svc = svcMap.get(origin);
   if (!svc) {
     svc = {
       origin,
-      host: hostOfOrigin(origin),
+      host,
       endpoints: 0,
       paid: 0,
       free: 0,

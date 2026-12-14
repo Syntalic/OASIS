@@ -1,6 +1,6 @@
 id: commerce.product_catalog
 label: Search and retrieve retail product catalog data
-description: Search a retail product catalog by keyword or look up a specific product by identifier (SKU, product id, or URL), returning structured product records — title, brand, price, list price, availability, ratings, and images. Use when an agent needs the catalog record itself; not ranking the single lowest price across retailers (commerce.compare_price).
+description: Search a retail product catalog by keyword or look up a specific product by identifier (SKU, product id, or URL), returning structured product records — title, brand, price, list price, availability, ratings, and images. Use when an agent needs the catalog record itself; not ranking the single lowest price across retailers (commerce.compare_price), buyer reviews (commerce.product_reviews), or vehicles and machinery (commerce.vehicle_listings).
 aliases:
   - product catalog search
   - search retail products

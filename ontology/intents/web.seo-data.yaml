@@ -1,0 +1,30 @@
+id: web.seo_data
+label: Get SEO keyword, ranking and backlink data
+description: 'Search-marketing data about keywords and domains: keyword search volume, difficulty, CPC and intent; the keywords a domain ranks for and its positions; backlinks and referring domains; domain authority and estimated organic traffic; SERP competitors; search-interest trends; and how often a brand is cited in AI answers. Use when an agent researches SEO or a competitor''s search presence, not when it needs live search results for a query (web.search).'
+aliases:
+- keyword search volume
+- keyword difficulty and cpc
+- backlinks for a domain
+- referring domains
+- keywords a domain ranks for
+- domain authority and organic traffic
+- serp competitors for a keyword
+- seo competitor research
+- google trends interest over time
+- brand visibility in ai answers
+consumes:
+- entity: Domain
+  role: identifier
+- entity: Query
+  role: identifier
+produces:
+- entity: SearchResults
+  role: payload
+  cardinality: many
+facets:
+  domain: web
+  action: analyze
+links:
+- type: sibling_of
+  to: web.search
+  note: seo_data is metrics about keywords and domains; search returns the live results for a query

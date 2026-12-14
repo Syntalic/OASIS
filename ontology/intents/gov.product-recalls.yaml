@@ -1,0 +1,24 @@
+id: gov.product_recalls
+label: Look up product and safety recalls
+description: 'Official recall and safety notices for consumer products, vehicles, food, drugs and medical devices (CPSC, NHTSA, FDA and national equivalents): search by product, brand or VIN and read the hazard, remedy and dates. Use when an agent checks whether a product is recalled, not drug labeling text (science.drug_label).'
+aliases:
+- product recall lookup
+- is this product recalled
+- vehicle recalls by vin
+- food recalls
+- fda recalls
+- consumer safety notices
+consumes:
+- entity: Product
+  role: identifier
+produces:
+- entity: Document
+  role: payload
+  cardinality: many
+facets:
+  domain: gov
+  action: lookup
+links:
+- type: sibling_of
+  to: science.drug_label
+  note: product_recalls is safety notices; drug_label is the approved labeling text

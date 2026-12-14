@@ -1,0 +1,26 @@
+id: workflow.cpg_find_packaging
+goal: Find packaging suppliers for a consumer product — bottles, jars, pouches, cans, labels or boxes — compare their options and contact them
+shape: chain
+aliases:
+  - find a packaging supplier for my product
+  - custom pouches or jars supplier with low minimums
+  - packaging sourcing for a new consumer brand
+  - who makes bottles and labels for small brands
+  - compare packaging vendors' minimum order quantities and prices
+  - find a label printer and box supplier and request quotes
+  - sustainable packaging suppliers for a dtc brand
+  - source cans or bottles for a beverage launch
+steps:
+  - intent: commerce.product_catalog
+    do: Search wholesale suppliers for a packaging item, such as stand-up pouches or amber glass jars, with minimum order quantity and unit price
+  - intent: maps.places
+    do: Search local businesses by type near a place, such as packaging or label printing companies in a city
+  - intent: identity.company_enrich
+    do: Search companies by industry and location, such as packaging manufacturers in a state
+  - intent: identity.company_enrich
+    do: Enrich a company from its name or domain with industry, size, location and website
+  - intent: identity.person_search
+    do: Find people at a company by job title, such as the head of sales or business development
+  - intent: identity.person_search
+    do: Find a person's work email from their name and company domain
+produces: A shortlist of packaging suppliers — the items each offers, minimums and unit prices where listed, location and size, and a contact to request quotes from. The agent writes the comparison.

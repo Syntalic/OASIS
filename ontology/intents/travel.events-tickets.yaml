@@ -1,0 +1,29 @@
+id: travel.events_tickets
+label: Find events and tickets
+description: Concerts, sports fixtures, shows, exhibitions and attraction entries with dates, venues, prices and ticket availability or timeslots, from ticketing sites and event listings. Use when an agent finds something to attend or checks tickets, not sports scores and results (media.sports_scores) or lodging (travel.lodging).
+aliases:
+- concert tickets
+- events near me this weekend
+- ticket prices for a game
+- museum entry timeslots
+- shows and exhibitions
+- event listings by city
+- find tickets
+consumes:
+- entity: Query
+  role: identifier
+- entity: Place
+  role: constraint
+produces:
+- entity: Product
+  role: payload
+  cardinality: many
+facets:
+  domain: travel
+  action: search
+links:
+- type: sibling_of
+  to: travel.lodging
+- type: sibling_of
+  to: media.sports_scores
+  note: events_tickets is attending an event; sports_scores is results and stats

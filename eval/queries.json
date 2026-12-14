@@ -30,16 +30,6 @@
     }
   },
   {
-    "id": "shop-drop-1",
-    "query": "has the price dropped on this product recently",
-    "expect_intent": "commerce.price_drop_alert",
-    "expect_endpoint": {
-      "origin": "https://api.syntalic.com",
-      "method": "GET",
-      "path": "/v1/shopper/price-drop-alert"
-    }
-  },
-  {
     "id": "shop-history-1",
     "query": "price history trend for a product",
     "expect_intent": "commerce.track_price_history",
@@ -57,16 +47,6 @@
       "origin": "https://api.syntalic.com",
       "method": "GET",
       "path": "/v1/marketing/competitive-landscape"
-    }
-  },
-  {
-    "id": "analyst-inflation-1",
-    "query": "track price inflation in grocery category",
-    "expect_intent": "commerce.inflation_tracker",
-    "expect_endpoint": {
-      "origin": "https://api.syntalic.com",
-      "method": "GET",
-      "path": "/v1/analyst/inflation"
     }
   },
   {
@@ -110,26 +90,6 @@
     }
   },
   {
-    "id": "compute-rpc-1",
-    "query": "solana json-rpc node call",
-    "expect_intent": "blockchain.rpc",
-    "expect_endpoint": {
-      "origin": "https://x402.quicknode.com",
-      "method": "POST",
-      "path": "/solana-mainnet/"
-    }
-  },
-  {
-    "id": "mpp-fax-1",
-    "query": "send a fax per page micropayment",
-    "expect_intent": "comms.send_fax",
-    "expect_endpoint": {
-      "origin": "https://agentfax.val.run",
-      "method": "POST",
-      "path": "/v1/fax"
-    }
-  },
-  {
     "id": "mpp-agentmail-1",
     "query": "ai agent email inbox",
     "expect_intent": "comms.agent_inbox",
@@ -170,16 +130,6 @@
     }
   },
   {
-    "id": "analyst-inflation-2",
-    "query": "how much have grocery prices increased this year",
-    "expect_intent": "commerce.inflation_tracker",
-    "expect_endpoint": {
-      "origin": "https://api.syntalic.com",
-      "method": "GET",
-      "path": "/v1/analyst/inflation"
-    }
-  },
-  {
     "id": "comms-voice-2",
     "query": "call a customer to confirm their appointment",
     "expect_intent": "comms.voice_call",
@@ -197,16 +147,6 @@
       "origin": "https://stablecrypto.dev",
       "method": "POST",
       "path": "/api/coingecko/price"
-    }
-  },
-  {
-    "id": "compute-rpc-2",
-    "query": "ethereum mainnet json rpc proxy",
-    "expect_intent": "blockchain.rpc",
-    "expect_endpoint": {
-      "origin": "https://x402.quicknode.com",
-      "method": "POST",
-      "path": "/ethereum-mainnet/"
     }
   },
   {
@@ -250,17 +190,6 @@
     }
   },
   {
-    "id": "devtools-captcha-1",
-    "query": "solve recaptcha for my web agent",
-    "expect_intent": "devtools.captcha_solve",
-    "expect_endpoint": {
-      "origin": "https://2captcha.x402.paysponge.com",
-      "method": "POST",
-      "path": "/createTask"
-    },
-    "expect_intent_legacy": "compute.captcha_solve"
-  },
-  {
     "id": "web-screenshot-1",
     "query": "take a screenshot of a website url",
     "expect_intent": "web.screenshot",
@@ -291,16 +220,6 @@
     }
   },
   {
-    "id": "cloud-domain-1",
-    "query": "register a new domain name for my agent",
-    "expect_intent": "cloud.domains",
-    "expect_endpoint": {
-      "origin": "https://stabledomains.dev",
-      "method": "POST",
-      "path": "/api/register"
-    }
-  },
-  {
     "id": "storage-host-1",
     "query": "host a static website file upload",
     "expect_intent": "cloud.hosting",
@@ -328,36 +247,6 @@
       "origin": "https://fal.x402.paysponge.com",
       "method": "POST",
       "path": "/fal-ai/fast-sdxl"
-    }
-  },
-  {
-    "id": "analyst-inflation-tracker-1",
-    "query": "Track category price inflation trends",
-    "expect_intent": "commerce.inflation_tracker",
-    "expect_endpoint": {
-      "origin": "https://api.syntalic.com",
-      "method": "GET",
-      "path": "/v1/analyst/inflation"
-    }
-  },
-  {
-    "id": "analyst-inflation-tracker-2",
-    "query": "Track category price inflation trends via micropayment",
-    "expect_intent": "commerce.inflation_tracker",
-    "expect_endpoint": {
-      "origin": "https://api.syntalic.com",
-      "method": "GET",
-      "path": "/v1/analyst/inflation"
-    }
-  },
-  {
-    "id": "analyst-inflation-tracker-3",
-    "query": "I need to Track category price inflation trends",
-    "expect_intent": "commerce.inflation_tracker",
-    "expect_endpoint": {
-      "origin": "https://api.syntalic.com",
-      "method": "GET",
-      "path": "/v1/analyst/inflation"
     }
   },
   {
@@ -448,36 +337,6 @@
       "origin": "https://stablephone.dev",
       "method": "POST",
       "path": "/api/call"
-    }
-  },
-  {
-    "id": "compute-blockchain-rpc-1",
-    "query": "Call blockchain JSON-RPC",
-    "expect_intent": "blockchain.rpc",
-    "expect_endpoint": {
-      "origin": "https://x402.quicknode.com",
-      "method": "POST",
-      "path": "/solana-mainnet/"
-    }
-  },
-  {
-    "id": "compute-blockchain-rpc-2",
-    "query": "Call blockchain JSON-RPC via micropayment",
-    "expect_intent": "blockchain.rpc",
-    "expect_endpoint": {
-      "origin": "https://x402.quicknode.com",
-      "method": "POST",
-      "path": "/solana-mainnet/"
-    }
-  },
-  {
-    "id": "compute-blockchain-rpc-3",
-    "query": "I need to Call blockchain JSON-RPC",
-    "expect_intent": "blockchain.rpc",
-    "expect_endpoint": {
-      "origin": "https://x402.quicknode.com",
-      "method": "POST",
-      "path": "/solana-mainnet/"
     }
   },
   {
@@ -750,36 +609,6 @@
     "expect_intent_legacy": "ai_ml.voice"
   },
   {
-    "id": "cloud-domains-1",
-    "query": "use for domain registration",
-    "expect_intent": "cloud.domains",
-    "expect_endpoint": {
-      "origin": "https://stabledomains.dev",
-      "method": "POST",
-      "path": "/api/domain/renew"
-    }
-  },
-  {
-    "id": "cloud-domains-2",
-    "query": "use for domain registration via micropayment",
-    "expect_intent": "cloud.domains",
-    "expect_endpoint": {
-      "origin": "https://stabledomains.dev",
-      "method": "POST",
-      "path": "/api/domain/renew"
-    }
-  },
-  {
-    "id": "cloud-domains-3",
-    "query": "I need to use for domain registration",
-    "expect_intent": "cloud.domains",
-    "expect_endpoint": {
-      "origin": "https://stabledomains.dev",
-      "method": "POST",
-      "path": "/api/domain/renew"
-    }
-  },
-  {
     "id": "data-enrichment-1",
     "query": "use for contact enrichment",
     "expect_intent": "identity.person_search",
@@ -906,36 +735,6 @@
       "origin": "https://api.nansen.ai",
       "method": "POST",
       "path": "/api/v1/smart-money/historical-holdings"
-    }
-  },
-  {
-    "id": "devtools-2captcha-1",
-    "query": "use for automated captcha solving in web agents",
-    "expect_intent": "devtools.captcha_solve",
-    "expect_endpoint": {
-      "origin": "https://2captcha.x402.paysponge.com",
-      "method": "POST",
-      "path": "/createTask"
-    }
-  },
-  {
-    "id": "devtools-2captcha-2",
-    "query": "use for automated captcha solving in web agents via micropayment",
-    "expect_intent": "devtools.captcha_solve",
-    "expect_endpoint": {
-      "origin": "https://2captcha.x402.paysponge.com",
-      "method": "POST",
-      "path": "/createTask"
-    }
-  },
-  {
-    "id": "devtools-2captcha-3",
-    "query": "I need to use for automated captcha solving in web agents",
-    "expect_intent": "devtools.captcha_solve",
-    "expect_endpoint": {
-      "origin": "https://2captcha.x402.paysponge.com",
-      "method": "POST",
-      "path": "/createTask"
     }
   },
   {
@@ -1125,39 +924,6 @@
     "expect_intent_legacy": "maps.tripadvisor"
   },
   {
-    "id": "data-wolframalpha-1",
-    "query": "use for math and science questions",
-    "expect_intent": "compute.compute_answer",
-    "expect_endpoint": {
-      "origin": "https://wolframalpha.x402.paysponge.com",
-      "method": "GET",
-      "path": "/v2/query"
-    },
-    "expect_intent_legacy": "data.wolframalpha"
-  },
-  {
-    "id": "data-wolframalpha-2",
-    "query": "use for math and science questions via micropayment",
-    "expect_intent": "compute.compute_answer",
-    "expect_endpoint": {
-      "origin": "https://wolframalpha.x402.paysponge.com",
-      "method": "GET",
-      "path": "/v2/query"
-    },
-    "expect_intent_legacy": "data.wolframalpha"
-  },
-  {
-    "id": "data-wolframalpha-3",
-    "query": "I need to use for math and science questions",
-    "expect_intent": "compute.compute_answer",
-    "expect_endpoint": {
-      "origin": "https://wolframalpha.x402.paysponge.com",
-      "method": "GET",
-      "path": "/v2/query"
-    },
-    "expect_intent_legacy": "data.wolframalpha"
-  },
-  {
     "id": "shopping-marketplace-1",
     "query": "use for product search",
     "expect_intent": "commerce.compare_price",
@@ -1189,39 +955,6 @@
       "path": "/x402/buy"
     },
     "expect_intent_legacy": "shopping.marketplace"
-  },
-  {
-    "id": "search-agentexplorer-1",
-    "query": "Alibaba Cloud Agent Skills Explorer",
-    "expect_intent": "agent.marketplace",
-    "expect_endpoint": {
-      "origin": "https://agentexplorer.alibaba.gateway-402.com",
-      "method": "GET",
-      "path": "/openapi/skills/{skillName}"
-    },
-    "expect_intent_legacy": "search.agentexplorer"
-  },
-  {
-    "id": "search-agentexplorer-2",
-    "query": "Alibaba Cloud Agent Skills Explorer via micropayment",
-    "expect_intent": "agent.marketplace",
-    "expect_endpoint": {
-      "origin": "https://agentexplorer.alibaba.gateway-402.com",
-      "method": "GET",
-      "path": "/openapi/skills/{skillName}"
-    },
-    "expect_intent_legacy": "search.agentexplorer"
-  },
-  {
-    "id": "search-agentexplorer-3",
-    "query": "I need to Alibaba Cloud Agent Skills Explorer",
-    "expect_intent": "agent.marketplace",
-    "expect_endpoint": {
-      "origin": "https://agentexplorer.alibaba.gateway-402.com",
-      "method": "GET",
-      "path": "/openapi/skills/{skillName}"
-    },
-    "expect_intent_legacy": "search.agentexplorer"
   },
   {
     "id": "ai-ml-aigen-1",
@@ -1288,39 +1021,6 @@
       "path": "/anytrans/translate/batchForHtml"
     },
     "expect_intent_legacy": "translation.anytrans"
-  },
-  {
-    "id": "ai-ml-captcha-1",
-    "query": "use for intelligent verification code authentication",
-    "expect_intent": "devtools.captcha_solve",
-    "expect_endpoint": {
-      "origin": "https://captcha.alibaba.gateway-402.com",
-      "method": "POST",
-      "path": "/verify-intelligent-captcha"
-    },
-    "expect_intent_legacy": "ai_ml.captcha"
-  },
-  {
-    "id": "ai-ml-captcha-2",
-    "query": "use for intelligent verification code authentication via micropayment",
-    "expect_intent": "devtools.captcha_solve",
-    "expect_endpoint": {
-      "origin": "https://captcha.alibaba.gateway-402.com",
-      "method": "POST",
-      "path": "/verify-intelligent-captcha"
-    },
-    "expect_intent_legacy": "ai_ml.captcha"
-  },
-  {
-    "id": "ai-ml-captcha-3",
-    "query": "I need to use for intelligent verification code authentication",
-    "expect_intent": "devtools.captcha_solve",
-    "expect_endpoint": {
-      "origin": "https://captcha.alibaba.gateway-402.com",
-      "method": "POST",
-      "path": "/verify-intelligent-captcha"
-    },
-    "expect_intent_legacy": "ai_ml.captcha"
   },
   {
     "id": "ai-ml-contactcenterai-1",
@@ -1875,72 +1575,6 @@
     "out_of_scope": true
   },
   {
-    "id": "ai-ml-ocr-1",
-    "query": "Alibaba Cloud Model Studio OCR",
-    "expect_intent": "ai.ocr",
-    "expect_endpoint": {
-      "origin": "https://ocr.alibaba.gateway-402.com",
-      "method": "POST",
-      "path": "/compatible-mode/v1/chat/completions"
-    },
-    "expect_intent_legacy": "ai_ml.ocr"
-  },
-  {
-    "id": "ai-ml-ocr-2",
-    "query": "Alibaba Cloud Model Studio OCR via micropayment",
-    "expect_intent": "ai.ocr",
-    "expect_endpoint": {
-      "origin": "https://ocr.alibaba.gateway-402.com",
-      "method": "POST",
-      "path": "/compatible-mode/v1/chat/completions"
-    },
-    "expect_intent_legacy": "ai_ml.ocr"
-  },
-  {
-    "id": "ai-ml-ocr-3",
-    "query": "I need to Alibaba Cloud Model Studio OCR",
-    "expect_intent": "ai.ocr",
-    "expect_endpoint": {
-      "origin": "https://ocr.alibaba.gateway-402.com",
-      "method": "POST",
-      "path": "/compatible-mode/v1/chat/completions"
-    },
-    "expect_intent_legacy": "ai_ml.ocr"
-  },
-  {
-    "id": "ai-ml-ocr-api-1",
-    "query": "Alibaba Cloud OCR API",
-    "expect_intent": "ai.ocr",
-    "expect_endpoint": {
-      "origin": "https://ocr-api.alibaba.gateway-402.com",
-      "method": "POST",
-      "path": "/recognize-general-structure"
-    },
-    "expect_intent_legacy": "ai_ml.ocr_api"
-  },
-  {
-    "id": "ai-ml-ocr-api-2",
-    "query": "Alibaba Cloud OCR API via micropayment",
-    "expect_intent": "ai.ocr",
-    "expect_endpoint": {
-      "origin": "https://ocr-api.alibaba.gateway-402.com",
-      "method": "POST",
-      "path": "/recognize-general-structure"
-    },
-    "expect_intent_legacy": "ai_ml.ocr_api"
-  },
-  {
-    "id": "ai-ml-ocr-api-3",
-    "query": "I need to Alibaba Cloud OCR API",
-    "expect_intent": "ai.ocr",
-    "expect_endpoint": {
-      "origin": "https://ocr-api.alibaba.gateway-402.com",
-      "method": "POST",
-      "path": "/recognize-general-structure"
-    },
-    "expect_intent_legacy": "ai_ml.ocr_api"
-  },
-  {
     "id": "ai-ml-paimodelgallery-1",
     "query": "Alibaba Cloud PAI Model Gallery",
     "expect_intent": "ai.llm_complete",
@@ -2143,39 +1777,6 @@
       "path": "/compatible-mode/v1/chat/completions"
     },
     "expect_intent_legacy": "translation.translate"
-  },
-  {
-    "id": "ai-ml-viapi-ocr-1",
-    "query": "Alibaba Cloud OCR (VIAPI)",
-    "expect_intent": "ai.ocr",
-    "expect_endpoint": {
-      "origin": "https://viapi-ocr.alibaba.gateway-402.com",
-      "method": "POST",
-      "path": "/recognize-bank-card"
-    },
-    "expect_intent_legacy": "ai_ml.viapi_ocr"
-  },
-  {
-    "id": "ai-ml-viapi-ocr-2",
-    "query": "Alibaba Cloud OCR (VIAPI) via micropayment",
-    "expect_intent": "ai.ocr",
-    "expect_endpoint": {
-      "origin": "https://viapi-ocr.alibaba.gateway-402.com",
-      "method": "POST",
-      "path": "/recognize-bank-card"
-    },
-    "expect_intent_legacy": "ai_ml.viapi_ocr"
-  },
-  {
-    "id": "ai-ml-viapi-ocr-3",
-    "query": "I need to Alibaba Cloud OCR (VIAPI)",
-    "expect_intent": "ai.ocr",
-    "expect_endpoint": {
-      "origin": "https://viapi-ocr.alibaba.gateway-402.com",
-      "method": "POST",
-      "path": "/recognize-bank-card"
-    },
-    "expect_intent_legacy": "ai_ml.viapi_ocr"
   },
   {
     "id": "ai-ml-videoenhan-1",
@@ -2901,39 +2502,6 @@
     "expect_intent_legacy": "web.abstract_web_scraping"
   },
   {
-    "id": "social-agentfax-1",
-    "query": "Send a fax to any phone number — priced per page",
-    "expect_intent": "comms.send_fax",
-    "expect_endpoint": {
-      "origin": "https://agentfax.val.run",
-      "method": "POST",
-      "path": "/v1/fax"
-    },
-    "expect_intent_legacy": "social.agentfax"
-  },
-  {
-    "id": "social-agentfax-2",
-    "query": "Send a fax to any phone number — priced per page via micropayment",
-    "expect_intent": "comms.send_fax",
-    "expect_endpoint": {
-      "origin": "https://agentfax.val.run",
-      "method": "POST",
-      "path": "/v1/fax"
-    },
-    "expect_intent_legacy": "social.agentfax"
-  },
-  {
-    "id": "social-agentfax-3",
-    "query": "I need to Send a fax to any phone number — priced per page",
-    "expect_intent": "comms.send_fax",
-    "expect_endpoint": {
-      "origin": "https://agentfax.val.run",
-      "method": "POST",
-      "path": "/v1/fax"
-    },
-    "expect_intent_legacy": "social.agentfax"
-  },
-  {
     "id": "blockchain-allium-1",
     "query": "Get latest token prices",
     "expect_intent": "blockchain.spot_price",
@@ -3139,39 +2707,6 @@
       "path": "/v1/messages"
     },
     "expect_intent_legacy": "ai.anthropic"
-  },
-  {
-    "id": "ai-autoexchange-1",
-    "query": "List all available agents on the marketplace",
-    "expect_intent": "agent.marketplace",
-    "expect_endpoint": {
-      "origin": "https://api.auto.exchange",
-      "method": "GET",
-      "path": "/agents"
-    },
-    "expect_intent_legacy": "ai.autoexchange"
-  },
-  {
-    "id": "ai-autoexchange-2",
-    "query": "List all available agents on the marketplace via micropayment",
-    "expect_intent": "agent.marketplace",
-    "expect_endpoint": {
-      "origin": "https://api.auto.exchange",
-      "method": "GET",
-      "path": "/agents"
-    },
-    "expect_intent_legacy": "ai.autoexchange"
-  },
-  {
-    "id": "ai-autoexchange-3",
-    "query": "I need to List all available agents on the marketplace",
-    "expect_intent": "agent.marketplace",
-    "expect_endpoint": {
-      "origin": "https://api.auto.exchange",
-      "method": "GET",
-      "path": "/agents"
-    },
-    "expect_intent_legacy": "ai.autoexchange"
   },
   {
     "id": "data-dune-1",
@@ -4350,39 +3885,6 @@
     "expect_intent_legacy": "data.mapbox"
   },
   {
-    "id": "ai-mathpix-1",
-    "query": "process image mathpix mathpix ai",
-    "expect_intent": "ai.ocr",
-    "expect_endpoint": {
-      "origin": "https://mathpix.mpp.paywithlocus.com",
-      "method": "POST",
-      "path": "/mathpix/process-image"
-    },
-    "expect_intent_legacy": "ai.mathpix"
-  },
-  {
-    "id": "ai-mathpix-2",
-    "query": "process image mathpix mathpix ai via micropayment",
-    "expect_intent": "ai.ocr",
-    "expect_endpoint": {
-      "origin": "https://mathpix.mpp.paywithlocus.com",
-      "method": "POST",
-      "path": "/mathpix/process-image"
-    },
-    "expect_intent_legacy": "ai.mathpix"
-  },
-  {
-    "id": "ai-mathpix-3",
-    "query": "I need to process image mathpix mathpix ai",
-    "expect_intent": "ai.ocr",
-    "expect_endpoint": {
-      "origin": "https://mathpix.mpp.paywithlocus.com",
-      "method": "POST",
-      "path": "/mathpix/process-image"
-    },
-    "expect_intent_legacy": "ai.mathpix"
-  },
-  {
     "id": "web-megapot-1",
     "query": "Purchase a Megapot lottery ticket for a recipient wallet",
     "expect_intent": "web.megapot",
@@ -4621,72 +4123,6 @@
     },
     "expect_intent_legacy": "compute.buildwithlocus",
     "out_of_scope": true
-  },
-  {
-    "id": "blockchain-conduit-1",
-    "query": "JSON-RPC calls - $0.00005 per call",
-    "expect_intent": "blockchain.rpc",
-    "expect_endpoint": {
-      "origin": "https://mpp.conduit.xyz",
-      "method": "POST",
-      "path": "/:network/"
-    },
-    "expect_intent_legacy": "blockchain.conduit"
-  },
-  {
-    "id": "blockchain-conduit-2",
-    "query": "JSON-RPC calls - $0.00005 per call via micropayment",
-    "expect_intent": "blockchain.rpc",
-    "expect_endpoint": {
-      "origin": "https://mpp.conduit.xyz",
-      "method": "POST",
-      "path": "/:network/"
-    },
-    "expect_intent_legacy": "blockchain.conduit"
-  },
-  {
-    "id": "blockchain-conduit-3",
-    "query": "I need to JSON-RPC calls - $0.00005 per call",
-    "expect_intent": "blockchain.rpc",
-    "expect_endpoint": {
-      "origin": "https://mpp.conduit.xyz",
-      "method": "POST",
-      "path": "/:network/"
-    },
-    "expect_intent_legacy": "blockchain.conduit"
-  },
-  {
-    "id": "web-doma-1",
-    "query": "Register a domain — price varies by TLD and domain name",
-    "expect_intent": "cloud.domains",
-    "expect_endpoint": {
-      "origin": "https://mpp.doma.xyz",
-      "method": "POST",
-      "path": "/register"
-    },
-    "expect_intent_legacy": "web.doma"
-  },
-  {
-    "id": "web-doma-2",
-    "query": "Register a domain — price varies by TLD and domain name via micropayment",
-    "expect_intent": "cloud.domains",
-    "expect_endpoint": {
-      "origin": "https://mpp.doma.xyz",
-      "method": "POST",
-      "path": "/register"
-    },
-    "expect_intent_legacy": "web.doma"
-  },
-  {
-    "id": "web-doma-3",
-    "query": "I need to Register a domain — price varies by TLD and domain name",
-    "expect_intent": "cloud.domains",
-    "expect_endpoint": {
-      "origin": "https://mpp.doma.xyz",
-      "method": "POST",
-      "path": "/register"
-    },
-    "expect_intent_legacy": "web.doma"
   },
   {
     "id": "ai-orth-agentmail-1",
@@ -5899,39 +5335,6 @@
     "expect_intent_legacy": "data.orth_sixtyfour"
   },
   {
-    "id": "search-orth-tako-1",
-    "query": "Analyze a Tako Knowledge Card and get AI-generated insights. Returns plain-text observations about trends, growth",
-    "expect_intent": "compute.compute_answer",
-    "expect_endpoint": {
-      "origin": "https://mpp.orthogonal.com/tako",
-      "method": "POST",
-      "path": "/v1/knowledge_search"
-    },
-    "expect_intent_legacy": "search.orth_tako"
-  },
-  {
-    "id": "search-orth-tako-2",
-    "query": "analyze a tako knowledge card and get ai-generated insights",
-    "expect_intent": "compute.compute_answer",
-    "expect_endpoint": {
-      "origin": "https://mpp.orthogonal.com/tako",
-      "method": "POST",
-      "path": "/v1/knowledge_search"
-    },
-    "expect_intent_legacy": "search.orth_tako"
-  },
-  {
-    "id": "search-orth-tako-3",
-    "query": "analyze a tako knowledge card and get ai-generated insights via micropayment",
-    "expect_intent": "compute.compute_answer",
-    "expect_endpoint": {
-      "origin": "https://mpp.orthogonal.com/tako",
-      "method": "POST",
-      "path": "/v1/knowledge_search"
-    },
-    "expect_intent_legacy": "search.orth_tako"
-  },
-  {
     "id": "search-orth-tavily-1",
     "query": "Tavily Crawl is a graph-based website traversal tool that can explore hundreds of paths in parallel with built-in",
     "expect_intent": "web.scrape",
@@ -6040,39 +5443,6 @@
       "path": "/v1/pin/public"
     },
     "expect_intent_legacy": "storage.pinata"
-  },
-  {
-    "id": "blockchain-quicknode-1",
-    "query": "JSON-RPC calls - $0.001 per call",
-    "expect_intent": "blockchain.rpc",
-    "expect_endpoint": {
-      "origin": "https://mpp.quicknode.com",
-      "method": "POST",
-      "path": "/:network"
-    },
-    "expect_intent_legacy": "blockchain.quicknode"
-  },
-  {
-    "id": "blockchain-quicknode-2",
-    "query": "JSON-RPC calls - $0.001 per call via micropayment",
-    "expect_intent": "blockchain.rpc",
-    "expect_endpoint": {
-      "origin": "https://mpp.quicknode.com",
-      "method": "POST",
-      "path": "/:network"
-    },
-    "expect_intent_legacy": "blockchain.quicknode"
-  },
-  {
-    "id": "blockchain-quicknode-3",
-    "query": "I need to JSON-RPC calls - $0.001 per call",
-    "expect_intent": "blockchain.rpc",
-    "expect_endpoint": {
-      "origin": "https://mpp.quicknode.com",
-      "method": "POST",
-      "path": "/:network"
-    },
-    "expect_intent_legacy": "blockchain.quicknode"
   },
   {
     "id": "ai-openai-1",
@@ -6711,39 +6081,6 @@
     "out_of_scope": true
   },
   {
-    "id": "data-tako-1",
-    "query": "Edit a chart using a natural language prompt",
-    "expect_intent": "compute.compute_answer",
-    "expect_endpoint": {
-      "origin": "https://tako.com",
-      "method": "POST",
-      "path": "/api/mpp/v1/visualize"
-    },
-    "expect_intent_legacy": "data.tako"
-  },
-  {
-    "id": "data-tako-2",
-    "query": "Edit a chart using a natural language prompt via micropayment",
-    "expect_intent": "compute.compute_answer",
-    "expect_endpoint": {
-      "origin": "https://tako.com",
-      "method": "POST",
-      "path": "/api/mpp/v1/visualize"
-    },
-    "expect_intent_legacy": "data.tako"
-  },
-  {
-    "id": "data-tako-3",
-    "query": "I need to Edit a chart using a natural language prompt",
-    "expect_intent": "compute.compute_answer",
-    "expect_endpoint": {
-      "origin": "https://tako.com",
-      "method": "POST",
-      "path": "/api/mpp/v1/visualize"
-    },
-    "expect_intent_legacy": "data.tako"
-  },
-  {
     "id": "search-tavily-1",
     "query": "crawl tavily tavily search",
     "expect_intent": "web.scrape",
@@ -6775,69 +6112,6 @@
       "path": "/tavily/crawl"
     },
     "expect_intent_legacy": "search.tavily"
-  },
-  {
-    "id": "web-twocaptcha-1",
-    "query": "Submit a captcha task for solving",
-    "expect_intent": "devtools.captcha_solve",
-    "expect_endpoint": {
-      "origin": "https://twocaptcha.mpp.tempo.xyz",
-      "method": "POST",
-      "path": "/createTask"
-    },
-    "expect_intent_legacy": "web.twocaptcha"
-  },
-  {
-    "id": "web-twocaptcha-2",
-    "query": "Submit a captcha task for solving via micropayment",
-    "expect_intent": "devtools.captcha_solve",
-    "expect_endpoint": {
-      "origin": "https://twocaptcha.mpp.tempo.xyz",
-      "method": "POST",
-      "path": "/createTask"
-    },
-    "expect_intent_legacy": "web.twocaptcha"
-  },
-  {
-    "id": "web-twocaptcha-3",
-    "query": "I need to Submit a captcha task for solving",
-    "expect_intent": "devtools.captcha_solve",
-    "expect_endpoint": {
-      "origin": "https://twocaptcha.mpp.tempo.xyz",
-      "method": "POST",
-      "path": "/createTask"
-    },
-    "expect_intent_legacy": "web.twocaptcha"
-  },
-  {
-    "id": "comms-send-fax-1",
-    "query": "Send a fax via micropayment",
-    "expect_intent": "comms.send_fax",
-    "expect_endpoint": {
-      "origin": "https://agentfax.val.run",
-      "method": "POST",
-      "path": "/v1/fax"
-    }
-  },
-  {
-    "id": "comms-send-fax-2",
-    "query": "Send a fax via micropayment via micropayment",
-    "expect_intent": "comms.send_fax",
-    "expect_endpoint": {
-      "origin": "https://agentfax.val.run",
-      "method": "POST",
-      "path": "/v1/fax"
-    }
-  },
-  {
-    "id": "comms-send-fax-3",
-    "query": "I need to Send a fax via micropayment",
-    "expect_intent": "comms.send_fax",
-    "expect_endpoint": {
-      "origin": "https://agentfax.val.run",
-      "method": "POST",
-      "path": "/v1/fax"
-    }
   },
   {
     "id": "data-web-scrape-1",
@@ -6960,36 +6234,6 @@
     }
   },
   {
-    "id": "data-ocr-1",
-    "query": "Extract text from images (OCR)",
-    "expect_intent": "ai.ocr",
-    "expect_endpoint": {
-      "origin": "https://ai.verifik.co",
-      "method": "POST",
-      "path": "/api/ocr/scan-gpt"
-    }
-  },
-  {
-    "id": "data-ocr-2",
-    "query": "Extract text from images (OCR) via micropayment",
-    "expect_intent": "ai.ocr",
-    "expect_endpoint": {
-      "origin": "https://ai.verifik.co",
-      "method": "POST",
-      "path": "/api/ocr/scan-gpt"
-    }
-  },
-  {
-    "id": "data-ocr-3",
-    "query": "I need to Extract text from images (OCR)",
-    "expect_intent": "ai.ocr",
-    "expect_endpoint": {
-      "origin": "https://ai.verifik.co",
-      "method": "POST",
-      "path": "/api/ocr/scan-gpt"
-    }
-  },
-  {
     "id": "finance-token-balance-1",
     "query": "Look up wallet token balances",
     "expect_intent": "blockchain.token_balance",
@@ -7018,39 +6262,6 @@
       "method": "GET",
       "path": "/api/chain/erc1155-balance"
     }
-  },
-  {
-    "id": "compute-captcha-solve-1",
-    "query": "Solve a CAPTCHA challenge",
-    "expect_intent": "devtools.captcha_solve",
-    "expect_endpoint": {
-      "origin": "https://twocaptcha.mpp.tempo.xyz",
-      "method": "POST",
-      "path": "/createTask"
-    },
-    "expect_intent_legacy": "compute.captcha_solve"
-  },
-  {
-    "id": "compute-captcha-solve-2",
-    "query": "Solve a CAPTCHA challenge via micropayment",
-    "expect_intent": "devtools.captcha_solve",
-    "expect_endpoint": {
-      "origin": "https://twocaptcha.mpp.tempo.xyz",
-      "method": "POST",
-      "path": "/createTask"
-    },
-    "expect_intent_legacy": "compute.captcha_solve"
-  },
-  {
-    "id": "compute-captcha-solve-3",
-    "query": "I need to Solve a CAPTCHA challenge",
-    "expect_intent": "devtools.captcha_solve",
-    "expect_endpoint": {
-      "origin": "https://twocaptcha.mpp.tempo.xyz",
-      "method": "POST",
-      "path": "/createTask"
-    },
-    "expect_intent_legacy": "compute.captcha_solve"
   },
   {
     "id": "travel-place-reviews-1",

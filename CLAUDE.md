@@ -13,7 +13,7 @@ natural-language task to the right paid endpoint. Not a hosted product. See
 ## Build & run
 
 ```bash
-pnpm run build      # tsc → ingest (federated crawl) → enrich (semantic bind) → dist/index.json
+pnpm run build      # tsc → ingest (four curated catalogs + direct providers) → enrich (semantic bind + catalog seeds) → dist/index.json
 pnpm run embed      # LanceDB vectors for the curated intents
 pnpm test           # full suite (needs a built index)
 pnpm run test:unit  # fast, index-free subset (what CI runs)
@@ -21,13 +21,20 @@ pnpm run test:unit  # fast, index-free subset (what CI runs)
 
 - **`GOOGLE_API_KEY` is required for a production build** — gemini powers the semantic binder + embeddings. Without it the build falls back to local MiniLM (dev/offline): fine for iterating, but the shipped index is gemini.
 - **No build needed just to search/resolve** — download `dist/index.json` (+ siblings) from [Releases](https://github.com/Syntalic/OASIS/releases). `dist/` is gitignored (build output).
-- `pnpm run build` crawls public registries (network; varies run-to-run). For a deterministic, no-network rebuild from a saved crawl: `node dist/cli.js ingest --snapshot <merged.json> && pnpm run enrich`.
+- `pnpm run build` reads the four curated catalogs (Treg, Orthogonal, Monid, Alexandria) from the research tables committed in `.oasis-research/` (no network; one record per listing, every listing kept; see `src/ingest/catalogs.ts` and `.oasis-research/HANDOVER.md`). Refreshing the catalogs means rerunning that research pipeline. Providers that sell their calls themselves (catalog `direct`, e.g. Syntalic) come from `.oasis-research/providers/providers.json` plus a saved copy of each spec; refresh the copies with `node scripts/refresh-provider-specs.mjs [vendor]` (network) and commit them. The old federated crawl is `node dist/cli.js ingest --crawl` (network; varies run-to-run), or `ingest --snapshot <merged.json>` from a saved crawl.
 
 ## Reference MCP server
 
 ```bash
 GOOGLE_API_KEY=... PORT=8899 node mcp/http-server.mjs   # Streamable HTTP at /mcp
 ```
+
+With `AI_GATEWAY_API_KEY` set, `oasis_discover` has Jev (TypeSafe, through the Vercel AI Gateway) judge its 25
+nearest calls and orders by that (`mcp/rerank.mjs`; `OASIS_RERANK=0` turns it off). Without the key it keeps
+the vector order. Measure ranking changes with `scripts/eval-catalog.mjs` (see `eval/catalog/README.md`).
+The same key lets Jev decide which workflow recipe (`ontology/workflows/`) a request wants, and lets
+`pnpm run build:workflows` vet each recipe step's calls; score recipe matching with `scripts/eval-workflows.mjs`
+(see `eval/workflows/README.md`). Writing and running recipes: [docs/workflows.md](docs/workflows.md).
 
 Tools: **`oasis_discover`** (start here — endpoints + next_steps in one call), `oasis_search`
 (classify-only utility), `oasis_taxonomy`, `oasis_validate`. (`oasis_find` / `oasis_next` /
@@ -36,8 +43,7 @@ Tools: **`oasis_discover`** (start here — endpoints + next_steps in one call),
 
 ## Release & deploy (run LOCALLY — no CI workflow, no secrets in this public repo)
 
-The index is a non-deterministic network crawl, so a snapshot is pinned **intentionally** (a
-validated rebuild), not on every push. There is **no GitHub Action** for this and **no env keys
+A snapshot is pinned **intentionally** (a validated rebuild), not on every push. There is **no GitHub Action** for this and **no env keys
 in the repo** — `GOOGLE_API_KEY` lives only in your local `.env` (gitignored; never commit it),
 and Fly auth comes from your local `fly auth`. Load the key per shell with `set -a; . ./.env; set +a`.
 
@@ -49,11 +55,11 @@ so publishing first only risks leaving a public Release + a committed pin that p
 ```bash
 # 1. Build the index (gemini — needs GOOGLE_API_KEY from .env)
 set -a; . ./.env; set +a
-pnpm run build                 # tsc → ingest (crawl) → enrich-facets (bind + host_breadth)
+pnpm run build                 # tsc → ingest (catalogs + direct providers) → enrich-facets (bind + catalog seeds + host_breadth)
 pnpm run embed                 # LanceDB curated-capability vectors
 pnpm run build:endpoint-index  # quantized int8 endpoint-arm index
-pnpm run build:workflows       # dist/workflows.json (recipes + goal embeddings for recommended_workflows)
-pnpm run build:health          # dist/endpoint-health.json — unpaid liveness probe → per-host verdicts; server drops dead hosts (OASIS_HEALTH_GATE=0 to disable). Free (no key). Refresh periodically — liveness decays.
+pnpm run build:health          # dist/endpoint-health.json — unpaid liveness probe → per-host verdicts, plus eval/workflows/live-outcomes.json; server drops dead hosts (OASIS_HEALTH_GATE=0 to disable). Free (no key). Refresh periodically — liveness decays.
+pnpm run build:workflows       # dist/workflows.json (recipes + goal embeddings for recommended_workflows); after build:health, whose live outcomes order each step's calls
 
 # 2. (optional) validate before shipping — CI gate + your eval harness
 
@@ -66,7 +72,7 @@ scripts/snapshot/publish.sh    # creates Release oasis-index-<date>-<sha> + writ
 git add dist-snapshot.lock.json && git commit -m "chore: pin index snapshot <tag>" && git push
 ```
 
-> ⚠️ **Always `pnpm run build` into `dist/` with the CURRENT index present — never a fresh/empty dir.**
+> ⚠️ **Only for `ingest --crawl` (the old crawl source):** build into `dist/` with the CURRENT index present — never a fresh/empty dir.
 > x402scan origins (~1k endpoints) have no live discovery: `ingest` self-sustains them by reading the
 > x402scan-tagged records from the prior `index.json` in the **output dir** (`src/ingest/discover.ts`,
 > `// TODO: live sitemap`). Crawl into an empty dir and they silently vanish from the index. If you must

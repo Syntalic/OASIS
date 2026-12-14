@@ -169,7 +169,7 @@ taxonomy along orthogonal dimensions. Enum values below are from
 | **`freshness`** | Time character of the result. | `realtime`, `recent`, `historical`, `forecast`, `static` |
 
 Only `domain` is effectively always present; the rest are added where they discriminate. For
-example `blockchain.rpc` sets `action: execute` + `freshness: realtime`, while
+example `compute.code_execute` sets `action: execute`, while
 `ai.image_generate` sets only `domain: ai` + `action: generate`. Facets are a *soft* signal:
 `domain`/`action` feed the capability embedding, and there are optional (env-gated, authored-
 only) `action`/`domain`/`entity` compatibility penalties at serve time — none are hard filters
@@ -211,7 +211,7 @@ example:
 ```
 web.search   produces  Webpage  ─┐
                                  ├─►  web.scrape   consumes  Webpage   (search → then fetch)
-ai.ocr       produces  Text     ─┘                ai.embeddings consumes Text  (ocr → embed)
+ai.speech_to_text produces Text ─┘                ai.embeddings consumes Text  (transcribe → embed)
 ```
 
 ---
@@ -357,15 +357,15 @@ An agent has: *"make me a picture of a red fox in a snowy forest."*
    a single schema.
 
 **Cross-capability next step — following the graph.** Say the agent instead started from a
-photo and ran **`ai.ocr`** (`consumes: Image`, `produces: Text`). Two ontology edges tell it
+recording and ran **`ai.speech_to_text`** (`consumes: AudioClip`, `produces: Text`). Two ontology edges tell it
 what's reachable next:
 
-- A **typed link**: `ai.ocr pipes_to ai.translate_text` surfaces "translate the extracted
-  text" as the *next step* in the resolved `related[]` (and the auto-generated
-  `ai.translate_text fed_by ai.ocr` inverse lets an agent holding only untranslated text plan
-  *backward* to OCR).
-- An **entity edge**: because `ai.ocr` **produces** `Text` and `ai.embeddings` **consumes**
-  `Text`, the two are adjacent — the agent can chain OCR → embed for retrieval without any
+- A **typed link**: `ai.speech_to_text pipes_to ai.translate_text` surfaces "translate the
+  transcript" as the *next step* in the resolved `related[]` (and the auto-generated
+  `ai.translate_text fed_by ai.speech_to_text` inverse lets an agent holding only untranslated text
+  plan *backward* to transcription).
+- An **entity edge**: because `ai.speech_to_text` **produces** `Text` and `ai.embeddings` **consumes**
+  `Text`, the two are adjacent — the agent can chain transcribe → embed for retrieval without any
   hand-authored link at all.
 
 That is the whole model in one trace: a **domain**/**facet**-classified **capability** found by

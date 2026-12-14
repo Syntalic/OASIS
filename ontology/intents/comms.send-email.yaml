@@ -27,9 +27,6 @@ facets:
     - text
 links:
   - type: sibling_of
-    to: comms.send_fax
-    note: same outbound-send family, differs by channel (email vs fax)
-  - type: sibling_of
     to: comms.send_sms
     note: same outbound-send family, differs by channel (email vs SMS)
   - type: sibling_of

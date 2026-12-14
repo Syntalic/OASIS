@@ -1,0 +1,267 @@
+{
+  "catalogs": {
+    "treg": {
+      "rows": 4294,
+      "with_api_reference": 3209,
+      "without_api_reference": 1085
+    },
+    "orthogonal": {
+      "rows": 1860,
+      "with_api_reference": 1210,
+      "without_api_reference": 650
+    },
+    "monid": {
+      "rows": 768,
+      "with_api_reference": 759,
+      "without_api_reference": 9
+    },
+    "alexandria": {
+      "rows": 9409,
+      "with_api_reference": 9409,
+      "without_api_reference": 0
+    }
+  },
+  "total_rows": 16331,
+  "orthogonal_join": {
+    "docs_present": 1214,
+    "exact": 1114,
+    "docs_absent": 648,
+    "ambiguous": 4,
+    "suffix": 96,
+    "assigned": 1210
+  },
+  "orthogonal_ambiguous_docs": [
+    {
+      "method": "GET",
+      "short": "/industry/search",
+      "docs": "https://docs.tryfundable.ai/api-reference/industries/search",
+      "candidates": [
+        "/akta-pro/v1/industry/search/",
+        "/fundable/industry/search"
+      ]
+    },
+    {
+      "method": "GET",
+      "short": "/person/search",
+      "docs": "https://api.nyne.ai/documentation/person/search",
+      "candidates": [
+        "/fundable/person/search",
+        "/nyne/person/search"
+      ]
+    },
+    {
+      "method": "GET",
+      "short": "/company/enrichment",
+      "docs": "https://api.nyne.ai/documentation/company/enrichment",
+      "candidates": [
+        "/akta-pro/v1/company/enrichment/",
+        "/nyne/company/enrichment"
+      ]
+    },
+    {
+      "method": "GET",
+      "short": "/company/search",
+      "docs": "https://api.nyne.ai/documentation/company/search",
+      "candidates": [
+        "/akta-pro/v1/company/search/",
+        "/fundable/company/search",
+        "/nyne/company/search"
+      ]
+    }
+  ],
+  "orthogonal_doc_conflicts": [],
+  "monid_missing_docs": [
+    {
+      "endpoint_id": "bytedance#seedance-2-0",
+      "path": "/api/v3/contents/generations/tasks",
+      "source_file": "bytedance/endpoints/seedance-2-0/endpoint.ts"
+    },
+    {
+      "endpoint_id": "bytedance#seedance-2-0-fast",
+      "path": "/api/v3/contents/generations/tasks",
+      "source_file": "bytedance/endpoints/seedance-2-0-fast/endpoint.ts"
+    },
+    {
+      "endpoint_id": "bytedance#seedance-2-0-mini",
+      "path": "/api/v3/contents/generations/tasks",
+      "source_file": "bytedance/endpoints/seedance-2-0-mini/endpoint.ts"
+    },
+    {
+      "endpoint_id": "bytedance#seedance-2-5",
+      "path": "/api/v3/contents/generations/tasks",
+      "source_file": "bytedance/endpoints/seedance-2-5/endpoint.ts"
+    },
+    {
+      "endpoint_id": "surf#hyperliquid-candles",
+      "path": "/hyperliquid/candles",
+      "source_file": "surf/endpoints/hyperliquid/hyperliquid-candles/endpoint.ts"
+    },
+    {
+      "endpoint_id": "surf#hyperliquid-trades-context",
+      "path": "/hyperliquid/trades/context",
+      "source_file": "surf/endpoints/hyperliquid/hyperliquid-trades-context/endpoint.ts"
+    },
+    {
+      "endpoint_id": "surf#onchain-sql-jobs",
+      "path": "/onchain/sql/jobs",
+      "source_file": "surf/endpoints/onchain/onchain-sql-jobs/endpoint.ts"
+    },
+    {
+      "endpoint_id": "surf#onchain-sql-preflight",
+      "path": "/onchain/sql/preflight",
+      "source_file": "surf/endpoints/onchain/onchain-sql-preflight/endpoint.ts"
+    },
+    {
+      "endpoint_id": "surf#search-fundraising",
+      "path": "/search/fundraising",
+      "source_file": "surf/endpoints/search/search-fundraising/endpoint.ts"
+    }
+  ],
+  "alexandria_categories": {
+    "agriculture": 33,
+    "ai-models": 135,
+    "apps": 123,
+    "automotive": 21,
+    "community": 49,
+    "companies": 1319,
+    "developer": 24,
+    "digital-intelligence": 13,
+    "education": 113,
+    "energy": 16,
+    "entertainment": 209,
+    "finance": 780,
+    "game-development": 27,
+    "government": 1837,
+    "health": 197,
+    "healthcare": 37,
+    "jobs": 208,
+    "knowledge": 7,
+    "life-sciences": 196,
+    "marketing": 261,
+    "music": 17,
+    "news": 271,
+    "other": 63,
+    "people": 458,
+    "places": 325,
+    "podcasts": 121,
+    "political-science": 20,
+    "real-estate": 288,
+    "research": 33,
+    "restaurants": 117,
+    "shopping": 1053,
+    "social": 286,
+    "software": 200,
+    "sports": 259,
+    "travel": 293
+  },
+  "alexandria_cross_category_pairs": 2744,
+  "alexandria_endpoint_ids_in_multiple_categories": 2744,
+  "treg_blank_reference_with_catalog_page": 1085,
+  "notes": [
+    "api_reference is a link the catalog already published. Blank means that catalog did not publish one.",
+    "Treg rows without a vendor docs_url still have catalog_url, the treg.to catalog page.",
+    "Orthogonal api_reference comes from mono llms.txt docs lines. A pay URL that is an OpenAPI path wins. Otherwise method plus a unique path suffix. Ambiguous suffixes stay blank. Operations with no docs line stay blank.",
+    "Monid rows are the public connector repo (768 endpoint.ts files), not the hosted catalog. Hosted-only tools are absent. Nine connector files publish no docs URL. Kling 2.5 Turbo image-to-video is the concatenated docsUrl from that file.",
+    "Alexandria api_reference is the library contract path. One row per contract file. The same provider and capability filed under two categories is kept twice. /library/skills (253 workflow files) is excluded. game-development, healthcare, and political-science are included.",
+    "Catalogue version 8707898b3b72fc47291c0a8f74c884165b3885e138b26d20c524c1e1a597d0b1.",
+    "Schemas: each row's input_schema, output_schema, and output_example come only from the document that catalog already published for that row. Null means that document had none. output_example is a captured example, not a JSON Schema. schema_match was not set. Orthogonal response bodies in the OpenAPI file are empty, so those output_schema cells stay null. Alexandria input_schema and output_example come from https://alexandria.firecrawl.dev/agents/providers/{slug}/openapi.json: the call under request shape, the request_fields list, and response_example. response_fields was empty, so output_schema stays null. A shell example is stored with shell true and is not filled from the library Markdown."
+  ],
+  "schema_columns": [
+    "input_schema",
+    "output_schema",
+    "output_example"
+  ],
+  "schema_coverage": {
+    "treg": {
+      "rows": 4294,
+      "input_schema": 4071,
+      "output_schema": 0,
+      "output_example": 2688,
+      "no_schema": 149
+    },
+    "orthogonal": {
+      "rows": 1860,
+      "input_schema": 1775,
+      "output_schema": 0,
+      "output_example": 0,
+      "no_schema": 85
+    },
+    "monid": {
+      "rows": 768,
+      "input_schema": 763,
+      "output_schema": 37,
+      "output_example": 0,
+      "no_schema": 5
+    },
+    "alexandria": {
+      "rows": 9409,
+      "input_schema": 9041,
+      "output_schema": 0,
+      "output_example": 9041,
+      "shell_examples": 151,
+      "no_schema": 368
+    }
+  },
+  "schema_unmatched": {
+    "treg_detail_error": 76,
+    "alexandria_openapi_unmatched_rows": 368,
+    "alexandria_openapi_missing_providers": 40,
+    "alexandria_openapi_http_404_rows": 367,
+    "alexandria_openapi_http_404_providers": 40,
+    "alexandria_openapi_http_403_rows": 0,
+    "alexandria_openapi_http_403_providers": 0,
+    "alexandria_capability_not_in_openapi": 1
+  },
+  "alexandria_openapi_retry": {
+    "date": "2026-12-09",
+    "retried_providers": 112,
+    "was_403_now_200": 72,
+    "was_403_now_404": 8,
+    "was_404_still_404": 32,
+    "rows_filled": 459,
+    "method": "one request at a time, 1.5 s apart; no request needed a second attempt. Every 403 cleared or became a 404, which fits rate limiting during the first batch.",
+    "extraction": "Same rule as the first pass, checked by rebuilding all 8,582 existing cells from the cached files with zero differences. A file with one capability (no oneOf) takes call.options from the request_fields example strings; a oneOf file takes typed examples from that capability branch, only for properties that carry an example.",
+    "not_found_providers": [
+      "adstransparency-google-com",
+      "airbnb-com",
+      "amazon-com",
+      "amazon-in",
+      "autotrader-com",
+      "bhphotovideo-com",
+      "booking-com",
+      "branding",
+      "cftc",
+      "classpass-com",
+      "costco-com",
+      "craigslist-org",
+      "ebay-com",
+      "expedia-co-uk",
+      "expedia-com",
+      "finance-yahoo-com",
+      "flights-google-com",
+      "fred",
+      "hertz-com",
+      "homedepot-com",
+      "ihg-com",
+      "indeed-com",
+      "jobs-apple-com",
+      "lowes-com",
+      "mobile-de",
+      "pricing-us-east-1-amazonaws-com",
+      "redfin-com",
+      "rei-com",
+      "resy-com",
+      "rightmove-co-uk",
+      "ritzcarlton-com",
+      "rtings-com",
+      "semanticscholar-org",
+      "tickpick-com",
+      "treasury-fiscal-data",
+      "ubereats-com",
+      "x-com",
+      "youtube",
+      "youtube-com",
+      "zillow-com"
+    ]
+  }
+}

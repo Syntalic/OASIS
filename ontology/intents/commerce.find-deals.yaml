@@ -29,7 +29,3 @@ facets:
   domain: commerce
   action: search
   freshness: realtime
-links:
-  - type: sibling_of
-    to: commerce.price_drop_alert
-    note: same pricing-intel family, differs by purpose (surface category deals vs monitor one SKU for drops)

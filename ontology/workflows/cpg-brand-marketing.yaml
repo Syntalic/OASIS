@@ -1,0 +1,27 @@
+id: workflow.cpg_brand_marketing
+goal: Plan marketing for a consumer brand — its share of social conversation, the creators and tactics that drive its category, and the ads and search keywords rivals use
+shape: fanout
+aliases:
+  - marketing plan for a consumer brand from category data
+  - share of voice and creator strategy for a cpg brand
+  - which creators and tactics drive our product category
+  - competitor ads and influencer landscape for a snack brand
+  - plan an influencer and paid social campaign for a beverage brand
+  - how do rival brands in our category market themselves
+  - marketing audit for a consumer packaged goods brand
+  - our share of social conversation versus competitors and what to do about it
+steps:
+  - intent: social.social_data
+    do: Get each brand's share of social conversation in a product category and how it is moving
+  - intent: social.influencer_search
+    do: Rank the creators who post most about a product category
+  - intent: social.social_data
+    do: List the marketing tactics creators describe brands in a product category using
+    tip: Tactics are filed under the shelf a brand sits on. If a narrow shelf has none, ask its parent shelf.
+  - intent: social.ad_library
+    do: List the ads a competing brand is running on Facebook and Instagram
+  - intent: web.seo_data
+    do: Find the search keywords a competitor's website ranks for
+    optional: true
+    tip: Keyword reports are often billed per row returned. Set the row limit to the rows you need.
+produces: A marketing plan — the brand's share of conversation against its rivals, the creators worth working with, the tactics that work in the category, rivals' ads and search keywords, and the recommended moves. The agent writes the plan.

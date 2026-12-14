@@ -41,30 +41,6 @@ bindings:
         in: query
         path: domain
 
-  # blockchain.token_security — address → CryptoAsset.contract
-  - origin: https://x402.ottoai.services
-    method: GET
-    path: /token-security
-    capabilities:
-      - blockchain.token_security
-    field_maps:
-      - entity: CryptoAsset
-        property: contract
-        in: query
-        path: address
-
-  # blockchain.token_security — token_address on the current top-1
-  - origin: https://x402.agentutility.ai
-    method: POST
-    path: /token-risk-score
-    capabilities:
-      - blockchain.token_security
-    field_maps:
-      - entity: CryptoAsset
-        property: contract
-        in: body
-        path: token_address
-
   # gov.lei_lookup — pure LEI validator (prefer this for "validate LEI" queries;
   # do not map lei-hierarchy — that path is ownership-graph, not validation).
   - origin: https://2s.io

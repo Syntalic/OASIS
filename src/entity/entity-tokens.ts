@@ -38,6 +38,7 @@ export const BASE_ENTITY_INPUT_TOKENS: Record<string, string[]> = {
   Document: ["document", "documentnumber", "file", "pdf", "doc", "documenttype"],
   Image: ["image", "image_url", "imageurl", "base64", "photo", "img"],
   AudioClip: ["audio", "audio_url", "voice", "speech", "sound"],
+  VideoClip: ["video", "video_url", "clip", "mp4", "duration"],
   Text: ["text", "input", "content", "transcript", "body"],
   Contact: ["to", "email", "phone", "recipient", "contact", "number"],
   Mailbox: ["inbox", "mailbox", "from"],

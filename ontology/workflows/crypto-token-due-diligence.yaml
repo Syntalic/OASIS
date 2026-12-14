@@ -1,5 +1,5 @@
 id: workflow.crypto_token_due_diligence
-goal: Decide whether to buy a crypto token — safety, fundamentals, and market in one pass
+goal: Decide whether to buy a crypto token — contract safety, fundamentals, sentiment and price in one pass
 shape: fanout
 aliases:
   - is this token safe to buy
@@ -15,14 +15,14 @@ aliases:
   - evaluate a token before investing — safety, tokenomics, liquidity
   - someone shilled me a coin, help me decide if it is real
 steps:
-  - intent: blockchain.token_security
-    do: Scan the contract for honeypot / rug / mint / tax risk
-    gate: if risk is high, stop — do not proceed to a buy
   - intent: blockchain.token_research
-    do: Pull the due-diligence dossier — tokenomics, holders, project fundamentals
+    do: Check a token contract for honeypot, rug-pull and scam risk
+    gate: if the check flags honeypot or rug risk, stop — do not proceed to a buy
+  - intent: blockchain.token_research
+    do: Get a token's fundamentals such as supply, holders, liquidity and project details
   - intent: blockchain.market_intel
-    do: Add market sentiment and momentum context
+    do: Get the market sentiment and social buzz around a crypto token
     optional: true
   - intent: blockchain.spot_price
-    do: Fetch the current spot price to size the entry
-produces: A synthesized buy / avoid decision — the agent combines the four step outputs; OASIS does not execute or pay.
+    do: Get a crypto token's current price
+produces: A synthesized buy / avoid decision — the agent combines the step outputs; OASIS does not execute or pay.

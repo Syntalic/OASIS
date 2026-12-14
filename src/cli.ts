@@ -3,7 +3,6 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Command } from "commander";
-import { runIngest } from "./ingest/discover.js";
 import { curatedCapabilitiesForSearch } from "./search/curated-search.js";
 import { endpointId } from "./core/id.js";
 import { defaultLanceDir, buildLanceIndex } from "./embed/lance-index.js";
@@ -306,17 +305,24 @@ program
 
 program
   .command("ingest")
-  .description("Federated discovery + enrichment + gate → dist/index.json (pre-binding)")
+  .description("Catalog listings (Treg, Orthogonal, Monid, Alexandria) → dist/index.json (pre-binding). --crawl runs the old federated crawl instead.")
   .option("-o, --output <dir>", "Output directory", path.join(PACKAGE_ROOT, "dist"))
+  .option("--catalogs <dir>", "Research tables to read the catalogs from", path.join(PACKAGE_ROOT, ".oasis-research"))
+  .option("--crawl", "Use the federated crawl (CDP Bazaar, mpp.dev, pay.sh, x402scan) instead of the catalogs")
   .option("--snapshot <file>", "Rebuild from a saved merged-record snapshot (skip the network crawl) — re-gates + writes the bundle")
   .option("--bazaar-max-pages <n>", "Limit Bazaar pages (debug)")
   .option("--enrich-limit <n>", "Limit origins enriched (debug)")
   .option("--concurrency <n>", "Enrichment concurrency", "16")
   .action(async (opts) => {
+    // Loaded here, not at the top: ingest imports the npm `undici` (src/ingest/net-guard.ts), which
+    // installs its own global dispatcher on import. Under Node 26 Node's built-in fetch then returns
+    // gzip bodies undecoded, which broke `embed` (gemini) and every other command's fetch.
+    const { runIngest } = await import("./ingest/discover.js");
     const bundle = await runIngest({
       outputDir: opts.output,
       builtAt: new Date().toISOString(),
       snapshotPath: opts.snapshot,
+      catalogsDir: opts.crawl || opts.snapshot ? undefined : opts.catalogs,
       bazaarMaxPages: opts.bazaarMaxPages ? Number(opts.bazaarMaxPages) : undefined,
       enrichLimit: opts.enrichLimit ? Number(opts.enrichLimit) : undefined,
       enrichConcurrency: Number(opts.concurrency),

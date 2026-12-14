@@ -1,0 +1,22 @@
+id: workflow.creator_vetting
+goal: Vet an influencer before a sponsorship deal — profile stats, recent posts and engagement, audience quality, and a contact email
+shape: fanout
+aliases:
+  - vet an influencer before we sponsor them
+  - is this creator worth partnering with
+  - check an instagram influencer for fake followers and engagement
+  - influencer due diligence for a brand deal
+  - evaluate a tiktok creator for a paid collab and get their email
+  - should we work with this youtuber
+  - audit a creator's audience before an influencer campaign
+steps:
+  - intent: social.social_data
+    do: Get a social media creator's profile stats such as followers, posts and engagement rate
+  - intent: social.social_data
+    do: List a creator's recent posts or videos with views, likes and comments
+  - intent: social.influencer_search
+    do: Check a creator's audience quality, including fake followers and audience demographics
+  - intent: identity.person_search
+    do: Find the business contact email of a social media creator
+    optional: true
+produces: A sponsor / pass recommendation on the creator — reach, real engagement, audience quality, and how to reach them. The agent judges fit.

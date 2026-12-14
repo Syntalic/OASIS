@@ -1,0 +1,19 @@
+id: workflow.name_availability
+goal: Check whether a business or product name is free to use — domain availability, trademark conflicts, and company-register name checks
+shape: fanout
+aliases:
+  - is this startup name taken
+  - check if a brand name is available
+  - can I use this name for my company
+  - name check for a new product, domains and trademarks
+  - is the name free, the .com and the trademark
+  - clear a business name before I register it
+steps:
+  - intent: devtools.whois_lookup
+    do: Check whether domain names are available to register
+  - intent: gov.ip_registry
+    do: Search registered trademarks for a name
+  - intent: gov.business_registry
+    do: Check whether a company name is available in a business register
+    optional: true
+produces: A clear / risky / taken verdict on the name — free domains, conflicting trademarks, and existing companies. The agent weighs the conflicts.

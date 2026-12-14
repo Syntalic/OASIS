@@ -20,7 +20,7 @@ flowchart LR
   end
 
   subgraph oasis["OASIS index (dist/)"]
-    CAP["capabilities.json<br/>111 curated intents"]
+    CAP["capabilities.json<br/>104 curated intents"]
     EP["endpoints.json<br/>~19k gated endpoints"]
     IDX["index.json<br/>full bundle"]
   end
@@ -59,31 +59,35 @@ flowchart LR
 
 ## Index build pipeline
 
-The production build is `pnpm build` = **`capindex ingest`** (federate registries → enrich each origin's `/openapi.json` → quality gate → `dist/index.json`) followed by **`enrich-facets`** (semantic endpoint→intent binding + `satisfies[]` materialization).
+The production build is `pnpm build` = **`capindex ingest`** (read the four curated catalogs from the research tables in `.oasis-research/`, plus the published specs of providers that sell their calls themselves in `.oasis-research/providers/` → one record per listing → `dist/index.json`) followed by **`enrich-facets`** (semantic endpoint→intent binding, the seeded categories applied over it, + `satisfies[]` materialization). `capindex ingest --crawl` keeps the old federated crawl (CDP x402 Bazaar, mpp.dev, pay.sh, x402scan, each origin's `/openapi.json`, then the quality gate).
 
 ```mermaid
 flowchart TB
-  subgraph discovery["Discovery — federate registries (ingest/discover.ts)"]
-    BZ["CDP x402 Bazaar<br/>/x402/discovery/resources"]
-    MC["mpp.dev<br/>/api/services"]
-    PSH["pay.sh<br/>/api/catalog"]
-    X4["x402scan origins"]
+  subgraph catalogs["Sources — four curated catalogs of paid APIs"]
+    TR["Treg<br/>treg.to/call/&lt;id&gt;"]
+    OR["Orthogonal<br/>mono.orthogonal.com/pay/…"]
+    MO["Monid<br/>monid run -p -e"]
+    AX["Alexandria<br/>alexandria_library_read"]
   end
 
-  subgraph enrich["Per-origin enrichment"]
-    OJ["fetch {origin}/openapi.json"]
-    OP["openapi-parser.ts<br/>paths, summaries,<br/>x-payment-info.offers · x-service-info · 402"]
-    ID["origin-aliases.ts + id.ts<br/>sha256(origin|method|path)"]
+  subgraph direct["Direct providers"]
+    DP["providers.json + a saved OpenAPI spec<br/>x-payment-info per operation"]
   end
 
-  subgraph gate["Quality gate (quality-gate.ts)"]
-    G["pass / drop<br/>drop: stub · meta · content-free · thin (under 5 fields)"]
-    CS["+ completeness score + ranking flags"]
+  subgraph research[".oasis-research/ (committed tables)"]
+    RT["listings · vendors · prices in USD<br/>calls across catalogs · default per call<br/>categories from the job table and Jev"]
+  end
+
+  subgraph ingest["ingest/catalogs.ts"]
+    REC["one EndpointRecord per listing<br/>catalog · vendor · call_id · price<br/>how to call · paid_from · default"]
+    PR["ingest/providers.ts<br/>each paid operation → catalog 'direct'"]
+    ID["id.ts<br/>sha256(origin|method|path)"]
   end
 
   subgraph bind["Semantic bind (enrich-facets.ts)"]
     EM["embed endpoints + curated intents<br/>gemini-embedding-001"]
     BE["bind-endpoints.ts<br/>dense floor + strong-sparse promotion"]
+    SD["catalog-seeds.ts<br/>job-table / Jev categories override"]
     MAT["materialize-satisfies.ts<br/>satisfies[] per intent"]
   end
 
@@ -91,19 +95,19 @@ flowchart TB
     IJ["index.json<br/>(+ endpoints / capabilities)"]
   end
 
-  BZ --> OJ
-  MC --> OJ
-  PSH --> OJ
-  X4 --> OJ
-  OJ --> OP --> ID --> G
-  G --> CS
-  CS --> EM --> BE --> MAT --> IJ
+  TR --> RT
+  OR --> RT
+  MO --> RT
+  AX --> RT
+  RT --> REC --> ID
+  DP --> PR --> ID
+  ID --> EM --> BE --> SD --> MAT --> IJ
 ```
 
 **Key design choices**
 
-- **Origin-centric IDs** — `sha256(origin|method|path)`; no vendor-specific ID logic.
-- **Ingest, don't own** — federate public registries (CDP x402 Bazaar, mpp.dev, pay.sh, x402scan), enrich each origin's `/openapi.json`, publish a neutral `dist/`.
+- **Origin-centric IDs** — `sha256(origin|method|path)`; no vendor-specific ID logic. For Monid and Alexandria listings the origin and path are an identity (`https://monid.ai/<provider><endpoint>`, `https://alexandria.firecrawl.dev/<provider>/<capability>`), not a URL; the record's `catalog.call` says how to place the call.
+- **Ingest, don't own** — index what four curated catalogs sell (Treg, Orthogonal, Monid, Alexandria), keep every listing, and say for each which catalog sells it, at what price, which is the default for its call, and how it is paid (wallet over x402/MPP, a catalog account, or credits). A provider that sells its own calls joins as catalog `direct`: its saved spec's priced operations become listings with the provider's own URL, paid from a wallet. Publish a neutral `dist/`.
 - **One discovery standard** — parse the `draft-payment-discovery-00` shape (`x-payment-info.offers`, `x-service-info`, a required `402`); x402 and MPP are the same standard, validated against the Appendix C/D JSON Schemas in `spec/`.
 - **Quality gate at ingestion** — drop stubs, meta paths, content-free boilerplate, and too-thin records before they enter the index; keep a completeness score + ranking flags. What authors should do to pass it: [docs/authoring-openapi-specs.md](docs/authoring-openapi-specs.md).
 - **OpenAPI is source of truth** — index holds summaries and payment facets, not full schemas.
@@ -129,7 +133,7 @@ flowchart TB
   subgraph vector["Vector search (optional, --hybrid)"]
     EMB["embed/embedder.ts<br/>text embeddings"]
     LANCE["embed/lance-index.ts<br/>LanceDB table"]
-    VEC["Vector nearest-neighbors<br/>111 curated intents"]
+    VEC["Vector nearest-neighbors<br/>104 curated intents"]
   end
 
   subgraph fusion["Hybrid fusion (search-hybrid.ts)"]
@@ -230,6 +234,18 @@ absent from the arm) is still fully rescued.
 
 ---
 
+## Workflow recipes and the health sidecar
+
+A recipe (`ontology/workflows/*.yaml`) is a plan for a goal that takes several calls. `build:workflows` runs
+discover on each step's `do` text and keeps the calls Jev judges to do it, in `dist/workflows.json`. At serve
+time `oasis_discover` matches the request to a recipe (Jev over the nearest three, or a cosine gate without a
+key) and returns it in `recommended_workflows`, each step with its best call for this request and up to two
+alternatives. `build:health` writes `dist/endpoint-health.json`: hosts an unpaid probe found dead, plus
+listings that live recipe runs (`eval/workflows/live-outcomes.json`) found dead or refusing a wallet. Dead
+listings are dropped; wallet-refused ones rank last. Details: [docs/workflows.md](docs/workflows.md).
+
+---
+
 ## Evaluation harness
 
 Benchmarks measure whether `search → resolve` finds the right paid API for natural-language queries.
@@ -271,9 +287,10 @@ flowchart LR
 ```
 spec/                  JSON schemas + traversal protocol
 ontology/intents/      Curated capability definitions (YAML)
+ontology/workflows/    Recipes: multi-call plans returned as recommended_workflows (YAML)
 src/                   Indexer, CLI, search, embed, eval, validate (TypeScript)
 dist/                  Built artifacts (endpoints, capabilities, index)
-eval/                  Benchmark query sets
+eval/                  Benchmark query sets; eval/workflows/ holds the recipe battery and live-run outcomes
 mcp/                   Reference MCP server (oasis_discover + contribution tools), agent probe, A/B harness
 docs/                  Benchmarks, scaling thesis, contribution guide
 ```

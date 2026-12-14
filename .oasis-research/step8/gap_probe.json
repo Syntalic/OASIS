@@ -1,0 +1,509 @@
+{
+ "ai.document_extract": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 0,
+  "by_catalog": {},
+  "examples": []
+ },
+ "ai.embeddings": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 5,
+  "by_catalog": {
+   "monid": 1,
+   "alexandria": 4
+  },
+  "examples": [
+   "monid|octen#embedding",
+   "alexandria|ollama-com#models/layer_metadata",
+   "alexandria|ollama-com#models/search_models",
+   "alexandria|hirebase#resumes/embed"
+  ]
+ },
+ "ai.llm_complete": {
+  "job_table_offers_it": true,
+  "job_less_calls_matching": 24,
+  "by_catalog": {
+   "treg": 12,
+   "orthogonal": 8,
+   "monid": 2,
+   "alexandria": 2
+  },
+  "examples": [
+   "treg|dataforseo.x.ai-optimization-llm-mentions-cross-aggregated-metrics-live",
+   "treg|dataforseo.x.ai-optimization-llm-mentions-search-live",
+   "treg|dataforseo.x.ai-optimization-llm-mentions-aggregated-metrics-live",
+   "treg|dataforseo.x.ai-optimization-llm-mentions-top-pages-live"
+  ]
+ },
+ "ai.ocr": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 2,
+  "by_catalog": {
+   "alexandria": 2
+  },
+  "examples": [
+   "alexandria|archive-org#audio-assets/search_text",
+   "alexandria|fda-gov#records/complete_response_letter"
+  ]
+ },
+ "ai.speech_to_text": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 4,
+  "by_catalog": {
+   "treg": 1,
+   "orthogonal": 3
+  },
+  "examples": [
+   "treg|scrapecreators.x.v2-instagram-media-transcript",
+   "orthogonal|anyapi_POST__v1_run_tiktok_video_transcript_full",
+   "orthogonal|allmodels_POST__oai_audio_transcriptions",
+   "orthogonal|allmodels_POST__el_v1_speech_to_text"
+  ]
+ },
+ "ai.translate_text": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 13,
+  "by_catalog": {
+   "treg": 2,
+   "monid": 1,
+   "alexandria": 10
+  },
+  "examples": [
+   "treg|tikhub.x.instagram-v3-translate-comment",
+   "treg|tikhub.x.tiktok-app-v3-fetch-content-translate",
+   "monid|opoint#suggest",
+   "alexandria|bible-api-com#bible/get_passage"
+  ]
+ },
+ "blockchain.defi_analytics": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 34,
+  "by_catalog": {
+   "orthogonal": 11,
+   "alexandria": 23
+  },
+  "examples": [
+   "orthogonal|surf_GET__gateway_v1_smart_money_kol_holdings",
+   "orthogonal|surf_GET__gateway_v1_project_defi_ranking",
+   "orthogonal|surf_GET__gateway_v1_wallet_protocols",
+   "orthogonal|surf_GET__gateway_v1_onchain_yield_ranking"
+  ]
+ },
+ "blockchain.derivatives": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 35,
+  "by_catalog": {
+   "orthogonal": 11,
+   "alexandria": 24
+  },
+  "examples": [
+   "orthogonal|surf_GET__gateway_v1_market_liquidation_chart",
+   "orthogonal|surf_GET__gateway_v1_exchange_perp",
+   "orthogonal|surf_GET__gateway_v1_hyperliquid_positions",
+   "orthogonal|surf_GET__gateway_v1_market_futures"
+  ]
+ },
+ "blockchain.onchain_analytics": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 35,
+  "by_catalog": {
+   "orthogonal": 26,
+   "monid": 6,
+   "alexandria": 3
+  },
+  "examples": [
+   "orthogonal|surf_GET__gateway_v1_smart_money_kol_ranking",
+   "orthogonal|surf_POST__gateway_v1_onchain_sql",
+   "orthogonal|surf_GET__gateway_v1_smart_money_kol_history",
+   "orthogonal|surf_GET__gateway_v1_smart_money_kol_activity"
+  ]
+ },
+ "blockchain.rpc": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 8,
+  "by_catalog": {
+   "treg": 1,
+   "orthogonal": 1,
+   "alexandria": 6
+  },
+  "examples": [
+   "treg|youtube.x.youtube-youtube-v3-livechat-messages-stream",
+   "orthogonal|surf_GET__gateway_v1_onchain_gas_price",
+   "alexandria|pypi-org#packages/changelog",
+   "alexandria|pypi-org#packages/user_projects"
+  ]
+ },
+ "blockchain.token_balance": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 0,
+  "by_catalog": {},
+  "examples": []
+ },
+ "comms.send_email": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 2,
+  "by_catalog": {
+   "orthogonal": 2
+  },
+  "examples": [
+   "orthogonal|bytemine_POST__fraud_check",
+   "orthogonal|agentmail_POST__v0_inboxes_inbox_id_messages_send"
+  ]
+ },
+ "comms.send_sms": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 8,
+  "by_catalog": {
+   "orthogonal": 2,
+   "monid": 2,
+   "alexandria": 4
+  },
+  "examples": [
+   "orthogonal|agentphone_POST__v1_messages",
+   "orthogonal|agentphone_GET__v1_agents_agentId_conversations",
+   "monid|saperly#inbound-messages",
+   "monid|saperly#send-messages"
+  ]
+ },
+ "data.country_lookup": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 2,
+  "by_catalog": {
+   "alexandria": 2
+  },
+  "examples": [
+   "alexandria|nager-at#holidays/country_info",
+   "alexandria|travel-state-gov#travel-advisories/country_information"
+  ]
+ },
+ "data.holidays_lookup": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 2,
+  "by_catalog": {
+   "alexandria": 2
+  },
+  "examples": [
+   "alexandria|nager-at#holidays/available_countries",
+   "alexandria|nager-at#holidays/public_holidays"
+  ]
+ },
+ "data.natural_hazards": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 16,
+  "by_catalog": {
+   "alexandria": 16
+  },
+  "examples": [
+   "alexandria|sdmdataaccess-nrcs-usda-gov#soils/soil_map_unit",
+   "alexandria|eonet-gsfc-nasa-gov#natural-events/list_categories",
+   "alexandria|eonet-gsfc-nasa-gov#natural-events/list_events",
+   "alexandria|data-nifc-opendata-arcgis-com#wildfire-incidents-perimeters/active_fires_near_geometry"
+  ]
+ },
+ "data.weather_forecast": {
+  "job_table_offers_it": true,
+  "job_less_calls_matching": 65,
+  "by_catalog": {
+   "treg": 1,
+   "alexandria": 64
+  },
+  "examples": [
+   "treg|dataforseo.x.keywords-data-google-ads-ad-traffic-by-keywords-live",
+   "alexandria|api-weather-gc-ca#weather/air_quality",
+   "alexandria|api-weather-gc-ca#weather/city_weather",
+   "alexandria|api-weather-gc-ca#weather/climate_daily"
+  ]
+ },
+ "devtools.cve_lookup": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 67,
+  "by_catalog": {
+   "alexandria": 67
+  },
+  "examples": [
+   "alexandria|deps-dev#packages/advisory",
+   "alexandria|github-com#repositories/advisory",
+   "alexandria|github-com#repositories/search_advisories",
+   "alexandria|cisa-gov#vulnerabilities/ics_advisory"
+  ]
+ },
+ "devtools.ip_lookup": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 4,
+  "by_catalog": {
+   "orthogonal": 2,
+   "monid": 1,
+   "alexandria": 1
+  },
+  "examples": [
+   "orthogonal|peopledatalabs_GET__v5_ip_enrich",
+   "orthogonal|ip_intelligence_GET__v1",
+   "monid|dataforseo#backlinks-referring-networks",
+   "alexandria|flag-wars-fandom-com#game-wiki/history"
+  ]
+ },
+ "devtools.threat_intel": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 6,
+  "by_catalog": {
+   "alexandria": 6
+  },
+  "examples": [
+   "alexandria|aptoide-com#apps/app",
+   "alexandria|aptoide-com#apps/versions",
+   "alexandria|github-com#repositories/advisory",
+   "alexandria|github-com#repositories/malware_advisories"
+  ]
+ },
+ "devtools.tls_inspect": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 0,
+  "by_catalog": {},
+  "examples": []
+ },
+ "devtools.whois_lookup": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 14,
+  "by_catalog": {
+   "treg": 1,
+   "monid": 1,
+   "alexandria": 12
+  },
+  "examples": [
+   "treg|dataforseo.x.domain-analytics-whois-overview-live",
+   "monid|dataforseo#domain-whois-filters",
+   "alexandria|dns-google#dns-records/resolve",
+   "alexandria|dns-google#dns-records/resolve_all"
+  ]
+ },
+ "finance.equity_research": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 4,
+  "by_catalog": {
+   "alexandria": 4
+  },
+  "examples": [
+   "alexandria|benzinga#calendar/consensus-ratings",
+   "alexandria|benzinga#calendar/ratings-firms",
+   "alexandria|benzinga#calendar/ratings",
+   "alexandria|quiverquant-com#congress-and-insider-trading/stock_analyst_targets"
+  ]
+ },
+ "finance.trading_signals": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 0,
+  "by_catalog": {},
+  "examples": []
+ },
+ "gov.compliance_screen": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 49,
+  "by_catalog": {
+   "orthogonal": 1,
+   "alexandria": 48
+  },
+  "examples": [
+   "orthogonal|didit_POST__v3_aml",
+   "alexandria|pypi-org#packages/files",
+   "alexandria|pypi-org#packages/provenance",
+   "alexandria|data-trade-gov#sanctions/records_get"
+  ]
+ },
+ "gov.ip_registry": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 29,
+  "by_catalog": {
+   "treg": 1,
+   "orthogonal": 1,
+   "alexandria": 27
+  },
+  "examples": [
+   "treg|anyapi.google.patents",
+   "orthogonal|litescrape_GET__api_google_patents",
+   "alexandria|branddb-wipo-int#intellectual-property/get_trademark",
+   "alexandria|branddb-wipo-int#intellectual-property/search_trademarks"
+  ]
+ },
+ "gov.lei_lookup": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 10,
+  "by_catalog": {
+   "alexandria": 10
+  },
+  "examples": [
+   "alexandria|filings-xbrl-org#filings/filings",
+   "alexandria|firecrawl-gleif#entities/get",
+   "alexandria|gleif-org#entities/by_registration",
+   "alexandria|gleif-org#entities/direct_children"
+  ]
+ },
+ "gov.records": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 13,
+  "by_catalog": {
+   "alexandria": 13
+  },
+  "examples": [
+   "alexandria|alternativeto-net#apps/get_software",
+   "alexandria|brevets-patents-ic-gc-ca#intellectual-property/get_patent",
+   "alexandria|brighttalk-com#webinars/channel",
+   "alexandria|brighttalk-com#webinars/webcast"
+  ]
+ },
+ "gov.regulatory": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 68,
+  "by_catalog": {
+   "monid": 4,
+   "alexandria": 64
+  },
+  "examples": [
+   "monid|vaquill#search",
+   "monid|vaquill#section",
+   "monid|vaquill#section-body",
+   "monid|vaquill#sections"
+  ]
+ },
+ "gov.spending": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 82,
+  "by_catalog": {
+   "alexandria": 82
+  },
+  "examples": [
+   "alexandria|apps-fcc-gov#equipment-authorizations/get_application_grant",
+   "alexandria|apps-fcc-gov#equipment-authorizations/lookup_fcc_id",
+   "alexandria|canadabuys-canada-ca#public-tenders/search_awards",
+   "alexandria|comprasmx-buengobierno-gob-mx#public-tenders/search_procedures"
+  ]
+ },
+ "maps.directions": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 8,
+  "by_catalog": {
+   "orthogonal": 1,
+   "monid": 1,
+   "alexandria": 6
+  },
+  "examples": [
+   "orthogonal|fiber_POST__v1_talent_flow_rivals",
+   "monid|apify#google-maps-directions-api",
+   "alexandria|firecrawl-maps#businesses/directions",
+   "alexandria|prioritypass-com#airport-lounges/get_lounge"
+  ]
+ },
+ "maps.geocode": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 24,
+  "by_catalog": {
+   "orthogonal": 1,
+   "alexandria": 23
+  },
+  "examples": [
+   "orthogonal|aviato_GET__geocoder_search",
+   "alexandria|open-meteo-com#weather/geocode",
+   "alexandria|kenworth-com#trucks/search_dealers",
+   "alexandria|palfinger-com#products/find_dealers"
+  ]
+ },
+ "maps.timezone": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 35,
+  "by_catalog": {
+   "treg": 1,
+   "orthogonal": 3,
+   "alexandria": 31
+  },
+  "examples": [
+   "treg|meta-ads.x.account",
+   "orthogonal|fiber_GET__v1_enums_time_zones",
+   "orthogonal|timezone_GET__v1_current_time",
+   "orthogonal|timezone_GET__v1_convert_time"
+  ]
+ },
+ "media.book_lookup": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 22,
+  "by_catalog": {
+   "alexandria": 22
+  },
+  "examples": [
+   "alexandria|ieeexplore-ieee-org#articles/search_articles",
+   "alexandria|archive-org#audio-assets/get_text",
+   "alexandria|gutenberg-gutendex-com#book-catalog/get_book",
+   "alexandria|gutenberg-gutendex-com#book-catalog/search_books"
+  ]
+ },
+ "media.sports_scores": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 104,
+  "by_catalog": {
+   "orthogonal": 4,
+   "monid": 1,
+   "alexandria": 99
+  },
+  "examples": [
+   "orthogonal|peopledatalabs_GET__v5_person_identify",
+   "orthogonal|influencers_club_GET__public_v1_discovery_classifier_audience_brand_categories_",
+   "orthogonal|tako_GET__v1_tako_tools_description",
+   "orthogonal|tako_POST__v1_knowledge_search"
+  ]
+ },
+ "realestate.property_records": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 28,
+  "by_catalog": {
+   "orthogonal": 2,
+   "alexandria": 26
+  },
+  "examples": [
+   "orthogonal|anyapi_POST__v1_run_property_records_enformion",
+   "orthogonal|anyapi_POST__v1_run_realtor_search",
+   "alexandria|data-cityofnewyork-us#property-records/acris_document",
+   "alexandria|data-cityofnewyork-us#property-records/acris_documents"
+  ]
+ },
+ "science.scientific_lookup": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 45,
+  "by_catalog": {
+   "alexandria": 45
+  },
+  "examples": [
+   "alexandria|ebi-ac-uk-chembl#bioactive-molecules/get_target",
+   "alexandria|ebi-ac-uk-chembl#bioactive-molecules/search_targets",
+   "alexandria|fda-gov#biologics/cell_gene_therapies",
+   "alexandria|alphafold-ebi-ac-uk#interactions/complexes"
+  ]
+ },
+ "travel.aviation": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 88,
+  "by_catalog": {
+   "orthogonal": 8,
+   "monid": 4,
+   "alexandria": 76
+  },
+  "examples": [
+   "orthogonal|litescrape_GET__api_google_flights",
+   "orthogonal|anyapi_POST__v1_run_google_flights_search",
+   "orthogonal|anyapi_POST__v1_run_google_flights_calendar",
+   "orthogonal|fiber_GET__v1_enums_flight_regions"
+  ]
+ },
+ "web.markdown_extract": {
+  "job_table_offers_it": false,
+  "job_less_calls_matching": 69,
+  "by_catalog": {
+   "orthogonal": 7,
+   "monid": 6,
+   "alexandria": 56
+  },
+  "examples": [
+   "orthogonal|surf_GET__gateway_v1_web_fetch",
+   "orthogonal|anyapi_POST__v1_run_github_repository_readme",
+   "orthogonal|tinyfish_fetch_POST__",
+   "orthogonal|serper_scrape_POST__"
+  ]
+ }
+}

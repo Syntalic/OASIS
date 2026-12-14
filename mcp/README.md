@@ -17,7 +17,10 @@ Exposes, backed by the OASIS index:
 - **`oasis_discover(query, finding?, entities?)`** — one call → ranked capabilities + endpoints
   (price/rails inline) + `next_steps`. The primary tool and a superset of the others: cheapest +
   most accurate (see the A/B below). Use this first. Pass `finding` / `entities` on a follow-up
-  call to get cross-domain investigative leads from held identity entities.
+  call to get cross-domain investigative leads from held identity entities. When the request is a
+  goal that takes several calls, the answer also carries `recommended_workflows`: a recipe from
+  `ontology/workflows/`, each step with the call judged best for this request, up to two
+  alternatives, a tip and any gate ([docs/workflows.md](../docs/workflows.md)).
 - `oasis_search(query)` — lower-level classify-only utility → ranked capability intents
 
 > `oasis_find` / `oasis_resolve` / `oasis_next` / `oasis_validate_binding` remain as **deprecated
@@ -55,7 +58,10 @@ OASIS_AUTH_TOKEN=secret PORT=8080 npm run http # require Authorization: Bearer s
 ```
 
 Env: `PORT` (8080), `MCP_PATH` (`/mcp`), `OASIS_AUTH_TOKEN` (if set, required as a bearer
-token), `MCP_JSON_RESPONSE` (`1` = plain JSON, `0` = SSE). Client config once live:
+token), `MCP_JSON_RESPONSE` (`1` = plain JSON, `0` = SSE). With `AI_GATEWAY_API_KEY`, Jev reranks
+the 25 nearest calls and picks the recipe (`OASIS_RERANK=0` turns that off); `OASIS_HEALTH_GATE=0`
+serves listings `dist/endpoint-health.json` marks dead. The recipe switches are listed in
+[docs/workflows.md](../docs/workflows.md#switches). Client config once live:
 
 ```json
 { "mcpServers": { "oasis": { "url": "https://<app>.fly.dev/mcp",

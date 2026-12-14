@@ -14,6 +14,8 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { applyBindings, loadBindings } from "./bind/binding.js";
+import { applyCatalogSeeds } from "./bind/catalog-seeds.js";
+import { providerKeyOf } from "./core/provider-key.js";
 import { applyFacetOverrides, loadFacetOverrides } from "./bind/facet-overrides.js";
 import { deriveEndpointFacets } from "./bind/facets.js";
 import { dedupeMirrors } from "./bind/dedup-endpoints.js";
@@ -104,16 +106,23 @@ export async function enrichFacets(distDir: string): Promise<EnrichResult> {
     // Lower the DENSE floor for sparse intents the global 0.78 floor starves; the
     // sparse-vocabulary floor still guards against binding noise to them.
     floorOverrides: {
-      "commerce.price_drop_alert": 0.75,
       "commerce.find_deals": 0.75,
-      "comms.send_fax": 0.75,
-      "commerce.inflation_tracker": 0.75,
       "commerce.competitive_landscape": 0.75,
     },
   });
   console.error(
     `  hybrid binding: ${bindResult.bound}/${endpoints.length} endpoints → ${bindResult.perIntent.size} curated intents (embedded ${bindResult.embedded}, reused ${bindResult.reused}); ${bindResult.promotedSparse} promoted by strong-sparse; gated ${bindResult.gatedMeta} meta-files + ${bindResult.gatedSparse} below sparse-vocab floor + ${bindResult.gatedMargin} orphaned by margin`,
   );
+
+  // Catalog listings carry categories seeded by the research tables (reviewed job table, Jev):
+  // those override the semantic guess; listings without a seed keep it.
+  const seeds = applyCatalogSeeds(endpoints, new Set(sources.map((s) => s.id)));
+  if (seeds.seeded || seeds.cleared) {
+    console.error(
+      `  catalog seeds: ${seeds.seeded} listings set from the job table / Jev, ${seeds.cleared} cleared (reviewed: no category)` +
+        (seeds.unknown ? `; ${seeds.unknown} unknown ids ignored` : ""),
+    );
+  }
 
   // Hydrate entity-input tokens from vocab properties[] so ranking uses field aliases.
   const { vocab: entityVocabForTokens } = await loadEntityVocabAndSubtypes();
@@ -156,15 +165,18 @@ export async function enrichFacets(distDir: string): Promise<EnrichResult> {
   // flags a generic multi-tool catch-all (2s.io ~54, agentutility ~53); the serve ranker uses it
   // to down-weight such hosts when they have no task-fit to the routed intent (see select-policy
   // breadthPenalty). Computed here so it ships in the index rather than being patched post-build.
-  const hostOf = (origin: string) => origin.replace(/^https?:\/\//, "").split("/")[0];
+  // A provider is the host, or the vendor for a catalog listing (all Treg listings share treg.to).
+  const byRef = new Map(endpoints.map((ep) => [`${ep.origin}|${ep.method}|${ep.path}`, ep]));
+  const providerOfRef = (ref: { origin: string; method: string; path: string }) =>
+    providerKeyOf(byRef.get(`${ref.origin}|${ref.method}|${ref.path}`) ?? { origin: ref.origin });
   const hostIntents = new Map<string, Set<string>>();
   for (const cap of capabilities) {
     for (const ref of cap.satisfies ?? []) {
-      const h = hostOf(ref.origin);
+      const h = providerOfRef(ref);
       (hostIntents.get(h) ?? hostIntents.set(h, new Set()).get(h)!).add(cap.id);
     }
   }
-  for (const ep of endpoints) ep.host_breadth = hostIntents.get(hostOf(ep.origin))?.size ?? 0;
+  for (const ep of endpoints) ep.host_breadth = hostIntents.get(providerKeyOf(ep))?.size ?? 0;
 
   // Recompute stats on the FINAL post-enrich set — ingest wrote them on the raw gated set
   // (pre-dedup/bind), leaving endpoints/origins high and capabilities pinned at 0.

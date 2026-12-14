@@ -1,0 +1,30 @@
+id: workflow.cpg_market_research
+goal: Research a consumer product category before launching into it — its size and price level, which brands lead it, what shoppers talk about, and which products and brands are emerging
+shape: fanout
+aliases:
+  - market research for a consumer product category
+  - size up a grocery category before launching a brand
+  - category landscape for a new cpg product
+  - who leads this product category and what is emerging
+  - is this consumer category crowded or open for a new brand
+  - consumer trends and leading brands in a product category
+  - category analysis before launching a beverage brand
+  - research the market for a new snack product
+steps:
+  - intent: commerce.competitive_landscape
+    do: Get summary statistics for a product category — number of products, median price and range, promotion rate and top brands
+  - intent: commerce.competitive_landscape
+    do: Measure how concentrated a product category is, with each leading brand's share of the shelf
+  - intent: social.social_data
+    do: Show which subcategories and product types are gaining share of social conversation in a category
+    tip: Ask at the parent shelf, such as beverages rather than soda, to compare its subcategories.
+  - intent: social.social_data
+    do: Find emerging brands that creators keep posting about in a product category
+  - intent: social.social_data
+    do: Search Reddit posts about a product category to see what shoppers like and complain about
+    optional: true
+  - intent: web.seo_data
+    do: Get monthly search volume and trend for keywords about a product category
+    optional: true
+    tip: Send the category terms and the rival brand names in one call. Volume calls often cost the same for one keyword or a thousand.
+produces: A category brief — its size and price level, the leading brands and how concentrated the shelf is, where social attention is moving, the emerging brands, and what shoppers say. The agent writes the brief.

@@ -38,6 +38,7 @@ From the **repo root**, with the index built (`pnpm install && pnpm build && pnp
 ```bash
 fly apps create oasis-mcp                                       # claim the app name (once)
 fly secrets set OASIS_AUTH_TOKEN=$(openssl rand -hex 24) -a oasis-mcp   # optional bearer auth
+fly secrets set AI_GATEWAY_API_KEY=<key> -a oasis-mcp   # optional: Jev reranks oasis_discover (mcp/rerank.mjs); without it, vector order
 fly deploy --config mcp/deploy/fly.toml --build-secret GOOGLE_API_KEY="$GOOGLE_API_KEY"   # remote builder → linux/amd64
 fly certs add mcp.oasisindex.org -a oasis-mcp                   # custom domain (optional)
 ```

@@ -1,0 +1,28 @@
+id: workflow.company_due_diligence
+goal: Vet a company before doing business with it — official registration, sanctions screening, firmographics, court cases, customer reviews, and news
+shape: fanout
+aliases:
+  - know your business check on a company
+  - vet a supplier before we sign a contract
+  - is this company legit before I pay them
+  - due diligence on a potential business partner
+  - KYB check on a new customer
+  - background check a company before working with them
+  - verify a vendor is registered and not sanctioned
+  - check out a company I'm about to wire money to
+steps:
+  - intent: gov.business_registry
+    do: Verify a company against the official business register, including legal name, status and officers
+  - intent: gov.compliance_screen
+    do: Screen a company or person against sanctions and watch lists
+  - intent: identity.company_enrich
+    do: Get a company's size, industry, location and website from its name or domain
+  - intent: gov.court_records
+    do: Search court cases and lawsuits that name a company
+    optional: true
+  - intent: commerce.product_reviews
+    do: Read customer reviews of a company, such as on Trustpilot
+    optional: true
+  - intent: media.news_headlines
+    do: Get recent news articles about a company
+produces: A go / no-go vetting report on the company — registration, sanctions hits, profile, legal history, reputation and news. The agent flags red flags.

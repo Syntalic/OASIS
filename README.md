@@ -18,8 +18,9 @@ discovery mechanism — so we built OASIS and open-sourced it.
 
 | Artifact | Purpose |
 |---|---|
-| `ontology/intents/` | Curated task capabilities — the controlled vocabulary agents route to (111 intents across 20 domains) |
-| `dist/index.json` (+ `endpoints` / `capabilities`) | The unified, payment-aware paid-endpoint index (~19k gated endpoints) |
+| `ontology/intents/` | Curated task capabilities — the controlled vocabulary agents route to (104 intents across 20 domains) |
+| `ontology/workflows/` | Recipes: data-only plans for goals that take several calls (27, from job searches to pricing a new snack) |
+| `dist/index.json` (+ `endpoints` / `capabilities`) | The unified, payment-aware paid-endpoint index (~13k calls from four curated catalogs plus providers that sell from their own spec) |
 | `spec/` | JSON schemas + entity vocab + [agent traversal protocol](spec/traversal.md) |
 | `mcp/` | Reference MCP server (`oasis_discover` + contribution tools) + drop-in agent skill |
 
@@ -30,7 +31,9 @@ discovery mechanism — so we built OASIS and open-sourced it.
 
 Drop the reference MCP server into any agent. **`oasis_discover` returns the right paid
 endpoint for a task — plus a `next_steps` map to chain follow-ups — in a single call**: a flat,
-ranked endpoint list with price + payment rails inline. Works with any LLM provider.
+ranked endpoint list with price + payment rails inline. When the request is a goal that takes several
+calls, it also returns `recommended_workflows`: a recipe whose steps each come with a call judged to do
+them ([docs/workflows.md](docs/workflows.md)). Works with any LLM provider.
 
 A free hosted instance is live — no clone, no key:
 
@@ -55,8 +58,8 @@ No build needed to search or resolve — download `dist/index.json` (and sibling
 
 ```bash
 git clone https://github.com/Syntalic/OASIS.git && cd OASIS && pnpm install
-pnpm run build    # federated ingest → quality gate → semantic bind (needs network; GOOGLE_API_KEY for gemini binding)
-pnpm run embed    # vector index (111 curated intents, gemini-embedding-001)
+pnpm run build    # ingest (Treg, Orthogonal, Monid, Alexandria + direct providers) → semantic bind (GOOGLE_API_KEY for gemini binding)
+pnpm run embed    # vector index (104 curated intents, gemini-embedding-001)
 pnpm test
 ```
 
@@ -86,7 +89,9 @@ own endpoints into the taxonomy (their LLM, their cost) and opens a PR; CI runs 
 validation gate (`validate-source`). See
 **[docs/contributing-capabilities.md](docs/contributing-capabilities.md)** (bind endpoints into
 the ontology) and **[docs/authoring-openapi-specs.md](docs/authoring-openapi-specs.md)** (author
-a discoverable spec that passes the quality gate and ranks well).
+a discoverable spec that passes the quality gate and ranks well). A provider that sells its own calls
+over x402 or MPP joins with one line in `.oasis-research/providers/providers.json` (see the authoring
+guide), and a goal that takes several calls can be contributed as a recipe ([docs/workflows.md](docs/workflows.md)).
 
 ## Documentation
 
@@ -98,6 +103,7 @@ a discoverable spec that passes the quality gate and ranks well).
 - **[docs/eval_results.md](docs/eval_results.md)** — full benchmarks: accuracy, token cost, generalization, the agent probe
 - **[docs/contributing-capabilities.md](docs/contributing-capabilities.md)** — add a service (bind endpoints into the task ontology)
 - **[docs/authoring-openapi-specs.md](docs/authoring-openapi-specs.md)** — author a discoverable OpenAPI spec (what the quality gate + ranker expect)
+- **[docs/workflows.md](docs/workflows.md)** — recipes: writing one, how steps get their calls, how a request gets a recipe, running them live
 - **[docs/index-snapshots.md](docs/index-snapshots.md)** — reproduce a pinned index anywhere (snapshot lock + restore)
 - **[GOVERNANCE.md](GOVERNANCE.md)** · **[CONTRIBUTING.md](CONTRIBUTING.md)** — what OASIS is (and isn't), and how to contribute
 - **[docs/OASIS-explainer.pdf](docs/OASIS-explainer.pdf)** — visual explainer deck

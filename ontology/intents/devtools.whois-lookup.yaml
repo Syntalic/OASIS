@@ -22,7 +22,3 @@ produces:
 facets:
   domain: devtools
   action: lookup
-links:
-  - type: sibling_of
-    to: cloud.domains
-    note: same domain family, differs by action (read DNS/WHOIS vs register/provision)

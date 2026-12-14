@@ -1,0 +1,8 @@
+{
+  "type": "boolean",
+  "instructions": "Does `api_call` do `task`? `task` is what an agent asked for in plain words. `api_call.listing` is how a catalog of paid APIs describes one call: its name, then what it returns or does.",
+  "criteria": {
+    "true": "Calling it returns the data or performs the action that `task` asks for. When `task` names a site, platform, vendor, country, league or kind of subject, the call covers that one. When `task` says what it starts from (an audio file, a domain, a flight number), the call takes it.",
+    "false": "It returns other data or does another job; or it covers a different site, platform, vendor, country, league or kind of subject than `task` names; or it needs something other than what `task` starts from (a social-video link when the task has its own audio file); or it only reads one detail, status or setting around the task. Being on the same topic is not enough."
+  }
+}

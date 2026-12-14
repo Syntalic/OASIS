@@ -1,6 +1,6 @@
 id: blockchain.network_metrics
 label: Get blockchain gas prices and network health metrics
-description: Live network telemetry for blockchains — gas price and EIP-1559 fee tiers, gas oracles, mempool congestion, block height and time, TPS and throughput, finality, and validator or chain health. Use when an agent reads network-level conditions to time or price a transaction, not wallet and token analytics (blockchain.onchain_analytics) or raw JSON-RPC calls (blockchain.rpc).
+description: Live network telemetry for blockchains — gas price and EIP-1559 fee tiers, gas oracles, mempool congestion, block height and time, TPS and throughput, finality, and validator or chain health. Use when an agent reads network-level conditions to time or price a transaction, not wallet and token analytics (blockchain.onchain_analytics).
 aliases:
   - current gas price
   - gas price oracle
@@ -28,9 +28,6 @@ facets:
   action: lookup
   freshness: realtime
 links:
-  - type: sibling_of
-    to: blockchain.rpc
-    note: network_metrics reads gas and health telemetry; blockchain_rpc executes raw JSON-RPC methods
   - type: sibling_of
     to: blockchain.defi_analytics
     note: network_metrics is network-level infrastructure telemetry; defi_analytics is protocol/app-level metrics

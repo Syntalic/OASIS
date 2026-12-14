@@ -24,7 +24,3 @@ facets:
   domain: commerce
   action: lookup
   freshness: historical
-links:
-  - type: sibling_of
-    to: commerce.inflation_tracker
-    note: same pricing-intel family, differs by entity granularity (one Product vs a ProductCategory), both historical

@@ -1,0 +1,27 @@
+id: commerce.vehicle_listings
+label: Search vehicle and equipment listings and auctions
+description: 'Listings of cars, trucks and heavy equipment for sale or at auction from dealers, marketplaces and auction houses: search by make, model, year or category, read one listing or lot with price, mileage or hours, location and status, and decode a VIN. Use when an agent shops for or prices vehicles and machinery, not general retail products (commerce.product_catalog).'
+aliases:
+- used cars for sale
+- car listings by make and model
+- vehicle auction lots
+- heavy equipment auctions
+- decode a vin
+- dealer inventory
+- truck and tractor listings
+- price a used vehicle
+consumes:
+- entity: Query
+  role: identifier
+- entity: Product
+  role: identifier
+produces:
+- entity: Product
+  role: payload
+  cardinality: many
+facets:
+  domain: commerce
+  action: search
+links:
+- type: sibling_of
+  to: commerce.product_catalog

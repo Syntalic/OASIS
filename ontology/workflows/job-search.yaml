@@ -1,0 +1,37 @@
+id: workflow.job_search
+goal: Help a job seeker find jobs — search open postings for their target roles, read the best ones, check pay, and research each employer and who is hiring
+shape: chain
+aliases:
+  - help me find a job
+  - find open jobs for my roles and research the companies
+  - job hunt for operations manager roles in my city
+  - I'm looking for a new job as a product designer, find me openings
+  - search jobs, check the salary and look up the company before I apply
+  - find remote jobs that fit my background and who to contact
+  - my friend is job hunting, find listings that match his experience
+  - find hiring companies for my title and the recruiter to reach out to
+  - help me apply to jobs, find the postings and the hiring manager
+  - career search for account manager positions in events
+steps:
+  - intent: data.job_search
+    do: Search open job postings across job boards and company career pages by title, location and remote
+    tip: Look at what the postings already carry before running the next steps. Many job searches return each posting's full description, its salary (stated or estimated) and the employer's size, which covers most of steps 2 to 4.
+  - intent: data.job_search
+    do: Get the full description and requirements of one job posting from its URL
+    tip: Posting readers are usually tied to one site (a board, an applicant tracking system, LinkedIn). Use the one for the posting's own site.
+  - intent: data.job_search
+    do: Get the salary range for a job title in a city
+    tip: Look at the alternatives' prices. Posted-pay percentiles for a title and place (p25 to p90) can cost about a cent and answer in seconds, while a full market benchmark can cost far more and run as a background task, whose first call returns a task id and whose result comes from the provider's task call a minute or so later.
+  - intent: identity.company_enrich
+    do: Get a company's size, funding, industry and growth from its name or domain
+  - intent: commerce.product_reviews
+    do: Read employee reviews and ratings of a company as an employer
+    optional: true
+    tip: Review sites key a company by their own employer id, and a common name matches other firms. Find the employer's page or id first, then check it is the same company (city, size, the years of the reviews) before reading it.
+  - intent: identity.person_search
+    do: Find people at a company by job title, such as a recruiter or hiring manager
+  - intent: identity.person_search
+    do: Find a person's work email from their name and company domain
+    optional: true
+    tip: The lookup may be queued and return a job id; fetch the result from the provider's matching call. Use the address only to contact the person about the role.
+produces: A shortlist of open roles that fit the seeker, each with pay, what the employer is like, and who to contact. The agent ranks them; the seeker applies.

@@ -1,6 +1,6 @@
 id: web.search
 label: Search the web for organic results
-description: Real-time web search returning organic links, snippets, knowledge panels, and related queries. Use when an agent needs current SERP results, source URLs, or quick fact-finding across the open web.
+description: Real-time web search returning organic links, snippets, knowledge panels, and related queries. Use when an agent needs current SERP results, source URLs, or quick fact-finding across the open web, not keyword volumes, rankings or backlinks (web.seo_data).
 aliases:
   - web search
   - organic web search results

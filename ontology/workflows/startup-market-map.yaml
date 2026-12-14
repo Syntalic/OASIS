@@ -1,0 +1,21 @@
+id: workflow.startup_market_map
+goal: Map the competitive landscape for a startup — its competitors, their funding, their traffic, and recent news
+shape: fanout
+aliases:
+  - map the competitors of a startup
+  - who are the competitors of this company and how well funded are they
+  - competitive landscape for my startup idea
+  - market map of companies in a space
+  - which startups compete with us and how big are they
+  - research the rivals of a saas company
+steps:
+  - intent: identity.company_enrich
+    do: Find a company's competitors and similar companies from its domain
+  - intent: identity.company_enrich
+    do: Get a company's funding rounds and investors
+  - intent: web.seo_data
+    do: Estimate a website's monthly traffic
+  - intent: media.news_headlines
+    do: Get recent news articles about a company
+    optional: true
+produces: A market map — the competitor set with funding, traction proxies and recent moves. The agent positions the startup against it.

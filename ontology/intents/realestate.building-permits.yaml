@@ -1,0 +1,24 @@
+id: realestate.building_permits
+label: Look up building and construction permits
+description: 'Building, construction and planning permits issued by cities and counties: search by address, parcel or permit number and read a permit''s type, status, dates, valuation, contractor and inspections. Use when an agent checks construction activity at a property, not ownership, deed and tax records (realestate.property_records).'
+aliases:
+- building permit lookup
+- construction permits by address
+- permit status by permit number
+- renovation permits for a property
+- city permit records
+- planning applications
+- contractor permits
+consumes:
+- entity: Place
+  role: identifier
+produces:
+- entity: Document
+  role: payload
+  cardinality: many
+facets:
+  domain: realestate
+  action: lookup
+links:
+- type: sibling_of
+  to: realestate.property_records

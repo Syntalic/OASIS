@@ -1,0 +1,28 @@
+id: workflow.brand_monitoring
+goal: Monitor what people are saying about a brand — mentions on Reddit, X and TikTok, news coverage, and the overall sentiment
+shape: fanout
+aliases:
+  - what are people saying about my brand online
+  - social listening report for a brand
+  - track brand mentions across social media and news
+  - how is the internet reacting to our product launch
+  - brand sentiment check across reddit twitter and tiktok
+  - monitor online buzz about a company
+  - find complaints and praise about a brand on social
+steps:
+  - intent: social.social_data
+    do: Search Reddit posts that mention a keyword or brand
+    tip: Put a brand name of more than one word in double quotes. Unquoted, Reddit search matches each word on its own and returns posts that are not about the brand.
+  - intent: social.social_data
+    do: Search X (Twitter) posts that mention a keyword or brand
+  - intent: social.social_data
+    do: Search TikTok videos that mention a keyword or brand
+    tip: TikTok search ranks by relevance across all time, so a well-known brand's top results can be years old. Keep the recent ones by their post date.
+    optional: true
+  - intent: media.news_headlines
+    do: Search news articles that mention a brand or company
+  - intent: ai.llm_complete
+    do: Score the sentiment toward a brand or other named entity in a piece of text
+    optional: true
+    tip: Read the score for the brand itself, not for the whole text. Words in a brand's name or slogan (death, toxic) can pull the whole-text score negative while what people say about the brand is positive.
+produces: A brand-pulse report — volume and tone of mentions by channel, top threads and articles, and recurring complaints or praise. The agent summarizes.

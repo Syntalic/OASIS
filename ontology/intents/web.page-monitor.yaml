@@ -1,0 +1,26 @@
+id: web.page_monitor
+label: Monitor a web page for changes
+description: 'Watch one or more URLs on a schedule and report what changed: create, list, pause and delete monitors and read the detected changes or diffs. Use when an agent must be told when a page changes, not a one-off fetch of a page (web.scrape) or price tracking of a product (commerce.track_price_history).'
+aliases:
+- monitor a page for changes
+- website change detection
+- alert me when a page changes
+- watch a url
+- page diff over time
+- track changes to a website
+consumes:
+- entity: Webpage
+  role: identifier
+produces:
+- entity: WebContent
+  role: payload
+  cardinality: many
+facets:
+  domain: web
+  action: monitor
+links:
+- type: sibling_of
+  to: web.scrape
+- type: sibling_of
+  to: commerce.track_price_history
+  note: page_monitor watches any page for changes; track_price_history follows one product price

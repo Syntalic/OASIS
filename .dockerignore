@@ -13,6 +13,13 @@ node_modules
 # EXCEPT the ~344MB f32 endpoint-vector cache: the server loads the ~86MB int8 index
 # (dist/endpoint-index.i8.*) instead, and the Dockerfile deletes dist/cache anyway.
 dist/cache
+# Also never in the image: the research tables the build reads, eval output, and the dist files the
+# Dockerfile deletes anyway (it re-embeds dist/lance).
+.oasis-research
+dist/eval-catalog
+dist/endpoints.json
+dist/providers.json
+dist/lance
 .git
 .github
 docs

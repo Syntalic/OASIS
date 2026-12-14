@@ -15,6 +15,11 @@ const hostOf = (origin: string | undefined): string => (origin ?? "").replace(/^
 export function dedupeMirrors(endpoints: EndpointRecord[]): { kept: EndpointRecord[]; dropped: number } {
   const groups = new Map<string, EndpointRecord[]>();
   for (const e of endpoints) {
+    // Catalog listings are never mirrors of each other: each catalog's row is kept on purpose.
+    if (e.catalog) {
+      groups.set(`__catalog__|${e.id}`, [e]);
+      continue;
+    }
     const summary = norm(e.summary);
     // No summary ⇒ keep unique (don't risk merging unrelated endpoints that only share a path).
     const key = summary

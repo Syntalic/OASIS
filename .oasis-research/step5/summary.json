@@ -1,0 +1,42 @@
+{
+  "jobs": 1408,
+  "jobs_on_2plus_vendors": 319,
+  "calls": 11189,
+  "calls_with_a_job": 2773,
+  "calls_in_2plus_vendor_jobs": 1614,
+  "listings_with_a_job": 4323,
+  "listing_job_links_by_evidence": {
+    "treg_label": 2950,
+    "same_call": 1360,
+    "same_call_presets": 95,
+    "alexandria_key": 81,
+    "key_words": 75
+  },
+  "members_of_2plus_vendor_jobs_by_inputs": {
+    "shares_core": 1261,
+    "vendor_id_only": 31,
+    "None": 162,
+    "no_inputs": 53,
+    "other_inputs": 240
+  },
+  "jobs_priced_on_2plus_vendors": 285,
+  "price_comparison": {
+    "jobs": 275,
+    "note": "2+ vendors priced per call; routed Treg listings and polling jobs left out; cheapest per vendor, not like for like until outputs are compared (step 6)",
+    "cheapest_listing_by_catalog": {
+      "treg": 257,
+      "alexandria": 17,
+      "orthogonal": 1
+    },
+    "cheapest_is_free": 58,
+    "spread_median": 6.0,
+    "spread_over_10x": 111,
+    "spread_over_100x": 10
+  },
+  "vendor_bound_jobs": 9,
+  "alexandria_crosswalk_keys": 122,
+  "thresholds": {
+    "crosswalk_min_share": 0.8,
+    "crosswalk_min_count": 2
+  }
+}

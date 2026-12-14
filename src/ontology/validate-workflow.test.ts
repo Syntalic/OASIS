@@ -8,7 +8,7 @@ const base = {
   goal: "A valid compound goal for testing",
   shape: "fanout" as const,
   steps: [
-    { intent: "blockchain.token_security", do: "scan the contract" },
+    { intent: "blockchain.token_research", do: "scan the contract" },
     { intent: "blockchain.spot_price", do: "get the price" },
   ],
   produces: "a decision",
@@ -24,7 +24,7 @@ describe("validateWorkflow", () => {
   it("ERRORS on a step intent that does not exist (workflows compose, never invent)", async () => {
     const r = await validateWorkflow({
       ...base,
-      steps: [{ intent: "blockchain.token_security", do: "x" }, { intent: "nope.not_real", do: "y" }],
+      steps: [{ intent: "blockchain.token_research", do: "x" }, { intent: "nope.not_real", do: "y" }],
     });
     assert.equal(r.valid, false);
     assert.ok(r.errors.some((e) => e.includes("not an existing curated intent")), r.errors.join(";"));

@@ -38,8 +38,8 @@
       "description": "Agent holds a Domain — registration + DNS intel reachable cross-domain",
       "held_entities": [{ "entity": "Domain", "value": "acme.com" }],
       "source_domain": "marketing",
-      "expect_intents": ["devtools.whois_lookup", "cloud.domains"],
-      "min_hits": 2,
+      "expect_intents": ["devtools.whois_lookup"],
+      "min_hits": 1,
       "must_cross_domain": true
     },
     {
@@ -48,8 +48,8 @@
       "v1": false,
       "held_entities": [{ "entity": "CryptoAsset", "value": "SOL" }],
       "source_domain": "finance",
-      "expect_intents": ["blockchain.onchain_analytics", "blockchain.rpc"],
-      "min_hits": 2
+      "expect_intents": ["blockchain.onchain_analytics"],
+      "min_hits": 1
     },
     {
       "id": "place_forward_geocode",

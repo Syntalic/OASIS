@@ -66,8 +66,8 @@ async function main() {
   else if (scope === "bound") chosen = eps.filter((e) => e.capabilities?.length);
   else {
     // validation slice: both collision targets (all bound) + a sample of the noisy intents
-    const targets = ["cloud.domains", "travel.place_reviews"];
-    const noisy = { "blockchain.rpc": 15, "finance.exchange_rates": 15, "agent.memory": 15, "commerce.tcg_catalog": 15 };
+    const targets = ["devtools.whois_lookup", "travel.place_reviews"];
+    const noisy = { "finance.exchange_rates": 15, "commerce.tcg_catalog": 15 };
     const pick = new Map();
     for (const e of eps) {
       const caps_ = e.capabilities ?? [];

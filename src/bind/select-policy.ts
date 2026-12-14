@@ -1,4 +1,5 @@
 import { endpointId } from "../core/id.js";
+import { providerKeyOf, sourceTextOf } from "../core/provider-key.js";
 import { rankEndpointsNeutral, scoreEndpointNeutral } from "./score-endpoint.js";
 import type { CapabilityIntent, EndpointRecord, SatisfiesRef } from "../core/types.js";
 import {
@@ -352,9 +353,10 @@ export function pickDiverseStepEndpoint(
   if (!ranked.length) return undefined;
   const matchesSource = (e: EndpointRecord): boolean =>
     sourceTokens.length > 0 &&
-    sourceTokens.some((s) => `${e.origin} ${e.path ?? ""}`.toLowerCase().includes(s));
-  // 1) fresh endpoint AND (fresh host OR it is the user's named source)
-  for (const e of ranked) if (!usedIds.has(e.id) && (!usedHosts.has(e.origin) || matchesSource(e))) return e;
+    sourceTokens.some((s) => sourceTextOf(e).includes(s));
+  // 1) fresh endpoint AND (fresh provider OR it is the user's named source). A provider is the host, or
+  //    the vendor for a catalog listing (see providerKeyOf); callers add providerKeyOf(e) to usedHosts.
+  for (const e of ranked) if (!usedIds.has(e.id) && (!usedHosts.has(providerKeyOf(e)) || matchesSource(e))) return e;
   // 2) at minimum, never repeat the literal same endpoint
   for (const e of ranked) if (!usedIds.has(e.id)) return e;
   // 3) unavoidable collision — keep the best
@@ -418,11 +420,27 @@ export function resolveWorkflowStep(
         qualityScore(ep, DEFAULT_QUALITY_WEIGHT) +
         priceOutlierGuard(ep, median, DEFAULT_PRICE_OUTLIER_PENALTY);
       const cos = semanticOf ? Math.max(0, semanticOf(ep) ?? 0) : 0;
-      const url = `${ep.origin} ${ep.path ?? ""}`.toLowerCase();
+      const url = sourceTextOf(ep);
       const srcBonus = srcSet.length && srcSet.some((s) => url.includes(s)) ? sourceWeight : 0;
       return { ep, score: baseScale * base + semanticWeight * cos + srcBonus };
     })
     .sort((a, b) => b.score - a.score)
     .slice(0, max)
     .map((x) => x.ep);
+}
+/**
+ * Price as a tie-breaker among a recipe step's vetted calls: each call loses `weight` for every tenfold its
+ * price is above the cheapest priced call (10x → weight, 100x → 2·weight). A free call loses nothing; a call
+ * with no listed price is scored at the median listed price, so an unknown price is neither a reward nor a
+ * punishment. Small next to fit, so a call that does the step clearly better still wins; among calls judged
+ * about equally fit, the much cheaper one leads. Live runs (2026-12-13) found top picks costing 36x (TikTok
+ * search) and 42x (salary benchmark) an equally fitting call. Returns one penalty per price.
+ */
+export function stepPricePenalties(prices: (number | null | undefined)[], weight: number): number[] {
+  const known = prices.filter((p): p is number => typeof p === "number" && p > 0).sort((a, b) => a - b);
+  if (!weight || !known.length) return prices.map(() => 0);
+  const floor = known[0];
+  const mid = known.length % 2 ? known[(known.length - 1) / 2] : Math.sqrt(known[known.length / 2 - 1] * known[known.length / 2]);
+  const pen = (p: number) => weight * Math.log10(p / floor);
+  return prices.map((p) => (typeof p !== "number" || Number.isNaN(p) ? pen(mid) : p > 0 ? pen(p) : 0));
 }

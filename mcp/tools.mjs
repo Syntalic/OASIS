@@ -5,9 +5,10 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { searchHybridWithFallback } from "../dist/search/search-hybrid.js";
-import { resolveEndpointsForQuery, resolveWorkflowStep, pickDiverseStepEndpoint } from "../dist/bind/select-policy.js";
+import { resolveEndpointsForQuery, resolveWorkflowStep, pickDiverseStepEndpoint, stepPricePenalties } from "../dist/bind/select-policy.js";
 import { buildPlatformGazetteer, extractSource } from "../dist/bind/source-extract.js";
 import { makeHealthGate } from "../dist/bind/health-gate.js";
+import { walletCannotPay } from "../dist/ingest/catalogs.js";
 import { loadEndpointArm, endpointKey } from "../dist/bind/endpoint-arm.js";
 import { embedText } from "../dist/embed/embedder.js";
 import { relatedOptions } from "../dist/search/related.js";
@@ -19,6 +20,9 @@ import { getTaxonomy } from "../dist/ontology/taxonomy.js";
 import { validateSourceIntent } from "../dist/ontology/validate-source.js";
 import { validateBinding } from "../dist/bind/binding.js";
 import { resolveEndpointSchemas } from "../dist/ingest/schema-store.js";
+import { providerKeyOf, sourceTextOf } from "../dist/core/provider-key.js";
+import { buildNameIndex } from "../dist/search/named-scope.js";
+import { rerankAvailable, buildCallTexts, judgeCalls, judgeRecipes } from "./rerank.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(__dirname, "..", "dist");
@@ -66,6 +70,102 @@ if (process.env.OASIS_GATE === "1") {
     (e.responses && e.responses.has200) || (e.inputs && e.inputs.length);
   bundle.endpoints = bundle.endpoints.filter(specComplete);
   console.error(`[oasis] GATE on: ${before} → ${bundle.endpoints.length} endpoints (dropped ${before - bundle.endpoints.length} thin)`);
+}
+// ── Catalog listings (the index's source since 2026-12-11: Treg, Orthogonal, Monid, Alexandria). One vendor
+// call is often listed on several catalogs. A call takes ONE result slot, shows its default listing, and lists
+// every place to buy it with the price and how to place the call. Crawl records (no `catalog`) are unchanged.
+const recordByKey = new Map(bundle.endpoints.map((e) => [`${e.method} ${e.origin}${e.path}`, e]));
+const recordById = new Map(bundle.endpoints.map((e) => [e.id, e]));
+const listingsByCall = new Map();
+for (const e of bundle.endpoints) {
+  if (!e.catalog) continue;
+  const k = e.catalog.call_id;
+  if (!listingsByCall.has(k)) listingsByCall.set(k, []);
+  listingsByCall.get(k).push(e);
+}
+// Default first, then rank, then unblocked, then cheapest per call, then catalog name (stable).
+const listingOrder = (a, b) =>
+  (b.catalog.is_default ? 1 : 0) - (a.catalog.is_default ? 1 : 0) ||
+  (a.catalog.rank ?? 99) - (b.catalog.rank ?? 99) ||
+  (a.catalog.blocked ? 1 : 0) - (b.catalog.blocked ? 1 : 0) ||
+  (a.catalog.usd_min_call ?? 1e9) - (b.catalog.usd_min_call ?? 1e9) ||
+  a.catalog.catalog.localeCompare(b.catalog.catalog);
+for (const ls of listingsByCall.values()) ls.sort(listingOrder);
+/** The listing to show for a matched catalog listing: its call's default when the default does the same job
+ *  (shares a category with the match, or the match has none). Otherwise the match itself: a catalog may join
+ *  presets of one upstream API into one call (Alexandria's Valyu clinical-trials preset and Treg's generic Valyu
+ *  web search), and the default of the broad call is not what the agent searched for. */
+function primaryListing(ep) {
+  const def = (listingsByCall.get(ep.catalog.call_id) ?? []).find((l) => l.catalog.is_default);
+  if (!def || def === ep) return ep;
+  return sameJob(def, ep) ? def : ep;
+}
+/** Two listings of one call do the same job when they share a category, or either has none (unknown). */
+function sameJob(a, b) {
+  const ac = a.capabilities ?? [];
+  const bc = b.capabilities ?? [];
+  return !ac.length || !bc.length || ac.some((c) => bc.includes(c));
+}
+/** A result slot: one per vendor call for catalog listings, one per address otherwise. */
+const slotOf = (ep) => (ep.catalog ? `call:${ep.catalog.call_id}` : `${ep.method} ${ep.origin}${ep.path}`);
+/** One catalog listing, as the agent needs it: where it is sold, what it costs, how to place and pay for it.
+ *  `url` only when the call is plain HTTP (Treg, Orthogonal, a direct provider); Monid and Alexandria are called by `how`. */
+function presentListing(l) {
+  const c = l.catalog;
+  return {
+    catalog: c.catalog,
+    method: l.method,
+    ...(c.call.via === "http" ? { url: `${l.origin}${l.path}` } : {}),
+    price_usd: c.usd_min_call ?? l.payment?.price_usd,
+    ...(c.unit_class && c.unit_class !== "call" ? { priced_per: c.unit_class } : {}),
+    // usage-priced with no per-call minimum (per token, per second): give the rate itself
+    // (only with its unit: a bare rate cannot be compared)
+    ...(c.usd_min_call == null && c.usd_per_unit != null && c.unit ? { usd_per_unit: c.usd_per_unit, unit: c.unit } : {}),
+    how: c.call.how,
+    ...(c.call.also?.length ? { also: c.call.also } : {}),
+    paid_from: c.call.paid_from,
+    ...(c.is_default ? { default: true } : {}),
+    ...(c.blocked ? { not_ranked: c.blocked } : {}),
+    ...(c.call.note ? { note: c.call.note } : {}),
+    endpoint_id: l.id,
+  };
+}
+/** A discover result. A crawl record keeps its old shape. A catalog listing becomes its CALL: the listing to
+ *  use up top (the default, see primaryListing), and `listings` with every catalog that sells it for this job,
+ *  the default marked; `only_on` names the catalog when just one does; `other_presets` counts the call's
+ *  listings for other jobs. */
+function presentEndpoint(ep, via) {
+  const c = ep.catalog;
+  if (!c) {
+    return { method: ep.method, url: `${ep.origin}${ep.path}`, summary: ep.summary, price_usd: ep.payment?.price_usd, rails: (ep.payment?.rails ?? []).map((r) => r.protocol), via, endpoint_id: ep.id, ...schemaRefsOf(ep) };
+  }
+  const primary = primaryListing(ep);
+  // The call's listings that do the matched job. A bundled call (one upstream endpoint behind several presets)
+  // also lists presets for other jobs; they stay in the index and are counted, not shown.
+  const all = listingsByCall.get(c.call_id) ?? [ep];
+  const same = all.filter((l) => sameJob(l, primary));
+  const catalogs = new Set(same.map((l) => l.catalog.catalog));
+  return {
+    vendor: c.vendor,
+    summary: primary.summary,
+    ...presentListing(primary),
+    rails: (primary.payment?.rails ?? []).map((r) => r.protocol),
+    via,
+    call_id: c.call_id,
+    ...(catalogs.size === 1 ? { only_on: primary.catalog.catalog } : {}),
+    ...(same.length > 1 ? { listings: same.map(presentListing) } : {}),
+    ...(same.length < all.length ? { other_presets: all.length - same.length } : {}),
+    ...schemaRefsOf(primary),
+  };
+}
+/** The one-line target for a next_steps / lead endpoint ({method, origin, path}): the call line for a
+ *  catalog listing (its default when the call has one), else "METHOD url". */
+function callTarget(te) {
+  if (!te) return undefined;
+  const rec = recordByKey.get(`${te.method} ${te.origin}${te.path}`);
+  if (!rec?.catalog) return `${te.method} ${te.origin}${te.path}`;
+  const l = primaryListing(rec);
+  return `${l.catalog.catalog}: ${l.catalog.call.how}`;
 }
 const lanceDir = defaultLanceDir(DIST);
 const curatedCaps = curatedCapabilitiesForSearch(bundle);
@@ -115,6 +215,46 @@ function armRerank(hits) {
   }
   return h;
 }
+// Names in the query (src/search/named-scope.ts), on the cosine scale; 0 turns a term off. + vendor: the
+// query names the listing's vendor ("odds on Polymarket", "UK Companies House"). + mention: the listing
+// mentions a vendor the query names. − mismatch: the query names a country or sport and the listing names
+// only others ("NBA scores" against an NFL schedule). − unasked: the listing names a country the query
+// does not ("federal court cases" against the Federal Court of Canada). Applied to the arm's candidates
+// only, never to pull a named vendor in: a name can be the subject ("a John Smith at OpenAI").
+const envNum = (k, d) => Number(process.env[k] ?? d);
+// Read on every call, so an eval can try several settings in one process (scripts/eval-catalog.mjs sweep).
+// Defaults tuned on the catalog answer key's dev half and checked on its test half (eval/catalog/README.md).
+const rankCfg = () => ({
+  names: {
+    vendor: envNum("OASIS_NAME_VENDOR", "0.03"),
+    mention: envNum("OASIS_NAME_MENTION", "0.01"),
+    mismatch: envNum("OASIS_SCOPE_MISMATCH", "0.03"),
+    unasked: envNum("OASIS_SCOPE_UNASKED", "0.01"),
+  },
+  // A vendor may take up to vendorSlots places when its further calls score within vendorGap of its first:
+  // one slot per vendor hid Companies House's company search behind its name-availability check.
+  vendorSlots: envNum("OASIS_VENDOR_SLOTS", "2"),
+  vendorGap: envNum("OASIS_VENDOR_GAP", "0.02"),
+  // Candidates scoring more than floor below the first are dropped instead of padding the list (0 = off).
+  // The top score does not tell a task no listed API does from one some do (their spreads overlap), so the
+  // list is never marked as thin.
+  floor: envNum("OASIS_ARM_FLOOR", "0.05"),
+});
+// Jev rerank of the nearest calls (mcp/rerank.mjs), on when AI_GATEWAY_API_KEY is set (OASIS_RERANK=0 turns it
+// off). top: how many distinct calls Jev reads; yes: the probability at which a call counts as doing the task
+// (the answer key's cutoff, eval/catalog/spot-check.md); drop: calls under it are left out.
+const rerankCfg = () => ({
+  on: (task) => rerankAvailable(task),
+  top: Math.min(envNum("OASIS_RERANK_TOP", "25"), 50), // 25 calls: about $0.0006 and 0.3 s a query, in parallel
+  timeoutMs: envNum("OASIS_RERANK_TIMEOUT_MS", "3000"),
+  yes: envNum("OASIS_RERANK_YES", "0.5"),
+  drop: envNum("OASIS_RERANK_DROP", "0.3"),
+});
+let callTextMap = null;
+const callTexts = () => (callTextMap ??= buildCallTexts(bundle.endpoints));
+let nameIndex = null;
+const getNameIndex = () => (nameIndex ??= buildNameIndex(bundle.endpoints));
+if (Object.values(rankCfg().names).some((w) => w > 0)) getNameIndex(); // build at start, not on the first query
 if (endpointArm.ready) {
   console.error(`[oasis] endpoint arm ready (${endpointArm.size} endpoints, ${endpointArm.source}); gate: margin<${MARGIN_GATE} or (margin<${ARM_CONSIDER_MARGIN} & arm beats conc by ${ARM_BEATS_DELTA})`);
 }
@@ -137,14 +277,14 @@ const TOOLS = [
   {
     name: "oasis_discover",
     description:
-      "Find the paid HTTP API endpoints for a task — and what to do next — in ONE call. Returns `endpoints` (a ranked, host-deduped list: method, url, summary, price_usd, rails) plus `next_steps` — adjacent and cross-domain capabilities to chain into, each with a `why` and, where available, a callable endpoint. When your task matches a known multi-step recipe, `recommended_workflows` also returns an ordered plan — each step's intent resolved to a live endpoint, with prices and any gates — for your agent to run (OASIS suggests; you execute). Start here whenever you're unsure which API to call.\n\nFor a multi-step task, run a loop: (1) call discover with your task as `query`; (2) invoke one of the returned endpoints; (3) call discover again with `finding` set to a plain-text note of what you just learned (e.g. \"registered acme.com for Acme Corp\") — it extracts the entities you now hold and folds cross-domain follow-ups into `next_steps`. Only `query` is needed on the first call; add `finding` on every follow-up.",
+      "Find the paid HTTP API endpoints for a task — and what to do next — in ONE call. Returns `endpoints` (a ranked list, one per vendor call, from four curated catalogs of paid APIs (Treg, Orthogonal, Monid, Alexandria) and from providers that sell their calls themselves from a published, priced spec (catalog `direct`)). Each gives the vendor, summary, price_usd, the catalog, `how` to place the call (an HTTP URL, the Monid CLI, or Firecrawl's alexandria_library_read tool) and `paid_from` (wallet over x402/MPP, a catalog account, or credits); when several catalogs sell the call, the default is shown and `listings` gives every catalog with its price and call line, and `only_on` names the catalog when only one sells it (`other_presets` counts listings of the same upstream call that do other jobs). Results are ordered by `fit` when present: a model's estimate (0–1) that the call does your task; calls it judges do not are left out, so the list can be shorter than `limit`. When no call clearly does the task, `note` says so and the nearest are shown by description. Also returns `next_steps` — adjacent and cross-domain capabilities to chain into, each with a `why` and, where available, a callable endpoint. When your task matches a known multi-step recipe, `recommended_workflows` also returns an ordered plan — each step resolved to a live call judged to do it (with its `fit` and up to two `alternatives`; a step no listed API does carries a `note`; a `tip` says how to run a step well, learned from running it), with prices and any gates — for your agent to run (OASIS suggests; you execute). Start here whenever you're unsure which API to call.\n\nFor a multi-step task, run a loop: (1) call discover with your task as `query`; (2) invoke one of the returned endpoints; (3) call discover again with `finding` set to a plain-text note of what you just learned (e.g. \"registered acme.com for Acme Corp\") — it extracts the entities you now hold and folds cross-domain follow-ups into `next_steps`. Only `query` is needed on the first call; add `finding` on every follow-up.",
     schema: {
       type: "object",
       properties: {
         query: { type: "string", description: "The task in natural language." },
         finding: { type: "string", description: "What you just learned from the last endpoint you called — plain text; pass it on every follow-up call to get cross-domain next steps about what you now hold." },
         entities: { type: "array", description: "Typed entities you hold (structured alternative to `finding`, for programmatic callers).", items: ENTITY_ITEMS },
-        limit: { type: "number", description: "Max endpoints (default 12)." },
+        limit: { type: "number", description: "Max endpoints (default 12, at most 50)." },
         include_schema: { type: "boolean", description: "Inline each endpoint's full input/output JSON Schema (default false — only content-addressed refs are returned; fetch the full schema at the schema step via `oasis_schema`)." },
       },
       required: ["query"],
@@ -265,7 +405,7 @@ async function oasisSearch({ query, limit = 8 }) {
   const endpoints = hits
     .filter((h) => h.kind === "endpoint")
     .slice(0, 3)
-    .map((h) => ({ intent_id: h.capability_id, endpoint_id: h.endpoint_id, summary: h.label, target: `${h.method} ${h.origin}${h.path}`, price_usd: h.price_usd }));
+    .map((h) => ({ intent_id: h.capability_id, endpoint_id: h.endpoint_id, summary: h.label, target: callTarget(h), price_usd: h.price_usd }));
   return { capabilities, endpoints };
 }
 
@@ -276,7 +416,7 @@ function oasisResolve({ intent_id, query, limit = 8 }) {
     (e) => ({
       endpoint_id: e.id,
       method: e.method,
-      target: `${e.origin}${e.path}`,
+      target: e.catalog ? callTarget(e) : `${e.origin}${e.path}`,
       summary: e.summary,
       price_usd: e.payment?.price_usd,
       inputs: (e.inputs ?? []).slice(0, 8),
@@ -313,7 +453,7 @@ async function buildNextSteps(caps, query, held = null) {
   const topIntent = caps[0] ? capById.get(caps[0].capability_id) : null;
   if (!topIntent) return [];
   const toStep = (l) => ({ intent_id: l.intent_id, do: l.label, why: l.why,
-    endpoint: l.top_endpoint ? `${l.top_endpoint.method} ${l.top_endpoint.origin}${l.top_endpoint.path}` : undefined,
+    endpoint: callTarget(l.top_endpoint),
     price_usd: l.top_endpoint?.price_usd });
   let cluster = [], heldLeads = [];
   const runtime = await getEntityFlowRuntime();
@@ -379,7 +519,8 @@ function hasPlace(q) {
 const HYBRID_FLOOR = 0.55; // recall bar for precondition-gated recipes — tuning lives in serving, not YAML.
 // Set to 0.55 (not 0.5) to err toward precision: below it, place+source can co-occur without a genuine
 // recommendation intent ("read the top comment on the r/nyc thread"). We'd rather not show than show a
-// low-confidence match — next_steps is the fallback.
+// low-confidence match — next_steps is the fallback. With the gateway, it is also the recall bar for every
+// recipe Jev reads (matchWorkflow).
 const REQUIRE_DETECTORS = { place: hasPlace, community_source: hasSourceLens };
 function workflowGate(w, score, query) {
   const requires = w.requires ?? [];
@@ -395,6 +536,9 @@ function workflowGate(w, score, query) {
 // OASIS_WF_LEGACY_STEP=1 to revert to the legacy do-text/satisfies path for A/B.
 const WF_SOURCE_AWARE = process.env.OASIS_WF_LEGACY_STEP !== "1";
 const WF_DEDUP = process.env.OASIS_WF_NO_DEDUP !== "1"; // plan-level provider diversity (default on)
+// Price breaks near-ties among a step's vetted calls (stepPricePenalties): the score loses this much per tenfold
+// over the cheapest priced candidate. OASIS_WF_PRICE_WEIGHT=0 turns it off.
+const WF_PRICE_WEIGHT = Number(process.env.OASIS_WF_PRICE_WEIGHT ?? 0.01);
 const isPlatform = buildPlatformGazetteer(bundle.endpoints);
 
 // Liveness / host-health gate: dist/endpoint-health.json (built by scripts/build-health.mjs — an unpaid
@@ -407,32 +551,83 @@ const HEALTH_GATE = healthGate.enabled;
 const isDead = (ep) => healthGate.isDead(ep);
 if (HEALTH) console.error(`[oasis] health gate ${HEALTH_GATE ? "ON" : "off"} — ${HEALTH.stats?.hosts_dead} dead hosts, ${HEALTH.stats?.endpoints_on_dead_hosts} endpoints gated`);
 
-// Match the query against contributed workflow recipes. Sharp recipes: goal-embedding cosine vs a
-// (per-recipe or global) threshold. Compositional recipes: a hybrid conjunction (low embedding floor
-// AND required structural signals). For the top passing match, resolve each step's INTENT to its
-// current top endpoint (serve-time — the recipe names intents, the index fills endpoints fresh).
-// Additive to next_steps: OASIS suggests the route, the agent decides whether to run it.
-function buildRecommendedWorkflows(queryVec, query) {
+// Which recipe, if any, the request asks for. Recall: recipes whose goal embedding is near the query (at least
+// HYBRID_FLOOR) and whose declared `requires` hold, nearest first. Precision: Jev reads the request against the
+// nearest few recipes' goals and steps and says whether the user wants the whole plan rather than one step of
+// it or something that only shares words. Without the gateway, or when it gives no answer, the cosine gate
+// decides as before (workflowGate).
+const WF_JUDGE_TOP = 3;
+export async function matchWorkflow(queryVec, query) {
+  const scored = workflows.map((w) => ({ w, score: cosine(queryVec, w.vector) })).sort((a, b) => b.score - a.score);
+  const rr = rerankCfg();
+  if (rr.on(query)) {
+    const cands = scored
+      .filter((x) => x.score >= HYBRID_FLOOR && (x.w.requires ?? []).every((sig) => REQUIRE_DETECTORS[sig]?.(query)))
+      .slice(0, WF_JUDGE_TOP);
+    if (!cands.length) return null;
+    const judged = await judgeRecipes(query, cands.map((x) => ({ id: x.w.id, goal: x.w.goal, steps: x.w.steps.map((st) => st.do) })), { timeoutMs: rr.timeoutMs });
+    if (judged.size) {
+      const best = cands.map((x) => ({ ...x, fit: judged.get(x.w.id) ?? -1 })).sort((a, b) => b.fit - a.fit)[0];
+      return best.fit >= rr.yes ? best : null;
+    }
+  }
+  return scored.find((x) => workflowGate(x.w, x.score, query)) ?? null;
+}
+
+// A step vetted when the recipes were built (scripts/build-workflows.mjs) carries `candidates`: the calls
+// discover returned for the step's own `do` text, each with Jev's fit for it. Pick among them for THIS request:
+// fit, plus closeness to the request (it names a role, a city, a platform), plus the platform the user named,
+// less a small price term so that among calls about equally fit the cheaper one leads. A call a wallet paying
+// over x402 cannot place (walletCannotPay: Treg's own tools, Orthogonal under x402's minimum; or a live call
+// refused it, wallet_refused_ids in the health sidecar) goes after every call it can.
+function rankVettedStep(step, queryVec, srcTokens) {
+  const sem = (ep) => (endpointArm.ready ? Math.max(0, endpointArm.cosineToEndpoint(queryVec, endpointKey(ep)) ?? 0) : 0);
+  const named = (ep) => (srcTokens.some((t) => sourceTextOf(ep).includes(t)) ? 1 : 0);
+  const rows = step.candidates.map((c) => ({ ep: recordById.get(c.id), fit: c.fit })).filter((x) => x.ep)
+    .map((x) => ({ ...x, call: stepCall(x.ep) }));
+  const pricePen = stepPricePenalties(rows.map((x) => x.call.price_usd), WF_PRICE_WEIGHT);
+  const refused = (x) => (walletCannotPay(x.call.catalog, x.ep.catalog?.listing_id, x.call.price_usd) || healthGate.walletRefused(x.ep) ? 1 : 0);
+  return rows
+    .map((x, i) => ({ ...x, refused: refused(x), score: (x.fit ?? 0) + sem(x.ep) + named(x.ep) - pricePen[i] }))
+    .sort((a, b) => a.refused - b.refused || b.score - a.score);
+}
+
+const stepCall = (e, fit) => {
+  if (!e.catalog) return { method: e.method, url: `${e.origin}${e.path}`, summary: e.summary, price_usd: e.payment?.price_usd, rails: (e.payment?.rails ?? []).map((r) => r.protocol), endpoint_id: e.id };
+  const p = presentEndpoint(e, "workflow");
+  return fit == null ? p : { ...p, fit: +fit.toFixed(2) };
+};
+
+// The matched recipe with each step resolved to a live call. Additive to next_steps: OASIS suggests the
+// route, the agent decides whether to run it.
+async function buildRecommendedWorkflows(queryVec, query) {
   if (!workflows.length || !queryVec) return [];
-  const top = workflows
-    .map((w) => ({ w, score: cosine(queryVec, w.vector) }))
-    .filter((x) => workflowGate(x.w, x.score, query))
-    .sort((a, b) => b.score - a.score)[0];
+  const top = await matchWorkflow(queryVec, query);
   if (!top) return [];
   const { w, score } = top;
   let total = 0;
   // Source-aware: extract the platform the user named (empty when none) once for all steps.
   const srcTokens = WF_SOURCE_AWARE ? extractSource(query, isPlatform) : [];
-  // Plan-level diversity: a host/endpoint isn't reused across steps unless it's the named source. Set
+  // Plan-level diversity: a provider isn't reused across steps unless it's the named source. Set
   // OASIS_WF_NO_DEDUP=1 to disable.
   const usedIds = new Set(), usedHosts = new Set();
   const steps = w.steps.map((s, i) => {
     const intent = capById.get(s.intent);
-    // Resolve the step's intent to a live endpoint FROM THE USER'S QUERY. Source-aware path: full binding
-    // + semantic lead + source bonus (so "…according to reddit" pins a reddit endpoint, not the do-text's
-    // example), then dedup for plan diversity. Legacy path: rank the capped satisfies pool by the `do` text.
-    let e;
-    if (intent && WF_SOURCE_AWARE) {
+    let e, fit, alternatives = [], unresolved = false;
+    if (Array.isArray(s.candidates)) {
+      // Vetted at build time: only calls judged to do the step are eligible. None → say so, never guess.
+      let ranked = rankVettedStep(s, queryVec, srcTokens);
+      if (HEALTH_GATE) { const live = ranked.filter((x) => !isDead(x.ep)); if (live.length) ranked = live; }
+      e = WF_DEDUP ? pickDiverseStepEndpoint(ranked.map((x) => x.ep), usedIds, usedHosts, srcTokens) : ranked[0]?.ep;
+      fit = ranked.find((x) => x.ep === e)?.fit;
+      alternatives = ranked.filter((x) => x.ep !== e).slice(0, 2).map((x) => ({
+        vendor: x.ep.catalog?.vendor ?? x.ep.origin, price_usd: x.ep.catalog ? stepCall(x.ep).price_usd : x.ep.payment?.price_usd,
+        ...(x.fit != null ? { fit: +x.fit.toFixed(2) } : {}), endpoint_id: x.ep.id,
+      }));
+      unresolved = !e;
+    } else if (intent && WF_SOURCE_AWARE) {
+      // Resolve the step's intent to a live endpoint FROM THE USER'S QUERY (a workflows.json built before
+      // step vetting): full binding + semantic lead + source bonus, then dedup for plan diversity.
       let ranked = resolveWorkflowStep(intent, bundle.endpoints, query, {
         semanticOf: endpointArm.ready ? (ep) => endpointArm.cosineToEndpoint(queryVec, endpointKey(ep)) : undefined,
         sourceTokens: srcTokens,
@@ -445,17 +640,19 @@ function buildRecommendedWorkflows(queryVec, query) {
       const live = HEALTH_GATE ? legacy.filter((x) => !isDead(x)) : legacy;
       e = (live.length ? live : legacy)[0];
     }
-    if (e) { usedIds.add(e.id); usedHosts.add(e.origin); }
-    if (e?.payment?.price_usd != null) total += e.payment.price_usd;
+    if (e) { usedIds.add(e.id); usedHosts.add(providerKeyOf(e)); }
+    const call = e ? stepCall(e, fit) : null;
+    if (call?.price_usd != null) total += call.price_usd;
     return {
       n: i + 1,
       intent_id: s.intent,
       do: s.do,
       ...(s.optional ? { optional: true } : {}),
       ...(s.gate ? { gate: s.gate } : {}),
-      endpoint: e
-        ? { method: e.method, url: `${e.origin}${e.path}`, price_usd: e.payment?.price_usd, rails: (e.payment?.rails ?? []).map((r) => r.protocol), endpoint_id: e.id }
-        : null,
+      ...(s.tip ? { tip: s.tip } : {}),
+      endpoint: call,
+      ...(alternatives.length ? { alternatives } : {}),
+      ...(unresolved ? { note: "No listed API clearly does this step; the agent has to cover it another way." } : {}),
     };
   });
   return [{
@@ -463,6 +660,7 @@ function buildRecommendedWorkflows(queryVec, query) {
     goal: w.goal,
     shape: w.shape,
     match_score: Number(score.toFixed(4)),
+    ...(top.fit != null ? { fit: +top.fit.toFixed(2) } : {}),
     source: "community",
     steps,
     total_price_usd: Number(total.toFixed(6)),
@@ -477,6 +675,7 @@ function buildRecommendedWorkflows(queryVec, query) {
 // makes ONE call and gets "here's an endpoint, and here's what you can do next".
 async function oasisDiscover({ query, finding, entities, limit = 12, include_schema = false }) {
   if (!query || !String(query).trim()) return { error: "query is required" };
+  limit = Math.min(Math.max(1, Math.trunc(Number(limit)) || 12), 50);
   const hits = await searchHybridWithFallback(query, bundle, lanceDir, 12);
   // The query embedding is the ONE live model call (memoized) — shared by the semantic
   // rerank, the gated arm, and condfuse so no path embeds the query twice.
@@ -489,16 +688,25 @@ async function oasisDiscover({ query, finding, entities, limit = 12, include_sch
     const sv = await getQueryVec();
     semanticOf = (ep) => endpointArm.cosineToEndpoint(sv, endpointKey(ep)) ?? 0;
   }
+  // The recipe match runs beside the endpoint ranking: it embeds nothing new and its Jev calls overlap the rerank's.
+  const wfPromise = getQueryVec().then((qv) => buildRecommendedWorkflows(qv, query)).catch(() => []);
   const out = [];
   const seen = new Set();
-  const add = (method, origin, path, summary, price_usd, rails, via, refs, id) => {
-    const k = `${method} ${origin}${path}`;
+  // One slot per vendor call (catalog listings) or per address (crawl records); see presentEndpoint.
+  const addRec = (ep, via) => {
+    const k = slotOf(ep);
     if (seen.has(k)) return;
     seen.add(k);
-    out.push({ method, url: `${origin}${path}`, summary, price_usd, rails, via, endpoint_id: id, ...(refs ?? {}) });
+    out.push(presentEndpoint(ep, via));
   };
   for (const h of hits) {
-    if (h.kind === "endpoint" && !(HEALTH_GATE && isDead(h))) add(h.method, h.origin, h.path, h.label, h.price_usd, undefined, "match", schemaRefsOf(h), h.endpoint_id);
+    if (h.kind !== "endpoint" || (HEALTH_GATE && isDead(h))) continue;
+    const rec = recordById.get(h.endpoint_id);
+    if (rec) addRec(rec, "match");
+    else {
+      const k = `${h.method} ${h.origin}${h.path}`;
+      if (!seen.has(k)) { seen.add(k); out.push({ method: h.method, url: `${h.origin}${h.path}`, summary: h.label, price_usd: h.price_usd, via: "match", endpoint_id: h.endpoint_id, ...schemaRefsOf(h) }); }
+    }
   }
   // Concentrate on the TOP-routed intent — return many of ITS providers — and pull only
   // a couple from each subsequent intent as a fallback (mainly when the top is thin).
@@ -507,7 +715,6 @@ async function oasisDiscover({ query, finding, entities, limit = 12, include_sch
   // For the top intent, prefer one endpoint per DISTINCT host first, so the flat list
   // maximizes distinct relevant providers instead of stacking several paths on one host.
   const caps = hits.filter((h) => h.kind === "capability");
-  const hostOf = (origin) => origin.replace(/^https?:\/\//, "").split("/")[0];
   // Build concentration (out) — its #1 is the intent-path's pick, pinned below when routing is confident.
   caps.forEach((h, i) => {
     if (out.length >= limit) return;
@@ -517,11 +724,11 @@ async function oasisDiscover({ query, finding, entities, limit = 12, include_sch
     const pool = resolveEndpointsForQuery(intent, bundle.endpoints, query, i === 0 ? limit * 3 : 4, i === 0 ? semanticOf : undefined);
     const addEp = (e) => {
       if (HEALTH_GATE && isDead(e)) return;
-      add(e.method, e.origin, e.path, e.summary, e.payment?.price_usd, (e.payment?.rails ?? []).map((r) => r.protocol), h.capability_id, schemaRefsOf(e), e.id);
+      addRec(e, h.capability_id);
     };
     if (i === 0) {
       const seenHost = new Set();
-      for (const e of pool) { if (out.length >= limit) break; const ho = hostOf(e.origin); if (seenHost.has(ho)) continue; seenHost.add(ho); addEp(e); }
+      for (const e of pool) { if (out.length >= limit) break; const ho = providerKeyOf(e); if (seenHost.has(ho)) continue; seenHost.add(ho); addEp(e); }
       for (const e of pool) { if (out.length >= limit) break; addEp(e); } // fill remaining (allow same-host)
     } else {
       for (const e of pool.slice(0, 2)) { if (out.length >= limit) break; addEp(e); }
@@ -534,19 +741,63 @@ async function oasisDiscover({ query, finding, entities, limit = 12, include_sch
   // corroboration), so the base is pure arm; moat recovery needs a smarter fusion (TODO —
   // docs/proposals/unified-find.md). Degrades to concentration when the vector cache is absent.
   let endpoints;
+  let note; // set when the rerank finds no call that does the task
   let routedCaps = caps; // hybrid order; guarded below when the arm is available
   let armSupport = null; // capability_id → arm support; prunes the matched_capabilities tail (see below)
   if (endpointArm.ready) {
     const qv = await getQueryVec();
-    const armHits = armRerank(endpointArm.topK(qv, limit * 8));
+    const cfg = rankCfg();
+    let armHits = armRerank(endpointArm.topK(qv, limit * 8));
+    if (Object.values(cfg.names).some((w) => w > 0)) {
+      const ni = getNameIndex();
+      const qn = ni.queryNames(query);
+      armHits = armHits.map((a) => ({ ...a, score: a.score + ni.adjust(qn, a.ep, cfg.names) })).sort((x, y) => y.score - x.score);
+    }
     armSupport = armSupportScores(armHits); // which intents the arm's clean top-8 endpoints actually bind to
+    const floor = cfg.floor > 0 && armHits.length ? armHits[0].score - cfg.floor : -Infinity;
+    let order = armHits.filter((a) => a.score >= floor);
+    // Rerank: Jev reads the nearest distinct calls and says whether each does the task. Text closeness alone
+    // put the right call 2nd to 12th in 34 of the 48 dev tasks it got wrong (eval/catalog/README.md).
+    const rr = rerankCfg();
+    let fit = null; // call_id -> Jev's probability that the call does the task
+    let reranked = false;
+    if (rr.on(query) && armHits.length > 1) {
+      const firstOf = new Map(); // call slot -> its best hit, in vector order
+      for (const a of armHits) {
+        if (!a.ep.catalog || !callTexts().has(a.ep.catalog.call_id) || firstOf.has(slotOf(a.ep))) continue;
+        firstOf.set(slotOf(a.ep), a);
+        if (firstOf.size >= rr.top) break; // a hard ceiling on paid calls, whatever `limit` asks for
+      }
+      const cands = [...firstOf.values()];
+      const judged = await judgeCalls(query, cands.map((a) => ({ call_id: a.ep.catalog.call_id, ...callTexts().get(a.ep.catalog.call_id) })), { timeoutMs: rr.timeoutMs });
+      if (judged.size >= Math.ceil(cands.length / 2)) { // too few answers (gateway down or slow): keep the vector order
+        fit = judged;
+        if (Math.max(...judged.values()) >= rr.yes) {
+          const p = (a) => judged.get(a.ep.catalog.call_id) ?? -1;
+          order = cands.filter((a) => p(a) >= rr.drop).sort((x, y) => p(y) - p(x) || y.score - x.score);
+          reranked = true;
+        }
+      }
+    }
     const list = [];
-    const sh = new Set();
-    const push = (e) => { const ho = hostOf(e.url); if (sh.has(ho) || list.some((x) => x.url === e.url)) return; sh.add(ho); list.push(e); };
-    const armEp = (a) => ({ method: a.ep.method, url: `${a.ep.origin}${a.ep.path}`, summary: a.ep.summary, price_usd: a.ep.payment?.price_usd, rails: (a.ep.payment?.rails ?? []).map((r) => r.protocol), via: "arm", endpoint_id: a.ep.id, ...schemaRefsOf(a.ep) });
-    for (const a of armHits) { if (list.length >= limit) break; if (HEALTH_GATE && isDead(a.ep)) continue; push(armEp(a)); }
-    for (const a of armHits) { if (list.length >= limit) break; if (HEALTH_GATE && isDead(a.ep)) continue; const e = armEp(a); if (!list.some((x) => x.url === e.url)) list.push(e); } // same-host backfill if short
+    const slots = new Set(); // one per vendor call / address
+    const byProvider = new Map(); // provider (host, or vendor for a catalog listing) -> { n shown, first score }
+    const take = (a, firstPass) => {
+      const s = slotOf(a.ep), pv = providerKeyOf(a.ep);
+      const seen = byProvider.get(pv);
+      if (slots.has(s)) return;
+      // After a rerank every call shown was judged to do the task, so only the slot cap applies.
+      if (firstPass && seen && (seen.n >= cfg.vendorSlots || (!reranked && a.score < seen.first - cfg.vendorGap))) return;
+      slots.add(s);
+      byProvider.set(pv, seen ? { n: seen.n + 1, first: seen.first } : { n: 1, first: a.score });
+      const e = presentEndpoint(a.ep, "arm");
+      const pf = fit?.get(a.ep.catalog?.call_id);
+      list.push(pf == null ? e : { ...e, fit: +pf.toFixed(2) });
+    };
+    for (const a of order) { if (list.length >= limit) break; if (HEALTH_GATE && isDead(a.ep)) continue; take(a, true); }
+    for (const a of order) { if (list.length >= limit) break; if (HEALTH_GATE && isDead(a.ep)) continue; take(a, false); } // same-provider backfill if short
     endpoints = list.slice(0, limit);
+    if (fit && !reranked) note = "No listed API clearly does this task (every `fit` is under 0.5); these are the nearest by description.";
     // Seed next_steps from the GUARDED top intent (default-on): when the arm flatly rejects hybrid's #1
     // (a homonym), reorder so the cluster grows from the right capability. Reuses these arm hits.
     if (process.env.OASIS_ARM_GUARD !== "0") {
@@ -567,7 +818,7 @@ async function oasisDiscover({ query, finding, entities, limit = 12, include_sch
   const next_steps = await buildNextSteps(routedCaps, query, held);
   // recommended_workflows: a contributed recipe matching this goal, with each step resolved to a live
   // endpoint. Additive — the agent picks: run the workflow, hit one endpoint, or explore next_steps.
-  const recommended_workflows = buildRecommendedWorkflows(await getQueryVec(), query);
+  const recommended_workflows = await wfPromise;
   // matched_capabilities: the capabilities the RETURNED endpoints actually serve — a summary of what
   // discover found, NOT a parallel intent guess. The hybrid classifier pads its tail with homonym noise
   // (a real-estate query pulls in commerce.find_deals / commerce.compare_price on "$400K"/"deal"/"price" tokens);
@@ -601,7 +852,7 @@ async function oasisDiscover({ query, finding, entities, limit = 12, include_sch
       };
     });
   }
-  return { endpoints, next_steps, matched_capabilities, ...(recommended_workflows.length ? { recommended_workflows } : {}) };
+  return { endpoints, ...(note ? { note } : {}), next_steps, matched_capabilities, ...(recommended_workflows.length ? { recommended_workflows } : {}) };
 }
 
 // oasis_find is a deprecated alias retained for back-compat; oasis_discover supersedes it (+ oasis_next).
@@ -625,6 +876,9 @@ function fmtFollowUp(lead) {
           url: `${lead.top_endpoint.origin}${lead.top_endpoint.path}`,
           price_usd: lead.top_endpoint.price_usd,
           rails: lead.top_endpoint.rails,
+          ...(recordByKey.get(`${lead.top_endpoint.method} ${lead.top_endpoint.origin}${lead.top_endpoint.path}`)?.catalog
+            ? { how: callTarget(lead.top_endpoint) }
+            : {}),
         }
       : undefined,
   };
@@ -636,9 +890,7 @@ function legacyRelatedGroups(intent) {
     intent_id: o.intent_id,
     label: o.label,
     why: o.note,
-    endpoint: o.top_endpoint
-      ? `${o.top_endpoint.method} ${o.top_endpoint.origin}${o.top_endpoint.path}`
-      : undefined,
+    endpoint: callTarget(o.top_endpoint),
     price_usd: o.top_endpoint?.price_usd,
   });
   const byRel = (rels) => options.filter((o) => rels.includes(o.relation)).map(fmt);
