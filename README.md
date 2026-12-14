@@ -53,8 +53,9 @@ Code: `~/.claude/skills/oasis/SKILL.md`).
 
 ## Quick start
 
-No build needed to search or resolve — download `dist/index.json` (and siblings) from
-[Releases](https://github.com/Syntalic/OASIS/releases). To build the index yourself:
+No build needed to search or resolve — download `index.json.gz` (and `schemas.json.gz`, the endpoints'
+request and response schemas) from the latest `oasis-index-*` [Release](https://github.com/Syntalic/OASIS/releases)
+into `dist/`, gunzipped. To build the index yourself:
 
 ```bash
 git clone https://github.com/Syntalic/OASIS.git && cd OASIS && pnpm install
